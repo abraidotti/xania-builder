@@ -3,7 +3,9 @@
 A regression check (Sim's ``scenarios/test_live_fixed.py``) has to be able to fail: it should fail on the commit
 just before the fix was merged and pass on upstream main. ``regress`` finds that commit from the upstream PR,
 builds both as Debug installs in WSL, runs the check on each ``--runs`` times, and passes only when it fails every
-time before the fix and passes every time on main.
+time before the fix and passes every time on main. ``--expect <regex>`` makes a failure before the fix count only
+when its message matches, so a check whose own control failed (too little fighting, a stage that broke) isn't
+taken for proof.
 
 Builds are worktrees of the gate's clone (``cfg.wsl_repo``) under ``~/xania-regress/<commit>``, kept and reused
 across runs: a build whose stamp names its commit isn't rebuilt. ``clean`` doesn't touch them; delete the folder.
@@ -34,6 +36,7 @@ class Run:
     seconds: float
     summary: str = ""
     log: str = ""
+    failure: str = ""  # failure_text() of a failed run
 
 
 @dataclass
@@ -46,16 +49,17 @@ class Regress:
     builds: dict = field(default_factory=dict)  # where -> {"sha", "seconds", "built"}
     runs: list[Run] = field(default_factory=list)
     error: str = ""
+    expect: str = ""
 
     @property
     def proven(self) -> bool:
-        return not self.error and verdict(self.runs)[0]
+        return not self.error and verdict(self.runs, self.expect)[0]
 
     def exit_code(self) -> int:
         return 2 if self.error else 0 if self.proven else 1
 
     def to_dict(self) -> dict:
-        ok, why = verdict(self.runs) if not self.error else (False, self.error)
+        ok, why = verdict(self.runs, self.expect) if not self.error else (False, self.error)
         return {**asdict(self), "proven": ok and not self.error, "why": why, "exit_code": self.exit_code()}
 
 
@@ -87,9 +91,16 @@ def failure_reason(output: str) -> str:
     return m.group(1).strip()[:160] if m else ""
 
 
-def verdict(runs: list[Run]) -> tuple[bool, str]:
+def failure_text(output: str) -> str:
+    """Everything a failure says: the assertion pytest points at and its ``E`` lines (the message), for ``--expect``
+    to match."""
+    lines = [m.group(1).strip() for m in re.finditer(r"^(?:>|E)\s+(.+)$", output, re.M)]
+    return "\n".join(lines)[:4000]
+
+
+def verdict(runs: list[Run], expect: str = "") -> tuple[bool, str]:
     """Proven when every run before the fix failed and every run on main passed (and there was at least one of
-    each)."""
+    each). With ``expect`` (a regex), a failure before the fix counts only if its failure text matches."""
     before = [r for r in runs if r.where == "before"]
     main = [r for r in runs if r.where == "main"]
     if not before or not main:
@@ -102,6 +113,11 @@ def verdict(runs: list[Run]) -> tuple[bool, str]:
         return False, f"{text}; {len(odd)} inconclusive ({', '.join(sorted({r.outcome for r in odd}))})"
     if bf < len(before):
         return False, f"{text}: it passed before the fix, so it doesn't catch the bug"
+    if expect:
+        other = sum(not re.search(expect, r.failure, re.I) for r in before)
+        if other:
+            return False, (f"{text}, but {other} of those failed for another reason than --expect: they don't "
+                           f"show the bug (a control or the stage failed)")
     if mp < len(main):
         return False, f"{text}: it fails on main"
     return True, text
@@ -197,9 +213,15 @@ def commits(cfg, pr: int, before: str = "", main: str = "") -> tuple[str, str, s
 
 
 def run(cfg, pr: int, test: str, runs: int = 3, sim_repo=None, before: str = "", main: str = "",
-        file: str = "scenarios/test_live_fixed.py",
+        file: str = "scenarios/test_live_fixed.py", expect: str = "",
         say=print) -> Regress:
-    rg = Regress(pr, test)
+    rg = Regress(pr, test, expect=expect)
+    if expect:
+        try:
+            re.compile(expect)
+        except re.error as e:
+            rg.error = f"--expect isn't a valid regex: {e}"
+            return rg
     try:
         rg.before_sha, rg.main_sha, rg.fix_sha = commits(cfg, pr, before, main)
     except (RuntimeError, OSError, subprocess.SubprocessError, json.JSONDecodeError) as e:
@@ -235,9 +257,12 @@ def run(cfg, pr: int, test: str, runs: int = 3, sim_repo=None, before: str = "",
                 if outcome == "failed" and (why := failure_reason(r.stdout + r.stderr)):
                     summary = f"{summary}; {why}"
                 log = _tail(r.stdout + r.stderr, 20)
+                failure = failure_text(r.stdout + r.stderr) if outcome == "failed" else ""
             except subprocess.TimeoutExpired:
-                outcome, summary, log = "error", "timed out", ""
-            rg.runs.append(Run(where, outcome, round(time.time() - t, 1), summary, log))
+                outcome, summary, log, failure = "error", "timed out", "", ""
+            rg.runs.append(Run(where, outcome, round(time.time() - t, 1), summary, log, failure))
+            if expect and where == "before" and outcome == "failed" and not re.search(expect, failure, re.I):
+                summary += " [NOT the expected failure]"
             say(f"  run {i + 1} {where}: {outcome} ({summary})")
     return rg
 

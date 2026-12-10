@@ -237,7 +237,8 @@ def regress(cfg, args) -> int:
     from . import regress as regress_mod
 
     rg = regress_mod.run(cfg, args.pr, args.test, runs=args.runs, sim_repo=Path(args.sim) if args.sim else None,
-                         before=args.before or "", main=args.main or "", file=args.file, say=_say)
+                         before=args.before or "", main=args.main or "", file=args.file,
+                         expect=args.expect or "", say=_say)
     d = rg.to_dict()
     if rg.error:
         _say(f"COULDN'T RUN: {rg.error}")
@@ -371,6 +372,8 @@ def main(argv=None) -> int:
     rg.add_argument("--runs", type=int, default=3, help="runs on each build (default 3)")
     rg.add_argument("--sim", help="the Sim checkout with the check (default: builder.toml's; e.g. a worktree)")
     rg.add_argument("--before", help="the commit before the fix (default: the merge's first parent)")
+    rg.add_argument("--expect", help="a regex the failure before the fix must match (e.g. the bug's assertion "
+                                     "message), so a failed control doesn't count as proof")
     rg.add_argument("--main", help="the fixed commit (default: upstream main)")
     rg.add_argument("--json", action="store_true")
     rd = sub.add_parser("ready", help="is a branch ready for a PR (fork) or an upstream draft: gate on this commit, "

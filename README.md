@@ -163,6 +163,8 @@ merge's first parent), builds that and upstream main as Debug installs, and runs
 ```
 python -m xania_builder regress 323 -k at_room_quit                  # 3 runs on each build
 python -m xania_builder regress 323 -k at_room_quit --sim ../wt-regress --runs 5
+python -m xania_builder regress 322 -k tail --expect "Tail move does nothing"   # only the bug's failure counts
+python -m xania_builder regress 310 -k cast_empty --before eec205e     # a rebase or squash merge: name the commit
 ```
 
 It's proven only when the check fails on every run before the fix and passes on every run on main; a skip or an

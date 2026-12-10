@@ -7,7 +7,8 @@ from pathlib import Path
 
 import pytest
 
-from xania_builder.regress import Run, failure_reason, fetch_upstream, merge_parents, pytest_outcome, verdict
+from xania_builder.regress import (Run, failure_reason, failure_text, fetch_upstream, merge_parents, pytest_outcome,
+                                   verdict)
 
 
 def runs(before: list[str], main: list[str]) -> list[Run]:
@@ -164,3 +165,28 @@ def test_before_given_works_for_a_single_parent_merge(history, monkeypatch):
     assert regress.commits(cfg, 310, before=history["B"], main=history["C"]) == (history["B"], history["C"], "")
     with pytest.raises(RuntimeError, match="two-parent"):
         regress.commits(cfg, 310)
+
+TAIL = """>       assert tail > 0, f"no tail attack in {rounds} attack lines: the Tail move does nothing again"
+E       AssertionError: no tail attack in 31 attack lines: the Tail move does nothing again (#322 regressed)
+E       assert 0 > 0
+"""
+CONTROL = """>       assert rounds >= 20, f"too little fighting to judge ({rounds} attack lines from the draconian)"
+E       AssertionError: too little fighting to judge (14 attack lines from the draconian)
+"""
+
+
+def test_failure_text_has_the_assertion_and_its_message():
+    text = failure_text("some log\n" + TAIL + "=== 1 failed in 3s ===\n")
+    assert "assert tail > 0" in text and "#322 regressed" in text and "some log" not in text
+
+
+def test_expect_refuses_a_failure_before_the_fix_that_was_the_control():
+    def with_failures(*texts):
+        return [Run("before", "failed", 1.0, failure=f) for f in texts] + [Run("main", "passed", 1.0)] * len(texts)
+
+    good = with_failures(failure_text(TAIL), failure_text(TAIL))
+    mixed = with_failures(failure_text(TAIL), failure_text(CONTROL))
+    assert verdict(good, expect=r"Tail move does nothing")[0]
+    ok, why = verdict(mixed, expect=r"Tail move does nothing")
+    assert not ok and "1 of those failed for another reason" in why
+    assert verdict(mixed)[0]  # without --expect any failure counts, as before
