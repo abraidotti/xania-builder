@@ -76,6 +76,13 @@ def pytest_outcome(output: str, code: int) -> tuple[str, str]:
     return ("failed" if counts.get("failed") else "passed"), summary
 
 
+def failure_reason(output: str) -> str:
+    """The first line of the message a failing test failed with (pytest's ``E   Failed: ...``), so a proof shows
+    *which* assertion failed before the fix: a check's own control failing proves nothing."""
+    m = re.search(r"^E\s+(?:Failed: |AssertionError: |assert )(.+)$", output, re.M)
+    return m.group(1).strip()[:160] if m else ""
+
+
 def verdict(runs: list[Run]) -> tuple[bool, str]:
     """Proven when every run before the fix failed and every run on main passed (and there was at least one of
     each)."""
@@ -134,10 +141,24 @@ def resolve(cfg, pr: int) -> tuple[str, str, str]:
     info = json.loads(r.stdout)
     if info.get("state") != "MERGED" or not info.get("mergeCommit"):
         raise RuntimeError(f"{cfg.upstream}#{pr} isn't merged ({info.get('state')})")
-    _git(cfg.source, "fetch", "-q", f"https://github.com/{cfg.upstream}.git",
-         "+refs/heads/main:refs/remotes/upstream/main")
     merge = info["mergeCommit"]["oid"]
+    fetch_upstream(cfg.source, cfg.upstream, merge)
     return merge_parents(cfg.source, merge, info["headRefOid"])
+
+
+def fetch_upstream(source, upstream: str, merge: str, url: str = "") -> None:
+    """Bring upstream main into the checkout. If the fetch fails (offline, a DNS blip) but the merge and an
+    upstream/main ref are already there, carry on with them; otherwise the fetch's error stands."""
+    try:
+        _git(source, "fetch", "-q", url or f"https://github.com/{upstream}.git",
+             "+refs/heads/main:refs/remotes/upstream/main")
+    except RuntimeError:
+        have = subprocess.run(["git", "-C", str(source), "cat-file", "-e", f"{merge}^{{commit}}"],
+                              capture_output=True, timeout=60).returncode == 0
+        ref = subprocess.run(["git", "-C", str(source), "rev-parse", "--verify", "-q", "refs/remotes/upstream/main"],
+                             capture_output=True, timeout=60).returncode == 0
+        if not (have and ref):
+            raise
 
 
 def merge_parents(source, merge: str, fix_head: str) -> tuple[str, str, str]:
@@ -198,6 +219,8 @@ def run(cfg, pr: int, test: str, runs: int = 3, sim_repo=None, before: str = "",
                 r = subprocess.run(cmd, cwd=sim, capture_output=True, text=True, encoding="utf-8",
                                    errors="replace", timeout=1800, env=env)
                 outcome, summary = pytest_outcome(r.stdout + r.stderr, r.returncode)
+                if outcome == "failed" and (why := failure_reason(r.stdout + r.stderr)):
+                    summary = f"{summary}; {why}"
                 log = _tail(r.stdout + r.stderr, 20)
             except subprocess.TimeoutExpired:
                 outcome, summary, log = "error", "timed out", ""

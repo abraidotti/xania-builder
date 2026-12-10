@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from xania_builder.regress import Run, merge_parents, pytest_outcome, verdict
+from xania_builder.regress import Run, failure_reason, fetch_upstream, merge_parents, pytest_outcome, verdict
 
 
 def runs(before: list[str], main: list[str]) -> list[Run]:
@@ -43,6 +43,20 @@ def test_not_proven(before, main, why):
 ])
 def test_pytest_outcome(output, code, want):
     assert pytest_outcome(output, code)[0] == want
+
+
+def test_failure_reason_is_the_assertion_that_failed_not_the_source_shown_around_it():
+    output = (
+        '------- Captured log call -------\n'
+        'WARNING  bot: Failed: login retry for Bob\n'  # a log line that isn't the assertion
+        '    if not control_paged:\n'
+        '        pytest.fail("the 9-line control note didn\'t page")\n'
+        '    if blanks_paged:\n'
+        '>       pytest.fail("a note ending in blank lines stops at the pager again")\n'
+        'E       Failed: a note ending in blank lines stops at the pager again\n'
+        '\n1 failed, 7 deselected in 29.43s\n')
+    assert failure_reason(output) == "a note ending in blank lines stops at the pager again"
+    assert failure_reason("1 passed in 2s\n") == ""
 
 
 def git(root: Path, *args: str) -> str:
@@ -89,6 +103,16 @@ def test_the_commit_before_the_fix_is_the_merges_first_parent(history):
     assert before == history["C"]  # main just before the merge, without the fix
     assert main == history["S"]
     assert fix == history["F"]
+
+
+def test_a_failed_fetch_is_fine_when_the_commits_are_already_here(history, tmp_path):
+    nowhere = str(tmp_path / "no-such-remote")
+    fetch_upstream(history["root"], "x/y", history["M"], url=nowhere)  # no error: M and upstream/main exist
+
+
+def test_a_failed_fetch_stands_when_the_merge_isnt_here(history, tmp_path):
+    with pytest.raises(RuntimeError, match="fetch"):
+        fetch_upstream(history["root"], "x/y", "0" * 40, url=str(tmp_path / "no-such-remote"))
 
 
 def test_a_single_parent_merge_commit_is_refused(history):
