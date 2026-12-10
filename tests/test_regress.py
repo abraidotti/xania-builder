@@ -59,6 +59,16 @@ def test_failure_reason_is_the_assertion_that_failed_not_the_source_shown_around
     assert failure_reason("1 passed in 2s\n") == ""
 
 
+def test_failure_reason_of_a_plain_assert_is_the_assertion_not_its_message():
+    output = (
+        '>       assert "A very sharp pin looks better than a long elven dagger." in weapons, weapons\n'
+        'E       AssertionError: You are in a small room.\n'
+        'E         Exits: north south\n'
+        '\n1 failed in 32.06s\n')
+    assert failure_reason(output) == (
+        'assert "A very sharp pin looks better than a long elven dagger." in weapons, weapons')
+
+
 def git(root: Path, *args: str) -> str:
     return subprocess.run(["git", "-C", str(root), *args], capture_output=True, text=True, check=True).stdout.strip()
 

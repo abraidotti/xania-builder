@@ -208,7 +208,7 @@ def regress(cfg, args) -> int:
     from . import regress as regress_mod
 
     rg = regress_mod.run(cfg, args.pr, args.test, runs=args.runs, sim_repo=Path(args.sim) if args.sim else None,
-                         before=args.before or "", main=args.main or "", say=_say)
+                         before=args.before or "", main=args.main or "", file=args.file, say=_say)
     d = rg.to_dict()
     if rg.error:
         _say(f"COULDN'T RUN: {rg.error}")
@@ -277,7 +277,9 @@ def main(argv=None) -> int:
     rg = sub.add_parser("regress", help="prove a Sim regression check for a fix merged upstream: it must fail on "
                                         "the commit before the fix and pass on upstream main, every run")
     rg.add_argument("pr", type=int, help="the upstream PR that merged the fix")
-    rg.add_argument("-k", "--test", required=True, help="pytest -k selecting one test in test_live_fixed.py")
+    rg.add_argument("-k", "--test", required=True, help="pytest -k selecting one test in the file")
+    rg.add_argument("--file", default="scenarios/test_live_fixed.py",
+                    help="the Sim test file (default scenarios/test_live_fixed.py; e.g. a feature check's own file)")
     rg.add_argument("--runs", type=int, default=3, help="runs on each build (default 3)")
     rg.add_argument("--sim", help="the Sim checkout with the check (default: builder.toml's; e.g. a worktree)")
     rg.add_argument("--before", help="the commit before the fix (default: the merge's first parent)")

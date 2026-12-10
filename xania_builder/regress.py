@@ -79,7 +79,11 @@ def pytest_outcome(output: str, code: int) -> tuple[str, str]:
 def failure_reason(output: str) -> str:
     """The first line of the message a failing test failed with (pytest's ``E   Failed: ...``), so a proof shows
     *which* assertion failed before the fix: a check's own control failing proves nothing."""
-    m = re.search(r"^E\s+(?:Failed: |AssertionError: |assert )(.+)$", output, re.M)
+    m = re.search(r"^E\s+Failed: (.+)$", output, re.M)
+    if m:  # pytest.fail("..."): the message says what went wrong
+        return m.group(1).strip()[:160]
+    # a plain assert: its message may be anything (a screenful of game output), so show the assertion itself
+    m = re.search(r"^>\s+(assert .+)$", output, re.M)
     return m.group(1).strip()[:160] if m else ""
 
 
@@ -177,6 +181,7 @@ def merge_parents(source, merge: str, fix_head: str) -> tuple[str, str, str]:
 
 
 def run(cfg, pr: int, test: str, runs: int = 3, sim_repo=None, before: str = "", main: str = "",
+        file: str = "scenarios/test_live_fixed.py",
         say=print) -> Regress:
     rg = Regress(pr, test)
     try:
@@ -213,7 +218,7 @@ def run(cfg, pr: int, test: str, runs: int = 3, sim_repo=None, before: str = "",
             path = f"{home}/xania-regress/{sha[:12]}"
             env = {**os.environ, "XANIA_SIM_XANIA": path, "XANIA_SIM_RECORD": "0", "PYTHONIOENCODING": "utf-8",
                    "PYTHONPATH": str(sim)}
-            cmd = [py, "-m", "pytest", "scenarios/test_live_fixed.py", "-k", test, "-q", "-p", "no:cacheprovider"]
+            cmd = [py, "-m", "pytest", file, "-k", test, "-q", "-p", "no:cacheprovider"]
             t = time.time()
             try:
                 r = subprocess.run(cmd, cwd=sim, capture_output=True, text=True, encoding="utf-8",
