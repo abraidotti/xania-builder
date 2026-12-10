@@ -204,6 +204,21 @@ def clean(cfg, args) -> int:
     return 0
 
 
+def regress(cfg, args) -> int:
+    from . import regress as regress_mod
+
+    rg = regress_mod.run(cfg, args.pr, args.test, runs=args.runs, sim_repo=Path(args.sim) if args.sim else None,
+                         before=args.before or "", main=args.main or "", say=_say)
+    d = rg.to_dict()
+    if rg.error:
+        _say(f"COULDN'T RUN: {rg.error}")
+    else:
+        _say(f"regression check {'PROVEN' if rg.proven else 'NOT PROVEN'}: {d['why']}")
+    if args.json:
+        print(json.dumps(d, indent=1))
+    return rg.exit_code()
+
+
 def site(cfg, args) -> int:
     from . import site as site_mod
 
@@ -259,6 +274,15 @@ def main(argv=None) -> int:
     c.add_argument("dossier", nargs="*", help="remove these dossiers' workspaces ('#1', or a folder name)")
     c.add_argument("--keep", type=int, help="remove all but the N most recently used workspaces")
     c.add_argument("--list", action="store_true", help="only list them, with sizes (the default with no arguments)")
+    rg = sub.add_parser("regress", help="prove a Sim regression check for a fix merged upstream: it must fail on "
+                                        "the commit before the fix and pass on upstream main, every run")
+    rg.add_argument("pr", type=int, help="the upstream PR that merged the fix")
+    rg.add_argument("-k", "--test", required=True, help="pytest -k selecting one test in test_live_fixed.py")
+    rg.add_argument("--runs", type=int, default=3, help="runs on each build (default 3)")
+    rg.add_argument("--sim", help="the Sim checkout with the check (default: builder.toml's; e.g. a worktree)")
+    rg.add_argument("--before", help="the commit before the fix (default: the merge's first parent)")
+    rg.add_argument("--main", help="the fixed commit (default: upstream main)")
+    rg.add_argument("--json", action="store_true")
     st = sub.add_parser("site", help="build the website of dossiers, analyses and gates (what PRs link to)")
     st.add_argument("--dossiers", default=str(config_mod.REPO / "dossiers"))
     st.add_argument("--out", default=str(config_mod.REPO / "build" / "site"))
@@ -283,6 +307,8 @@ def main(argv=None) -> int:
         return clean(cfg, args)
     if args.cmd == "ship":
         return ship(cfg, args)
+    if args.cmd == "regress":
+        return regress(cfg, args)
     return research(cfg, args)
 
 

@@ -145,6 +145,21 @@ On Windows, WSL's disk is one virtual file (`ext4.vhdx`) that grows as builds fi
 to Windows by itself. Make it sparse once (`wsl --shutdown`, then `wsl --manage <distro> --set-sparse true`) and
 space freed in WSL returns to Windows automatically.
 
+## Regress: proving a regression check for a merged fix
+
+A fix that's already merged upstream gets a live regression check in Sim's `scenarios/test_live_fixed.py`. The
+check only counts if it can fail, so `regress` proves it: it finds the commit just before the PR was merged (the
+merge's first parent), builds that and upstream main as Debug installs, and runs the check on each.
+
+```
+python -m xania_builder regress 323 -k at_room_quit                  # 3 runs on each build
+python -m xania_builder regress 323 -k at_room_quit --sim ../wt-regress --runs 5
+```
+
+It's proven only when the check fails on every run before the fix and passes on every run on main; a skip or an
+error is inconclusive. Builds are worktrees of the gate's clone in `~/xania-regress/<commit>`, about 4 GB each,
+kept and reused (a build is redone only if its stamp doesn't name its commit); `clean` doesn't remove them.
+
 ## Ship and the website
 
 ```
