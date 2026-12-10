@@ -3,7 +3,8 @@
 For a branch against its base it runs, in WSL (where Xania builds):
 
 1. **format**: ``make check-format`` on the branch, as CI does.
-2. **builds**: Debug (ASan, UBSan, LSan, and libstdc++ assertions at -O0) and Release (-O2), as CI does.
+2. **builds**: Debug (ASan, UBSan, LSan, and libstdc++ assertions at -O0) and Release (-O2), as CI does. With
+   ``--fast`` (small fixes), Debug only. ``ready`` wants a full gate before upstream.
 3. **unit tests**: the whole suite on the branch, both builds (``ctest``, as CI does, plus a per-case report).
 4. **before/after**: the branch's tests applied to the *base* and run in both builds. A test that pins a bug
    should fail (or abort) on the base and pass on the branch; if it passes on both, it doesn't test the fix.
@@ -56,6 +57,7 @@ class Gate:
     changes: dict = field(default_factory=dict)
     steps: list[Step] = field(default_factory=list)
     error: str = ""
+    fast: bool = False  # Debug only: no Release build or unit tests
 
     @property
     def passed(self) -> bool:
@@ -173,7 +175,8 @@ def shared_base_dir(base_sha: str) -> str:
 LOCK_STALE_S = 4 * 3600  # a lock older than this is from a gate that died
 
 
-def run(cfg, folder: Path, branch: str, base: str = "", only: set[str] | None = None, say=print) -> Gate:
+def run(cfg, folder: Path, branch: str, base: str = "", only: set[str] | None = None, say=print,
+        fast: bool = False) -> Gate:
     """Run the gate, one at a time: base worktrees are shared between dossiers."""
     cfg.gate_dir.mkdir(parents=True, exist_ok=True)
     lock = cfg.gate_dir / "gate.lock"
@@ -182,18 +185,20 @@ def run(cfg, folder: Path, branch: str, base: str = "", only: set[str] | None = 
                            f"delete {lock} if it isn't")
     lock.write_text(f"{folder.name}, started {time.strftime('%H:%M')}", encoding="utf-8")
     try:
-        return _run(cfg, folder, branch, base, only, say)
+        return _run(cfg, folder, branch, base, only, say, fast)
     finally:
         lock.unlink(missing_ok=True)
 
 
-def _run(cfg, folder: Path, branch: str, base: str = "", only: set[str] | None = None, say=print) -> Gate:
+def _run(cfg, folder: Path, branch: str, base: str = "", only: set[str] | None = None, say=print,
+         fast: bool = False) -> Gate:
     plan = load_plan(folder)
     src = cfg.source
     branch_sha = _git(src, "rev-parse", f"{branch}^{{commit}}").strip()
     base = base or plan.get("base") or _git(src, "merge-base", branch, cfg.main_ref).strip()
     base_sha = _git(src, "rev-parse", f"{base}^{{commit}}").strip()
-    g = Gate(folder.name, branch, branch_sha, base_sha)
+    g = Gate(folder.name, branch, branch_sha, base_sha, fast=fast)
+    modes = MODES[:1] if fast else MODES
     t0 = time.time()
     sh = Shell(cfg.wsl_distro)
     want = (lambda k: only is None or any(k.startswith(o) for o in only))
@@ -274,7 +279,7 @@ echo "user: $(whoami)"
     # 2. Builds, 3. unit tests, 4. before/after
     results: dict[tuple[str, str], tuple[dict, bool]] = {}
     for where in ("branch", "base"):
-        for mode in MODES:
+        for mode in modes:
             lc = mode.lower()
             label = "the branch" if where == "branch" else "the base with the branch's tests"
             b = step(f"build.{where}.{lc}", f"{mode} build of {label}", "it compiles (-Werror)",
@@ -347,8 +352,9 @@ echo "user: $(whoami)"
                 for lc in ("debug", "release"):
                     cases, aborted = results.get((where, lc), ({}, False))
                     row[f"{where}.{lc}"] = case_status(cases, case, aborted) if (where, lc) in results else "not run"
-            pins = any(row[f"base.{m}"] in ("fail", "aborted") for m in ("debug", "release"))
-            fixed = all(row[f"branch.{m}"] == "pass" for m in ("debug", "release"))
+            ran = [m.lower() for m in modes]
+            pins = any(row[f"base.{m}"] in ("fail", "aborted") for m in ran)
+            fixed = all(row[f"branch.{m}"] == "pass" for m in ran)
             row["verdict"] = "pins the fix" if pins and fixed else "fails on the branch" if not fixed else \
                 "passes before too (doesn't pin the bug; fine for a test of behaviour that must not change)"
             ok &= fixed
@@ -506,6 +512,8 @@ def markdown(g: Gate) -> str:
            + f" in {g.seconds / 60:.0f} min, {time.strftime('%Y-%m-%d %H:%M', time.localtime(g.started))}.", ""]
     if g.error:
         out += [f"> {g.error}", ""]
+    if g.fast:
+        out += ["A **fast** gate: Debug build and unit tests only (no Release). Run the full gate before upstream.", ""]
     if g.environment:
         out += ["Environment: " + "; ".join(f"{k} {v}" for k, v in g.environment.items()), ""]
     if g.changes:

@@ -100,6 +100,9 @@ is the first one.
 
 ## Prototype: the gate
 
+`--fast` skips the two Release builds and their unit tests (about 3.5 of the permit gate's 9 minutes), for small fixes. `ready`
+wants a full gate before anything goes upstream.
+
 ```
 python -m xania_builder prototype '#1' --branch fix/1-do-get-all
 ```
@@ -167,6 +170,18 @@ error is inconclusive. Builds are worktrees of the gate's clone in `~/xania-regr
 kept and reused (a build is redone only if its stamp doesn't name its commit, and reusing one marks it as recently
 used); `clean --keep N` removes all but the N most recently used, and never main's.
 
+## Ready: is a branch ready for a PR?
+
+```
+python -m xania_builder ready <branch> [--to upstream] [--body pr.md]
+```
+
+The mechanical checks before a PR, each pass or fail with a reason: a gate passed on this exact commit (a full one,
+not `--fast`, for upstream); the gate saw the bug on the base (a new unit test failing there, or a Sim trial); the
+new unit tests pin the fix, or the body says why there are none; the body has What was wrong, The fix, and
+Verification or Testing (and for upstream a How to reproduce that says how reliably); and no American spellings in
+the lines the diff adds or in the body, except names the code already has (`ObjectType::Armor`). Exit 0 ready,
+1 not. Whether the body's claims match the evidence is for a reviewer: the workspace's `xania-pr-ready` skill.
 ## Sweep: the detectors over all of src/
 
 ```

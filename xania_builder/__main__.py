@@ -157,7 +157,8 @@ def prototype(cfg, args) -> int:
         _say("COULDN'T RUN: not enough disk space (see `clean --list`, or pass --ignore-disk)")
         return 2
     try:
-        g = gate_mod.run(cfg, folder, args.branch, args.base or "", set(args.only) if args.only else None, say=_say)
+        g = gate_mod.run(cfg, folder, args.branch, args.base or "", set(args.only) if args.only else None, say=_say,
+                         fast=args.fast)
     except (RuntimeError, OSError, subprocess.SubprocessError) as e:
         _say(f"COULDN'T RUN: {e}")
         return 2
@@ -247,6 +248,24 @@ def regress(cfg, args) -> int:
     return rg.exit_code()
 
 
+def ready(cfg, args) -> int:
+    from . import ready as ready_mod
+
+    try:
+        checks = ready_mod.check(cfg.source, Path(args.dossiers), args.branch, target=args.to,
+                                 body=Path(args.body) if args.body else None)
+    except RuntimeError as e:
+        _say(f"COULDN'T RUN: {e}")
+        return 2
+    for c in checks:
+        _say(f"  {'ok  ' if c.ok else 'FAIL'} {c.name}: {c.detail}")
+    ok = all(c.ok for c in checks)
+    _say(f"{args.branch} is {'READY' if ok else 'NOT READY'} for {'upstream' if args.to == 'upstream' else 'the fork'}")
+    if args.json:
+        print(json.dumps([c.__dict__ for c in checks], indent=1))
+    return 0 if ok else 1
+
+
 def sweep(cfg, args) -> int:
     from .lifetime import reinsert_hits
     from .research import string_view_hits
@@ -318,6 +337,8 @@ def main(argv=None) -> int:
                                              "before-after, sim, static)")
     p.add_argument("--dossiers", default=str(config_mod.REPO / "dossiers"))
     p.add_argument("--ignore-disk", action="store_true", help="run even if the host is short of disk space")
+    p.add_argument("--fast", action="store_true", help="Debug build and tests only, no Release builds (small fixes; `ready` "
+                                                        "wants a full gate before upstream)")
     p.add_argument("--json", action="store_true")
     c = sub.add_parser("clean", help="list or remove builds: gate workspaces (~13 GB a dossier), regress and ad-hoc "
                                      "builds in WSL (~4 GB each), and source checkouts in .cache")
@@ -337,6 +358,13 @@ def main(argv=None) -> int:
     rg.add_argument("--before", help="the commit before the fix (default: the merge's first parent)")
     rg.add_argument("--main", help="the fixed commit (default: upstream main)")
     rg.add_argument("--json", action="store_true")
+    rd = sub.add_parser("ready", help="is a branch ready for a PR (fork) or an upstream draft: gate on this commit, "
+                                      "proof on the base, unit tests, body sections, British English")
+    rd.add_argument("branch")
+    rd.add_argument("--to", choices=["fork", "upstream"], default="fork")
+    rd.add_argument("--body", help="the PR body to check (default: the dossier's pr.md, or pr-upstream.md)")
+    rd.add_argument("--dossiers", default=str(config_mod.REPO / "dossiers"))
+    rd.add_argument("--json", action="store_true")
     sw = sub.add_parser("sweep", help="run Builder's detectors over every function, not just a dossier's focus")
     sw.add_argument("--at", help="sweep the code at this commit or branch (default: the checkout's working tree)")
     sw.add_argument("--only", nargs="*", choices=["string_view", "lifetime"], help="only these detectors")
@@ -369,6 +397,8 @@ def main(argv=None) -> int:
         return regress(cfg, args)
     if args.cmd == "sweep":
         return sweep(cfg, args)
+    if args.cmd == "ready":
+        return ready(cfg, args)
     return research(cfg, args)
 
 
