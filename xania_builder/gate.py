@@ -460,11 +460,13 @@ def _sim(cfg, trial: dict, where: str, expect: str, checkout: str, n: int, say) 
 
 
 def _static(cfg, folder: Path, base_sha: str, branch_sha: str) -> Step:
+    from .lifetime import reinsert_hits
     from .research import string_view_hits
     from .source import Index
 
     st = Step("static", "Builder's detectors on the focus, base against branch",
-              expected="no string_view indexed like a C string is left in the focus")
+              expected="no string_view indexed like a C string, and no char put back in a room after a call that "
+                       "may have killed it, is left in the focus")
     focus = json.loads((folder / "dossier.json").read_text(encoding="utf-8"))["focus"]
     names = [f["name"] for f in focus["functions"]]
     rows = []
@@ -473,7 +475,7 @@ def _static(cfg, folder: Path, base_sha: str, branch_sha: str) -> Step:
         for label, sha in (("base", base_sha), ("branch", branch_sha)):
             root, _ = cfg.checkout_at(sha)
             ix = Index(root)
-            hits = [h for fn in ix.find(name) for h in string_view_hits(ix, fn)]
+            hits = [h for fn in ix.find(name) for h in string_view_hits(ix, fn) + reinsert_hits(ix, fn)]
             row[label] = [f"{w} at {rel}:{ln}" for w, rel, ln in hits]
         rows.append(row)
     st.data["table"] = rows
@@ -482,7 +484,7 @@ def _static(cfg, folder: Path, base_sha: str, branch_sha: str) -> Step:
     st.ok = after == 0 or after < before
     st.detail = f"{before} before, {after} after"
     if before == after == 0:
-        st.ok, st.detail = None, "doesn't apply: the focus has no string_view indexing, before or after"
+        st.ok, st.detail = None, "doesn't apply: no detector flags the focus, before or after"
     return st
 
 

@@ -160,6 +160,22 @@ It's proven only when the check fails on every run before the fix and passes on 
 error is inconclusive. Builds are worktrees of the gate's clone in `~/xania-regress/<commit>`, about 4 GB each,
 kept and reused (a build is redone only if its stamp doesn't name its commit); `clean` doesn't remove them.
 
+## Sweep: the detectors over all of src/
+
+```
+python -m xania_builder sweep [--at upstream/main] [--only string_view lifetime] [--json]
+```
+
+Research and the gate run the detectors on a dossier's focus only. `sweep` runs them over every function, which is how
+`permit ''` (abraidotti/xania#25) was found. Exit 0 with no hits, 1 with some. Two detectors:
+
+- **string_view**: a view from `args.shift()` or a `std::string_view` indexed like a C string (`name[0]` with no
+  nearby `empty()` check). The family of mattgodbolt/xania#307, #308, #310.
+- **lifetime**: a char that a call may have killed or extracted (through `raw_kill`, `extract_char` or `interpret`,
+  followed up the call graph) and that a later call puts back into a room (anything reaching `char_to_room`). The
+  family of #323 and #325: on the commits before those fixes it flags `do_at`, `do_mpat` and `spell_psy_tornado`;
+  on upstream main (ec8e764) it flags nothing. It doesn't follow `if`/`else`, so two known false hits are filtered
+  out in `lifetime.KNOWN_FALSE`. The gate's static step runs both detectors.
 ## Ship and the website
 
 ```

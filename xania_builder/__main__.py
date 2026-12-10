@@ -219,6 +219,27 @@ def regress(cfg, args) -> int:
     return rg.exit_code()
 
 
+def sweep(cfg, args) -> int:
+    from .lifetime import reinsert_hits
+    from .research import string_view_hits
+    from .source import Index
+
+    root, at = cfg.checkout_at(args.at) if args.at else (cfg.source, "the working tree")
+    ix = Index(root)
+    detectors = {"string_view": string_view_hits, "lifetime": reinsert_hits}
+    hits = [{"detector": name, "function": fn.short, "file": rel, "line": line, "what": what[1:-1] if what.count("`") == 2 and what.startswith("`") else what}
+            for name, det in detectors.items() if not args.only or name in args.only
+            for fn in ix.functions for what, rel, line in det(ix, fn)]
+    hits.sort(key=lambda h: (h["file"], h["line"]))
+    if args.json:
+        print(json.dumps({"at": at, "functions": len(ix.functions), "hits": hits}, indent=1))
+    else:
+        _say(f"sweep of {len(ix.functions)} functions at {at}: {len(hits)} hits")
+        for h in hits:
+            _say(f"  {h['file']}:{h['line']}  [{h['detector']}] {h['function']}: {h['what']}")
+    return 1 if hits else 0
+
+
 def site(cfg, args) -> int:
     from . import site as site_mod
 
@@ -285,6 +306,10 @@ def main(argv=None) -> int:
     rg.add_argument("--before", help="the commit before the fix (default: the merge's first parent)")
     rg.add_argument("--main", help="the fixed commit (default: upstream main)")
     rg.add_argument("--json", action="store_true")
+    sw = sub.add_parser("sweep", help="run Builder's detectors over every function, not just a dossier's focus")
+    sw.add_argument("--at", help="sweep the code at this commit or branch (default: the checkout's working tree)")
+    sw.add_argument("--only", nargs="*", choices=["string_view", "lifetime"], help="only these detectors")
+    sw.add_argument("--json", action="store_true")
     st = sub.add_parser("site", help="build the website of dossiers, analyses and gates (what PRs link to)")
     st.add_argument("--dossiers", default=str(config_mod.REPO / "dossiers"))
     st.add_argument("--out", default=str(config_mod.REPO / "build" / "site"))
@@ -311,6 +336,8 @@ def main(argv=None) -> int:
         return ship(cfg, args)
     if args.cmd == "regress":
         return regress(cfg, args)
+    if args.cmd == "sweep":
+        return sweep(cfg, args)
     return research(cfg, args)
 
 
