@@ -2,7 +2,8 @@
 
 A regression check (Sim's ``scenarios/test_live_fixed.py``) has to be able to fail: it should fail on the commit
 just before the fix was merged and pass on upstream main. ``regress`` finds that commit from the upstream PR,
-builds both as Debug installs in WSL, runs the check on each ``--runs`` times, and passes only when it fails every
+builds both as Debug installs in WSL, runs the check on each ``--runs`` times (stopping at the first run that rules a proof out), and passes only
+when it fails every
 time before the fix and passes every time on main. ``--expect <regex>`` makes a failure before the fix count only
 when its message matches, so a check whose own control failed (too little fighting, a stage that broke) isn't
 taken for proof.
@@ -96,6 +97,19 @@ def failure_text(output: str) -> str:
     to match."""
     lines = [m.group(1).strip() for m in re.finditer(r"^(?:>|E)\s+(.+)$", output, re.M)]
     return "\n".join(lines)[:4000]
+
+
+def hopeless(r: Run, expect: str = "") -> str:
+    """Why this one run already rules out a proof (so the rest needn't be run), or "" if it doesn't."""
+    if r.outcome not in ("passed", "failed"):
+        return f"run {r.where} was inconclusive ({r.outcome})"
+    if r.where == "before" and r.outcome == "passed":
+        return "it passed before the fix"
+    if r.where == "main" and r.outcome == "failed":
+        return "it failed on main"
+    if r.where == "before" and expect and not re.search(expect, r.failure, re.I):
+        return "it failed before the fix for another reason than --expect"
+    return ""
 
 
 def verdict(runs: list[Run], expect: str = "") -> tuple[bool, str]:
@@ -264,5 +278,8 @@ def run(cfg, pr: int, test: str, runs: int = 3, sim_repo=None, before: str = "",
             if expect and where == "before" and outcome == "failed" and not re.search(expect, failure, re.I):
                 summary += " [NOT the expected failure]"
             say(f"  run {i + 1} {where}: {outcome} ({summary})")
+            if why := hopeless(rg.runs[-1], expect):
+                say(f"  stopping: {why}, so it can't be proven")
+                return rg
     return rg
 

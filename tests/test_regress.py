@@ -7,8 +7,8 @@ from pathlib import Path
 
 import pytest
 
-from xania_builder.regress import (Run, failure_reason, failure_text, fetch_upstream, merge_parents, pytest_outcome,
-                                   verdict)
+from xania_builder.regress import (Run, failure_reason, failure_text, fetch_upstream, hopeless, merge_parents,
+                                   pytest_outcome, verdict)
 
 
 def runs(before: list[str], main: list[str]) -> list[Run]:
@@ -190,3 +190,21 @@ def test_expect_refuses_a_failure_before_the_fix_that_was_the_control():
     ok, why = verdict(mixed, expect=r"Tail move does nothing")
     assert not ok and "1 of those failed for another reason" in why
     assert verdict(mixed)[0]  # without --expect any failure counts, as before
+
+@pytest.mark.parametrize("run, expect, why", [
+    (Run("before", "passed", 1.0), "", "passed before the fix"),
+    (Run("main", "failed", 1.0), "", "failed on main"),
+    (Run("main", "error", 1.0), "", "inconclusive"),
+    (Run("before", "failed", 1.0, failure="too little fighting"), "Tail move", "another reason"),
+])
+def test_a_run_that_rules_out_a_proof_stops_the_rest(run, expect, why):
+    assert why in hopeless(run, expect)
+
+
+@pytest.mark.parametrize("run, expect", [
+    (Run("before", "failed", 1.0), ""),
+    (Run("before", "failed", 1.0, failure="the Tail move does nothing"), "Tail move"),
+    (Run("main", "passed", 1.0), "Tail move"),  # --expect is about failures before the fix only
+])
+def test_a_run_that_fits_a_proof_carries_on(run, expect):
+    assert hopeless(run, expect) == ""
