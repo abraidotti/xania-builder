@@ -178,10 +178,23 @@ python -m xania_builder ready <branch> [--to upstream] [--body pr.md]
 
 The mechanical checks before a PR, each pass or fail with a reason: a gate passed on this exact commit (a full one,
 not `--fast`, for upstream); the gate saw the bug on the base (a new unit test failing there, or a Sim trial); the
-new unit tests pin the fix, or the body says why there are none; the body has What was wrong, The fix, and
-Verification or Testing (and for upstream a How to reproduce that says how reliably); and no American spellings in
+new unit tests pin the fix, or the body says why there are none; the body has the PR layout's sections in its order (How to reproduce,
+What was wrong or What it does, The fix or The change, What players will notice, Verification, Not in this PR;
+upstream bug fixes must have How to reproduce, saying how reliably); and no American spellings in
 the lines the diff adds or in the body, except names the code already has (`ObjectType::Armor`). Exit 0 ready,
 1 not. Whether the body's claims match the evidence is for a reviewer: the workspace's `xania-pr-ready` skill.
+## Issue-check: does an issue draft follow the layout?
+
+```
+python -m xania_builder issue-check <draft.md>
+```
+
+Works out the layout from the headings (bug, decision or proposal, as the workspace's
+`docs/writing-issues-and-prs.md` defines them) and checks the `##` headings are exactly that layout's, in order; a
+bug's Summary says "Present at <commit>", its How to reproduce says how reliably and Faulty lines is a table; every
+question of a decision has a *Recommended:* answer; British English outside code. `ship` puts a dossier's
+`## How to reproduce` (from `analysis.md`) first in the PR body.
+
 ## Sweep: the detectors over all of src/
 
 ```

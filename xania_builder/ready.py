@@ -26,7 +26,10 @@ AMERICAN = re.compile(r"\b(colou?r(?<!colour)s?|armor(?:s|ed|y)?|behavior(?:s|al
                       r"cent(?:er|ers|ered)|favorites?|honors?|jewelry|humors?|neighbors?|"
                       r"analyz(?:e|ed|es|ing)|organiz(?:e|ed|es|ing|ation)|recogniz(?:e|ed|es|ing)|"
                       r"realiz(?:e|ed|es|ing)|initializ(?:e|ed|es|ing|ation))\b", re.I)
-SECTIONS = [("What was wrong",), ("The fix",), ("Verification", "Testing")]
+# The PR layout of the workspace's docs/writing-issues-and-prs.md, in order; alternatives for a feature.
+SECTIONS = [("How to reproduce",), ("What was wrong", "What it does"), ("The fix", "The change"),
+            ("What players will notice",), ("Verification",), ("Not in this PR",)]
+REQUIRED = [("What was wrong", "What it does"), ("The fix", "The change"), ("Verification",)]
 RELIABILITY = re.compile(r"\b\d+\s*(?:\w+\s+)?(?:of|/|out of)\s*\d+\b|\bevery (?:run|time)\b|\bdeterministic", re.I)
 
 
@@ -47,14 +50,34 @@ def american_words(text: str, existing: set[str] = frozenset()) -> list[str]:
     return found
 
 
-def headings(md: str) -> set[str]:
-    return {m.group(1).strip().lower() for m in re.finditer(r"^#{2,3}\s+(.+)$", md, re.M)}
+def headings(md: str) -> list[str]:
+    """The ``##`` headings, in order (``###`` inside them is free)."""
+    return [m.group(1).strip() for m in re.finditer(r"^##\s+(.+?)\s*$", md, re.M)]
+
+
+def is_feature(md: str) -> bool:
+    return any(h.lower() == "what it does" for h in headings(md))
 
 
 def missing_sections(md: str, upstream: bool) -> list[str]:
-    have = headings(md)
-    want = SECTIONS + ([("How to reproduce",)] if upstream else [])
+    have = {h.lower() for h in headings(md)}
+    want = REQUIRED + ([("How to reproduce",)] if upstream and not is_feature(md) else [])
     return [" or ".join(alts) for alts in want if not any(a.lower() in have for a in alts)]
+
+
+def section_problems(md: str) -> list[str]:
+    """Headings that aren't in the PR layout, or are out of its order."""
+    order = {a.lower(): i for i, alts in enumerate(SECTIONS) for a in alts}
+    problems, last = [], -1
+    for h in headings(md):
+        i = order.get(h.lower())
+        if i is None:
+            problems.append(f"\"{h}\" isn't a section of the layout")
+        elif i < last:
+            problems.append(f"\"{h}\" is out of order")
+        else:
+            last = i
+    return problems
 
 
 def reproduce_says_how_reliably(md: str) -> bool:
@@ -133,6 +156,8 @@ def check(source: Path, dossiers: Path, branch: str, target: str = "fork", body:
         missing = missing_sections(md, upstream)
         if missing:
             out.append(Check("body", False, "missing sections: " + ", ".join(missing)))
+        elif problems := section_problems(md):
+            out.append(Check("body", False, "; ".join(problems[:3]) + " (see docs/writing-issues-and-prs.md)"))
         elif upstream and not reproduce_says_how_reliably(md):
             out.append(Check("body", False, "How to reproduce doesn't say how reliably (e.g. \"3 runs out of 3\")"))
         else:

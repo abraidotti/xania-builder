@@ -103,6 +103,22 @@ def test_pr_body(tmp_path):
     assert "Reported as abraidotti/xania#1" in up and "Fixes #1" not in up
 
 
+def test_pr_body_puts_how_to_reproduce_first_and_follows_the_layout(tmp_path):
+    from xania_builder import ready
+
+    g = {"base_sha": "a" * 40, "branch_sha": "b" * 40, "steps": []}
+    (tmp_path / "analysis.md").write_text(ANALYSIS, encoding="utf-8")
+    without = ship.body(tmp_path, g, "upstream", "#1", "abraidotti/xania")
+    assert "## How to reproduce" not in without and ready.section_problems(without) == []
+    repro = "## How to reproduce\n\n`get all` in an empty room: aborted 3 runs out of 3.\n\n"
+    (tmp_path / "analysis.md").write_text(ANALYSIS.replace("## Answers to", repro + "## Answers to"),
+                                          encoding="utf-8")
+    up = ship.body(tmp_path, g, "upstream", "#1", "abraidotti/xania")
+    assert up.index("## How to reproduce") < up.index("## What was wrong")
+    assert "aborted 3 runs out of 3" in up
+    assert ready.section_problems(up) == [] and ready.missing_sections(up, upstream=True) == []
+
+
 def test_site_build(tmp_path):
     d = tmp_path / "dossiers" / "issue-1-x"
     d.mkdir(parents=True)

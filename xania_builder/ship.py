@@ -121,6 +121,7 @@ def body(folder: Path, g: dict, target: str, issue_ref: str, fork: str, upstream
     answers = sec.get("Answers to the dossier's questions", "")
     gameplay = re.search(r"\*\*5\. Gameplay\.\*\* (.+?)(?=\n\n\*\*\d)", answers, re.S)
     follow = sec.get("Follow-ups (not in this PR)", "")
+    repro = sec.get("How to reproduce", "")  # first, as docs/writing-issues-and-prs.md wants (required upstream)
     why = sec.get("Why debug builds abort and release builds don't", "")
     page = f"{PAGES_URL}/dossiers/{folder.name}/"
     n = re.sub(r"\D", "", issue_ref)
@@ -128,8 +129,10 @@ def body(folder: Path, g: dict, target: str, issue_ref: str, fork: str, upstream
         closes = (f"For upstream #{closes_upstream}." if target == "fork" else f"Closes upstream #{closes_upstream}.")
     else:
         closes = f"Fixes #{n}." if target == "fork" else f"Reported as {fork}#{n} (with the reproduction)."
-    parts = [lead, "", closes, "",
-             "## What was wrong", "", _first_table(root)]
+    parts = [lead, "", closes, ""]
+    if repro:
+        parts += ["## How to reproduce", "", repro, ""]
+    parts += ["## What was wrong", "", _first_table(root)]
     if why:
         parts += ["", "<details><summary>Why debug builds abort and release builds don't</summary>", "",
                   why, "", "</details>"]

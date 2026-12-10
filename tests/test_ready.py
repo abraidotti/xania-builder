@@ -34,14 +34,25 @@ def test_american_spellings_are_found_but_british_ones_and_existing_names_are_no
 
 def test_body_sections_and_the_upstream_extras():
     assert ready.missing_sections(BODY, upstream=False) == []
-    assert ready.missing_sections(BODY.replace("## Verification", "## Testing"), upstream=False) == []
-    assert ready.missing_sections(BODY.replace("## The fix", "## Changes"), upstream=False) == ["The fix"]
+    assert ready.missing_sections(BODY.replace("## Verification", "## Testing"), upstream=False) == ["Verification"]
+    assert ready.missing_sections(BODY.replace("## The fix", "## Changes"), upstream=False) == ["The fix or The change"]
     assert ready.missing_sections(BODY, upstream=True) == ["How to reproduce"]
-    assert ready.missing_sections(BODY + REPRO, upstream=True) == []
+    assert ready.missing_sections(REPRO + BODY, upstream=True) == []
+    # a feature has no bug to reproduce
+    feature = BODY.replace("## What was wrong", "## What it does").replace("## The fix", "## The change")
+    assert ready.missing_sections(feature, upstream=True) == []
+
+
+def test_sections_must_be_the_layouts_and_in_its_order():
+    assert ready.section_problems(REPRO + BODY) == []
+    assert ready.section_problems(BODY + REPRO) == ["\"How to reproduce\" is out of order"]
+    assert ready.section_problems(BODY.replace("## The fix", "## Blinding")) == [
+        "\"Blinding\" isn't a section of the layout"]
+    assert ready.section_problems(BODY + "\n### A detail\n\ntext\n") == []  # ### inside a section is free
 
 
 def test_how_to_reproduce_must_say_how_reliably_in_that_section():
-    assert ready.reproduce_says_how_reliably(BODY + REPRO)
+    assert ready.reproduce_says_how_reliably(REPRO + BODY)
     assert not ready.reproduce_says_how_reliably(BODY + "\n## How to reproduce\n\nType `permit ''`.\n")
     # a reliability elsewhere in the body doesn't count for the repro
     assert not ready.reproduce_says_how_reliably("## Verification\n\n3 of 3 runs.\n\n## How to reproduce\n\nType it.\n")
@@ -100,7 +111,7 @@ def test_a_gated_branch_with_a_good_body_is_ready_for_the_fork(branch_with_gate)
 def test_a_fast_gate_isnt_enough_for_upstream(branch_with_gate):
     src, dossiers, folder, write_gate, sha = branch_with_gate
     write_gate(fast=True)
-    (folder / "pr-upstream.md").write_text(BODY + REPRO, encoding="utf-8")
+    (folder / "pr-upstream.md").write_text(REPRO + BODY, encoding="utf-8")
     assert _by_name(ready.check(src, dossiers, "fix"))["gate"].ok
     c = _by_name(ready.check(src, dossiers, "fix", target="upstream"))
     assert not c["gate"].ok and "full gate" in c["gate"].detail

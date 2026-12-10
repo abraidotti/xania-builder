@@ -266,6 +266,21 @@ def ready(cfg, args) -> int:
     return 0 if ok else 1
 
 
+def issue_check(args) -> int:
+    from . import issue as issue_mod
+
+    p = Path(args.draft)
+    if not p.exists():
+        _say(f"COULDN'T RUN: no {p}")
+        return 2
+    checks = issue_mod.check(p.read_text(encoding="utf-8"))
+    for c in checks:
+        _say(f"  {'ok  ' if c.ok else 'FAIL'} {c.name}: {c.detail}")
+    ok = all(c.ok for c in checks)
+    _say(f"{p.name} {'follows' if ok else 'does NOT follow'} docs/writing-issues-and-prs.md")
+    return 0 if ok else 1
+
+
 def sweep(cfg, args) -> int:
     from .lifetime import reinsert_hits
     from .research import string_view_hits
@@ -365,6 +380,8 @@ def main(argv=None) -> int:
     rd.add_argument("--body", help="the PR body to check (default: the dossier's pr.md, or pr-upstream.md)")
     rd.add_argument("--dossiers", default=str(config_mod.REPO / "dossiers"))
     rd.add_argument("--json", action="store_true")
+    ic = sub.add_parser("issue-check", help="does an issue draft follow the bug, decision or proposal layout?")
+    ic.add_argument("draft")
     sw = sub.add_parser("sweep", help="run Builder's detectors over every function, not just a dossier's focus")
     sw.add_argument("--at", help="sweep the code at this commit or branch (default: the checkout's working tree)")
     sw.add_argument("--only", nargs="*", choices=["string_view", "lifetime"], help="only these detectors")
@@ -397,6 +414,8 @@ def main(argv=None) -> int:
         return regress(cfg, args)
     if args.cmd == "sweep":
         return sweep(cfg, args)
+    if args.cmd == "issue-check":
+        return issue_check(args)
     if args.cmd == "ready":
         return ready(cfg, args)
     return research(cfg, args)
