@@ -120,6 +120,7 @@ git -C "$R" cat-file -e {sha}^{{commit}}
 mkdir -p {ROOT}
 [ -d "$D" ] || git -C "$R" worktree add -q --detach "$D" {sha}
 if [ -f "$D/.regress-stamp" ] && [ "$(cat "$D/.regress-stamp")" = {sha} ] && [ -x "$D/install/bin/xania" ]; then
+  touch "$D/.regress-stamp"  # last used: what `clean --keep` goes by
   echo "BUILD cached"
   exit 0
 fi

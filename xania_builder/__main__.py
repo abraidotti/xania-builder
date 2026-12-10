@@ -175,22 +175,51 @@ def prototype(cfg, args) -> int:
 def clean(cfg, args) -> int:
     from . import disk
 
-    ws = disk.workspaces(cfg)
-    total = sum(w.gb for w in ws)
-    if args.list or not (args.dossier or args.keep is not None):
-        for w in ws:
-            _say(f"  {w.gb:6.1f} GB  {w.slug}")
-        _say(f"gate workspaces: {total:.1f} GB in {len(ws)}; host: {disk.host_free_gb():.0f} GB free")
+    if args.dossier:  # named dossiers: their gate workspaces only
+        return _clean_dossiers(cfg, args.dossier)
+    cache = config_mod.REPO / ".cache"
+    listing = {a: disk.cache_dirs(cache) if a == "cache" else disk.wsl_dirs(cfg, a) for a in (args.only or disk.AREAS)}
+    if args.list or args.keep is None:
+        for area, ws in listing.items():
+            _say(f"{area}: {sum(w.gb for w in ws):.1f} GB in {len(ws)}")
+            for w in ws:
+                _say(f"  {w.gb:6.1f} GB  {w.slug}")
+        _say(f"host: {disk.host_free_gb():.0f} GB free")
         return 0
-    if args.keep is not None:
-        targets = [w.slug for w in ws[args.keep:]]  # newest first: keep the first N
-    else:
-        known = {w.slug for w in ws}
-        targets = [w.slug for w in ws if any(w.slug == d or w.slug.startswith(f"issue-{d.lstrip('#')}-")
-                                              for d in args.dossier)]
-        missing = [d for d in args.dossier if not any(t == d or t.startswith(f"issue-{d.lstrip('#')}-")
-                                                      for t in known)]
-        for d in missing:
+    protect = disk.protected(cfg)
+    freed, removed_in = 0.0, []
+    for area, ws in listing.items():
+        targets = disk.pick(ws, args.keep, protect.get(area, set()))
+        if not targets:
+            continue
+        if area == "gate":
+            disk.remove(cfg, targets)
+        elif area == "cache":
+            disk.remove_cache(cfg.source, cache, targets)
+        else:
+            disk.remove_wsl_builds(cfg, area, targets)
+        freed += sum(w.gb for w in ws if w.slug in targets)
+        removed_in.append(area)
+        for t in targets:
+            _say(f"  removed {area}/{t}")
+    if not removed_in:
+        _say("nothing to clean")
+        return 0
+    note = (" (inside WSL: the virtual disk only shrinks on Windows if it's sparse or compacted; see the README)"
+            if set(removed_in) & set(disk.WSL_AREAS) else "")
+    _say(f"freed about {freed:.1f} GB{note}")
+    return 0
+
+
+def _clean_dossiers(cfg, dossiers: list[str]) -> int:
+    from . import disk
+
+    ws = disk.workspaces(cfg)
+    known = {w.slug for w in ws}
+    targets = [w.slug for w in ws if any(w.slug == d or w.slug.startswith(f"issue-{d.lstrip('#')}-")
+                                          for d in dossiers)]
+    for d in dossiers:
+        if not any(t == d or t.startswith(f"issue-{d.lstrip('#')}-") for t in known):
             _say(f"  no gate workspace for {d}")
     if not targets:
         _say("nothing to clean")
@@ -202,7 +231,6 @@ def clean(cfg, args) -> int:
     _say(f"freed about {freed:.1f} GB inside WSL (on Windows the virtual disk only shrinks if it's sparse or "
          "compacted; see the README)")
     return 0
-
 
 def regress(cfg, args) -> int:
     from . import regress as regress_mod
@@ -291,9 +319,12 @@ def main(argv=None) -> int:
     p.add_argument("--dossiers", default=str(config_mod.REPO / "dossiers"))
     p.add_argument("--ignore-disk", action="store_true", help="run even if the host is short of disk space")
     p.add_argument("--json", action="store_true")
-    c = sub.add_parser("clean", help="list or remove the gate's workspaces in WSL (~13 GB a dossier)")
+    c = sub.add_parser("clean", help="list or remove builds: gate workspaces (~13 GB a dossier), regress and ad-hoc "
+                                     "builds in WSL (~4 GB each), and source checkouts in .cache")
     c.add_argument("dossier", nargs="*", help="remove these dossiers' workspaces ('#1', or a folder name)")
-    c.add_argument("--keep", type=int, help="remove all but the N most recently used workspaces")
+    c.add_argument("--keep", type=int, help="in each area, remove all but the N most recently used (upstream main's "
+                                            "build is always kept)")
+    c.add_argument("--only", nargs="*", choices=["gate", "regress", "wt", "cache"], help="only these areas")
     c.add_argument("--list", action="store_true", help="only list them, with sizes (the default with no arguments)")
     rg = sub.add_parser("regress", help="prove a Sim regression check for a fix merged upstream: it must fail on "
                                         "the commit before the fix and pass on upstream main, every run")

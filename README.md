@@ -136,10 +136,16 @@ They stay so a rerun only rebuilds what changed. Before a gate starts, `prototyp
 disk lives (on Windows, the host drive) and refuses with under 20 GB left after a new workspace, warning under 40.
 
 ```
-python -m xania_builder clean              # list workspaces and their sizes
-python -m xania_builder clean '#1' '#3'    # remove those dossiers' workspaces (the dossiers stay)
-python -m xania_builder clean --keep 2     # keep only the two most recently used
+python -m xania_builder clean                    # list every area's builds and their sizes
+python -m xania_builder clean '#1' '#3'          # remove those dossiers' gate workspaces (the dossiers stay)
+python -m xania_builder clean --keep 2           # in each area, keep only the two most recently used
+python -m xania_builder clean --keep 0 --only wt # remove every ad-hoc branch build
 ```
+
+`clean` covers four areas: `gate` (`~/xania-gate`), `regress` (`~/xania-regress`), `wt` (`~/xania-wt`, ad-hoc
+branch builds, one worktree each) and `cache` (`.cache/`, the source-only checkouts on Windows that `research --at`
+and the gate read). `--keep N` always keeps upstream main's build and checkout on top of the N, since every regress
+proof runs against main. Everything it removes is a git worktree, removed through git, so nothing is left registered.
 
 On Windows, WSL's disk is one virtual file (`ext4.vhdx`) that grows as builds fill it and doesn't give space back
 to Windows by itself. Make it sparse once (`wsl --shutdown`, then `wsl --manage <distro> --set-sparse true`) and
@@ -158,7 +164,8 @@ python -m xania_builder regress 323 -k at_room_quit --sim ../wt-regress --runs 5
 
 It's proven only when the check fails on every run before the fix and passes on every run on main; a skip or an
 error is inconclusive. Builds are worktrees of the gate's clone in `~/xania-regress/<commit>`, about 4 GB each,
-kept and reused (a build is redone only if its stamp doesn't name its commit); `clean` doesn't remove them.
+kept and reused (a build is redone only if its stamp doesn't name its commit, and reusing one marks it as recently
+used); `clean --keep N` removes all but the N most recently used, and never main's.
 
 ## Sweep: the detectors over all of src/
 
