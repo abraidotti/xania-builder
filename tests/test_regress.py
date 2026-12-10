@@ -146,3 +146,21 @@ def test_a_first_parent_that_already_has_the_fix_is_refused(history):
     assert git(history["root"], "rev-list", "--parents", "-n", "1", m2).split()[1] == d
     with pytest.raises(RuntimeError, match="already in"):
         merge_parents(history["root"], m2, history["F"])
+
+
+def test_before_given_works_for_a_single_parent_merge(history, monkeypatch):
+    """#310 was a rebase merge: `--before` must be enough, without the merge being looked up (and refused)."""
+    from types import SimpleNamespace
+
+    from xania_builder import regress
+
+    def no_lookup(cfg, pr):
+        raise RuntimeError("isn't a two-parent merge; give --before explicitly")
+
+    monkeypatch.setattr(regress, "resolve", no_lookup)
+    monkeypatch.setattr(regress, "fetch_upstream", lambda *a, **k: None)  # offline: upstream/main is already here
+    cfg = SimpleNamespace(source=history["root"], upstream="x/y")
+    assert regress.commits(cfg, 310, before=history["B"]) == (history["B"], history["S"], "")
+    assert regress.commits(cfg, 310, before=history["B"], main=history["C"]) == (history["B"], history["C"], "")
+    with pytest.raises(RuntimeError, match="two-parent"):
+        regress.commits(cfg, 310)

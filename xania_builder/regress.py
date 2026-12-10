@@ -181,20 +181,27 @@ def merge_parents(source, merge: str, fix_head: str) -> tuple[str, str, str]:
     return before, main, fix_head
 
 
+def commits(cfg, pr: int, before: str = "", main: str = "") -> tuple[str, str, str]:
+    """(before, main, the fix's head) to test. With ``before`` given, the PR's merge isn't consulted (a squash or
+    rebase merge has a single parent, which is why ``before`` is needed), and main defaults to upstream main."""
+    if before:
+        if not main:
+            fetch_upstream(cfg.source, cfg.upstream, before)
+            main = "refs/remotes/upstream/main"
+        return (_git(cfg.source, "rev-parse", f"{before}^{{commit}}").strip(),
+                _git(cfg.source, "rev-parse", f"{main}^{{commit}}").strip(), "")
+    b, m, fix = resolve(cfg, pr)
+    if main:
+        m = _git(cfg.source, "rev-parse", f"{main}^{{commit}}").strip()
+    return b, m, fix
+
+
 def run(cfg, pr: int, test: str, runs: int = 3, sim_repo=None, before: str = "", main: str = "",
         file: str = "scenarios/test_live_fixed.py",
         say=print) -> Regress:
     rg = Regress(pr, test)
     try:
-        if before and main:
-            rg.before_sha = _git(cfg.source, "rev-parse", f"{before}^{{commit}}").strip()
-            rg.main_sha = _git(cfg.source, "rev-parse", f"{main}^{{commit}}").strip()
-        else:
-            rg.before_sha, rg.main_sha, rg.fix_sha = resolve(cfg, pr)
-            if before:
-                rg.before_sha = _git(cfg.source, "rev-parse", f"{before}^{{commit}}").strip()
-            if main:
-                rg.main_sha = _git(cfg.source, "rev-parse", f"{main}^{{commit}}").strip()
+        rg.before_sha, rg.main_sha, rg.fix_sha = commits(cfg, pr, before, main)
     except (RuntimeError, OSError, subprocess.SubprocessError, json.JSONDecodeError) as e:
         rg.error = str(e)
         return rg
