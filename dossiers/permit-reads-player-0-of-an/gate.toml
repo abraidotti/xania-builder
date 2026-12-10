@@ -1,0 +1,18 @@
+# What `prototype` runs for the permit '' crash, beyond format, builds and unit tests (always run).
+# Found 2026-12-10 by sweeping Builder's string_view detector over every function; not filed yet (draft in the
+# workspace's upstream-pr-drafts/fork-issue-permit-empty-arg.md).
+base = "ec8e764"   # upstream main (and the fork's main) on 2026-12-10
+title = "permit: an empty name asks whom instead of reading past the end"
+
+[[sim]]
+args = ["smoke"]
+why = "the game still boots and a player can create a character, look and quit"
+branch = "clean"
+
+[[sim]]
+args = ["pytest", "scenarios/test_live_bugs.py", "-k", "permit_empty"]
+why = "the Director (an immortal) types `permit`, then `permit ''`. The scenario is a known-bug check: it passes while the crash is there"
+base = "pass"
+base_means = "xania aborts in do_permit on `permit ''` (the known-bug check sees the crash)"
+branch = "fail"
+branch_means = "xania replies \"Permit whom?\" and survives (the known-bug check reports the bug gone and asks to be moved)"

@@ -1,0 +1,248 @@
+{
+ "schema": 1,
+ "slug": "permit-reads-player-0-of-an",
+ "branch": "fix/permit-empty-arg",
+ "branch_sha": "4111d64446539c2f7b6b3427793464f43ba00607",
+ "base_sha": "ec8e7644d1e89997129251188c3b459c2876d490",
+ "started": 1796916094.6870983,
+ "seconds": 530.0,
+ "environment": {
+  "gcc": "g++-15 (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+  "cmake": "cmake version 4.2.3",
+  "os": "Ubuntu 26.04.1 LTS",
+  "distro": "Ubuntu-26.04"
+ },
+ "changes": {
+  "files": [
+   [
+    "M",
+    "src/act_wiz.cpp"
+   ],
+   [
+    "A",
+    "src/test/PermitTest.cpp"
+   ]
+  ],
+  "stat": "2 files changed, 78 insertions(+), 3 deletions(-)",
+  "commits": [
+   "4111d64 permit: an empty name asks whom instead of reading past the end"
+  ],
+  "new_tests": [
+   "permit"
+  ]
+ },
+ "steps": [
+  {
+   "key": "format",
+   "title": "clang-format (make check-format, as CI)",
+   "ok": true,
+   "expected": "no formatting differences",
+   "detail": "clean",
+   "seconds": 2.3,
+   "log": "Installing clang format static binary locally...\n/usr/bin/curl -sL --fail -m 120 --connect-timeout 3 --retry 3 --retry-max-time 360 https://github.com/muttleyxd/clang-format-static-binaries/releases/download/master-208096c1/clang-format-14_linux-amd64 -o ~/xania-gate/permit-reads-player-0-of-an/branch/.tools/clang-format-14\n~/xania-gate/permit-reads-player-0-of-an/branch/.tools/clang-format-14 --dry-run -Werror ~/xania-gate/permit-reads-player-0-of-an/branch/src/Class.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/AreaList.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/entity_balance.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/ScrollTargetValidator.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/TimeInfoData.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/update.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/Learning.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/WrappedFd.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/PracticeTabulator.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/Char.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/Pronouns.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/VnumMobiles.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/Shop.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/Types.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/act_obj.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/ObjectIndex.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/magic.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/MProgLoader.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/AFFECT_DATA.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/channels.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/SkillTables.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/Constants.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/DescriptorFilter.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/fight.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/Help.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/MobAttacks.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/ScrollTargetValidator.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/DamageMessages.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/ObjectType.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/Stats.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/Finger.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/PcCustomization.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/SkillsTabulator.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/PerEnum.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/Stats.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/CommandSet.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/SectorType.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/string_utils.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/Weapon.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/merc.h ~/xania-gate/permit-reads-player-0-of-an/branch/src/Socials.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/Alignment.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/InterpreterImpl.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/CharActFlag.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/spec_concordius.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/AreaList.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/Titles.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/magic2.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/common/Fd.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/common/mask_hostname.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/common/Time.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/common/Fd.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/common/BitOps.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/common/StandardBits.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/common/Configuration.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/common/Byte.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/common/test/ConfigurationTest.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/common/test/TimeTest.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/common/test/mask_hostname_test.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/common/test/main.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/common/mask_hostname.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/common/doorman_protocol.h ~/xania-gate/permit-reads-player-0-of-an/branch/src/common/Configuration.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/Dice.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/Visitor.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/handler.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/MProgImpl.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/doorman/Channel.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/doorman/Doorman.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/doorman/Channel.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/doorman/TelnetProtocol.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/doorman/test/TelnetProtocolTest.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/doorman/test/IdAllocatorTest.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/doorman/test/main.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/doorman/Logger.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/doorman/Doorman.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/doorman/TelnetProtocol.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/doorman/Xania.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/doorman/Logger.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/doorman/Xania.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/doorman/IdAllocator.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/doorman/IdAllocator.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/doorman/main.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/ClanCommFlag.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/clan.h ~/xania-gate/permit-reads-player-0-of-an/branch/src/Attacks.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/Learning.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/lookup.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/ArgParser.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/update.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/ObjectType.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/Worn.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/PlayerActFlag.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/Finger.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/Weapon.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/Rng.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/RoomFlag.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/phil.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/MobTrig.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/BodyPartFlag.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/ResetData.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/Direction.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/MudImpl.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/DamageMessages.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/AffectList.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/Pronouns.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/InjuredPart.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/Note.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/MobIndexData.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/act_move.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/FlagFormat.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/act_info.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/Char.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/act_info.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/skills.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/ExitFlag.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/act_comm.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/Ban.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/MProg.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/Ban.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/ride.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/TimeInfoData.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/DamageContext.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/db.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/AffectList.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/Object.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/MProg.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/MobIndexData.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/CorpseSummoner.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/AFFECT_DATA.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/save.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/BodySize.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/Lights.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/skills.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/Sex.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/save.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/DescriptorList.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/Materials.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/Duel.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/ObjectComparison.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/Flag.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/Area.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/PromptFormat.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/PromptFormat.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/ride.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/MudImpl.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/SpellTarget.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/Sex.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/BodySize.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/CorpseSummoner.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/VnumObjects.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/Position.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/string_utils_impl.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/ArmourClass.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/Races.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/Class.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/Descriptor.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/PcNutrition.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/MorphologyFlag.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/ArgParser.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/Descriptor.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/apps/map.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/apps/pfu.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/apps/pfu.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/apps/areas.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/apps/test/pfutest.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/apps/test/main.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/apps/pfumain.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/wiznet.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/SkillTables.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/AffectLocation.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/Room.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/Act.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/Logging.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/Direction.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/Note.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/MProgTriggerCtx.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/test/act_obj_test.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/test/CharTest.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/test/PracticeTabulatorTest.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/test/MProgImplTest.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/test/PromptFormatTest.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/test/fileutils.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/test/BodySizeTest.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/test/PermitTest.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/test/TitlesTest.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/test/HelpTest.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/test/magic_test.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/test/GetTest.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/test/WeaponTest.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/test/DescriptorTest.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/test/PositionTest.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/test/DuelTest.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/test/ScrollTargetValidatorTest.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/test/LoggingTest.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/test/FlagTest.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/test/SkillsTabulatorTest.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/test/CatchFormatters.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/test/ClassTest.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/test/db_test.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/test/ExtractCharTest.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/test/ObjectTest.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/test/AffectListTest.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/test/AreaTest.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/test/MemFile.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/test/VampiricDrainTest.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/test/WearTest.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/test/BansTest.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/test/TimeInfoDataTest.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/test/PronounsTest.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/test/HitChanceTest.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/test/AFFECT_DATATest.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/test/RacesTest.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/test/MockMud.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/test/ObjectComparisonTest.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/test/DamageMessagesTest.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/test/LearningTest.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/test/AttacksTest.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/test/SectorTypeTest.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/test/MaterialsTest.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/test/InjuredPartTest.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/test/lookup_test.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/test/DamageToleranceTest.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/test/CommandSetTest.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/test/MobAttacksTest.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/test/PcNutritionTest.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/test/nth_test.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/test/MProgLoaderTest.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/test/InterpreterImplTest.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/test/save_test.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/test/DiceTest.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/test/MobIndexDataTest.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/test/string_utils_test.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/test/SexTest.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/test/MockRng.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/test/WeatherDataTest.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/test/NoteTest.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/test/ObjectTypeTest.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/test/CorpseSummonerTest.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/test/HeadbuttTest.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/test/SocialsTest.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/test/ArgParserTest.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/test/MProgTest.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/test/TipsTest.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/test/main.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/test/GenericListTest.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/ObjectIndex.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/ObjectExtraFlag.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/ObjectIndexValidator.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/mob_commands.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/Tips.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/VnumRooms.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/SkillsTabulator.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/Races.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/OffensiveFlag.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/SkillNumbers.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/PracticeTabulator.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/Materials.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/HitChance.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/nth.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/Logging.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/AffectFlag.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/fight.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/Position.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/WeatherData.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/Flag.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/ExtraDescription.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/clan.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/HitChance.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/CommFlag.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/Interpreter.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/db.h ~/xania-gate/permit-reads-player-0-of-an/branch/src/PcData.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/InjuredPart.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/Columner.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/Attacks.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/Tip.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/InterpreterImpl.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/nth.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/Dice.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/Object.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/ContainerFlag.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/WeatherData.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/Rng.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/act_obj.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/MobAttacks.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/PcNutrition.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/string_utils.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/Titles.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/healer.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/DamageType.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/Mud.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/DamageTolerance.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/act_comm.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/MProgProgram.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/act_wiz.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/DescriptorList.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/Socials.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/Tips.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/act_move.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/MProgImpl.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/Format.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/lookup.h ~/xania-gate/permit-reads-player-0-of-an/branch/src/Tip.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/Room.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/special.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/MProgTypeFlag.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/Exit.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/Target.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/CharExtraFlag.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/VampiricDrain.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/CharVersion.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/MProgLoader.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/Act.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/magic.h ~/xania-gate/permit-reads-player-0-of-an/branch/src/VampiricDrain.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/SectorType.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/GenericList.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/Area.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/handler.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/ObjectComparison.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/WeaponFlag.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/act_wiz.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/main.cpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/ObjectWearFlag.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/Help.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/DamageTolerance.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/Duel.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/WrappedFd.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/Headbutt.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/ToleranceFlag.hpp ~/xania-gate/permit-reads-player-0-of-an/branch/src/CharFileMeta.hpp",
+   "data": {
+    "exit": 0
+   }
+  },
+  {
+   "key": "build.branch.debug",
+   "title": "Debug build of the branch",
+   "ok": true,
+   "expected": "it compiles (-Werror)",
+   "detail": "built in 101 s",
+   "seconds": 101.4,
+   "log": "Generating aggregated env files\nGenerated aggregated env files: ['conanbuild.sh', 'conanrun.sh']\nInstall finished successfully\n-- CMake-Conan: CONAN_GENERATORS_FOLDER=~/xania-gate/permit-reads-player-0-of-an/branch/cmake-build-debug/conan\n-- CMake-Conan: CONANFILE=~/xania-gate/permit-reads-player-0-of-an/branch/conanfile.txt\n-- Conan: Component target declared 'spdlog::spdlog'\n-- CMake-Conan: find_package(fmt) found, 'conan install' already ran\n-- Conan: Component target declared 'fmt::fmt'\n-- CMake-Conan: find_package(fmt) found, 'conan install' already ran\n-- CMake-Conan: find_package(range-v3) found, 'conan install' already ran\n-- Conan: Component target declared 'range-v3::range-v3-meta'\n-- Conan: Component target declared 'range-v3::range-v3-concepts'\n-- Conan: Target declared 'range-v3::range-v3'\n-- CMake-Conan: find_package(magic_enum) found, 'conan install' already ran\n-- Conan: Target declared 'magic_enum::magic_enum'\n-- CMake-Conan: find_package(date) found, 'conan install' already ran\n-- Conan: Component target declared 'date::date-tz'\n-- Conan: Target declared 'date::date'\n-- CMake-Conan: find_package(CURL) found, 'conan install' already ran\n-- Conan: Component target declared 'CURL::libcurl'\n-- CMake-Conan: find_package(OpenSSL) found, 'conan install' already ran\n-- Conan: Component target declared 'OpenSSL::Crypto'\n-- Conan: Component target declared 'OpenSSL::SSL'\n-- Conan: Target declared 'openssl::openssl'\n-- CMake-Conan: find_package(ZLIB) found, 'conan install' already ran\n-- Conan: Target declared 'ZLIB::ZLIB'\n-- Conan: Including build module from '~/.conan2/p/b/opensb2a02fcf50b86/p/lib/cmake/conan-official-openssl-variables.cmake'\n-- CMake-Conan: find_package(Microsoft.GSL) found, 'conan install' already ran\n-- Conan: Component target declared 'Microsoft.GSL::GSL'\n-- CMake-Conan: find_package(Catch2) found, 'conan install' already ran\n-- Conan: Component target declared 'Catch2::Catch2'\n-- Conan: Component target declared 'Catch2::Catch2WithMain'\n-- CMake-Conan: find_package(trompeloeil) found, 'conan install' already ran\n-- Conan: Target declared 'trompeloeil::trompeloeil'\n-- CMake-Conan: find_package(lyra) found, 'conan install' already ran\n-- Conan: Component target declared 'bfg::lyra'\n-- Configuring done (27.5s)\n-- Generating done (0.0s)\n-- Build files have been written to: ~/xania-gate/permit-reads-player-0-of-an/branch/cmake-build-debug\n/usr/bin/cmake --build ~/xania-gate/permit-reads-player-0-of-an/branch/cmake-build-debug",
+   "data": {
+    "exit": 0
+   }
+  },
+  {
+   "key": "unit.branch.debug",
+   "title": "Unit tests, Debug, the branch",
+   "ok": true,
+   "expected": "every test passes",
+   "detail": "1164 test cases and sections, all passed",
+   "seconds": 3.1,
+   "log": "4/4 Test #4: apps_test ........................   Passed    0.08 sec\n100% tests passed, 0 tests failed out of 4\nTotal Test time (real) =   1.51 sec",
+   "data": {
+    "exit": 0,
+    "cases": 1164,
+    "failed": [],
+    "aborted": false
+   }
+  },
+  {
+   "key": "build.branch.release",
+   "title": "Release build of the branch",
+   "ok": true,
+   "expected": "it compiles (-Werror)",
+   "detail": "built in 109 s",
+   "seconds": 109.4,
+   "log": "Generating aggregated env files\nGenerated aggregated env files: ['conanbuild.sh', 'conanrun.sh']\nInstall finished successfully\n-- CMake-Conan: CONAN_GENERATORS_FOLDER=~/xania-gate/permit-reads-player-0-of-an/branch/cmake-build-release/conan\n-- CMake-Conan: CONANFILE=~/xania-gate/permit-reads-player-0-of-an/branch/conanfile.txt\n-- Conan: Component target declared 'spdlog::spdlog'\n-- CMake-Conan: find_package(fmt) found, 'conan install' already ran\n-- Conan: Component target declared 'fmt::fmt'\n-- CMake-Conan: find_package(fmt) found, 'conan install' already ran\n-- CMake-Conan: find_package(range-v3) found, 'conan install' already ran\n-- Conan: Component target declared 'range-v3::range-v3-meta'\n-- Conan: Component target declared 'range-v3::range-v3-concepts'\n-- Conan: Target declared 'range-v3::range-v3'\n-- CMake-Conan: find_package(magic_enum) found, 'conan install' already ran\n-- Conan: Target declared 'magic_enum::magic_enum'\n-- CMake-Conan: find_package(date) found, 'conan install' already ran\n-- Conan: Component target declared 'date::date-tz'\n-- Conan: Target declared 'date::date'\n-- CMake-Conan: find_package(CURL) found, 'conan install' already ran\n-- Conan: Component target declared 'CURL::libcurl'\n-- CMake-Conan: find_package(OpenSSL) found, 'conan install' already ran\n-- Conan: Component target declared 'OpenSSL::Crypto'\n-- Conan: Component target declared 'OpenSSL::SSL'\n-- Conan: Target declared 'openssl::openssl'\n-- CMake-Conan: find_package(ZLIB) found, 'conan install' already ran\n-- Conan: Target declared 'ZLIB::ZLIB'\n-- Conan: Including build module from '~/.conan2/p/b/opens50b520e94960d/p/lib/cmake/conan-official-openssl-variables.cmake'\n-- CMake-Conan: find_package(Microsoft.GSL) found, 'conan install' already ran\n-- Conan: Component target declared 'Microsoft.GSL::GSL'\n-- CMake-Conan: find_package(Catch2) found, 'conan install' already ran\n-- Conan: Component target declared 'Catch2::Catch2'\n-- Conan: Component target declared 'Catch2::Catch2WithMain'\n-- CMake-Conan: find_package(trompeloeil) found, 'conan install' already ran\n-- Conan: Target declared 'trompeloeil::trompeloeil'\n-- CMake-Conan: find_package(lyra) found, 'conan install' already ran\n-- Conan: Component target declared 'bfg::lyra'\n-- Configuring done (30.7s)\n-- Generating done (0.0s)\n-- Build files have been written to: ~/xania-gate/permit-reads-player-0-of-an/branch/cmake-build-release\n/usr/bin/cmake --build ~/xania-gate/permit-reads-player-0-of-an/branch/cmake-build-release",
+   "data": {
+    "exit": 0
+   }
+  },
+  {
+   "key": "unit.branch.release",
+   "title": "Unit tests, Release, the branch",
+   "ok": true,
+   "expected": "every test passes",
+   "detail": "1164 test cases and sections, all passed",
+   "seconds": 0.2,
+   "log": "4/4 Test #4: apps_test ........................   Passed    0.00 sec\n100% tests passed, 0 tests failed out of 4\nTotal Test time (real) =   0.05 sec",
+   "data": {
+    "exit": 0,
+    "cases": 1164,
+    "failed": [],
+    "aborted": false
+   }
+  },
+  {
+   "key": "build.base.debug",
+   "title": "Debug build of the base with the branch's tests",
+   "ok": true,
+   "expected": "it compiles (-Werror)",
+   "detail": "built in 105 s",
+   "seconds": 105.2,
+   "log": "Generating aggregated env files\nGenerated aggregated env files: ['conanbuild.sh', 'conanrun.sh']\nInstall finished successfully\n-- CMake-Conan: CONAN_GENERATORS_FOLDER=~/xania-gate/_base-ec8e7644d1e8/cmake-build-debug/conan\n-- CMake-Conan: CONANFILE=~/xania-gate/_base-ec8e7644d1e8/conanfile.txt\n-- Conan: Component target declared 'spdlog::spdlog'\n-- CMake-Conan: find_package(fmt) found, 'conan install' already ran\n-- Conan: Component target declared 'fmt::fmt'\n-- CMake-Conan: find_package(fmt) found, 'conan install' already ran\n-- CMake-Conan: find_package(range-v3) found, 'conan install' already ran\n-- Conan: Component target declared 'range-v3::range-v3-meta'\n-- Conan: Component target declared 'range-v3::range-v3-concepts'\n-- Conan: Target declared 'range-v3::range-v3'\n-- CMake-Conan: find_package(magic_enum) found, 'conan install' already ran\n-- Conan: Target declared 'magic_enum::magic_enum'\n-- CMake-Conan: find_package(date) found, 'conan install' already ran\n-- Conan: Component target declared 'date::date-tz'\n-- Conan: Target declared 'date::date'\n-- CMake-Conan: find_package(CURL) found, 'conan install' already ran\n-- Conan: Component target declared 'CURL::libcurl'\n-- CMake-Conan: find_package(OpenSSL) found, 'conan install' already ran\n-- Conan: Component target declared 'OpenSSL::Crypto'\n-- Conan: Component target declared 'OpenSSL::SSL'\n-- Conan: Target declared 'openssl::openssl'\n-- CMake-Conan: find_package(ZLIB) found, 'conan install' already ran\n-- Conan: Target declared 'ZLIB::ZLIB'\n-- Conan: Including build module from '~/.conan2/p/b/opensb2a02fcf50b86/p/lib/cmake/conan-official-openssl-variables.cmake'\n-- CMake-Conan: find_package(Microsoft.GSL) found, 'conan install' already ran\n-- Conan: Component target declared 'Microsoft.GSL::GSL'\n-- CMake-Conan: find_package(Catch2) found, 'conan install' already ran\n-- Conan: Component target declared 'Catch2::Catch2'\n-- Conan: Component target declared 'Catch2::Catch2WithMain'\n-- CMake-Conan: find_package(trompeloeil) found, 'conan install' already ran\n-- Conan: Target declared 'trompeloeil::trompeloeil'\n-- CMake-Conan: find_package(lyra) found, 'conan install' already ran\n-- Conan: Component target declared 'bfg::lyra'\n-- Configuring done (31.9s)\n-- Generating done (0.0s)\n-- Build files have been written to: ~/xania-gate/_base-ec8e7644d1e8/cmake-build-debug\n/usr/bin/cmake --build ~/xania-gate/_base-ec8e7644d1e8/cmake-build-debug",
+   "data": {
+    "exit": 0
+   }
+  },
+  {
+   "key": "unit.base.debug",
+   "title": "Unit tests, Debug, the base with the branch's tests",
+   "ok": null,
+   "expected": "the new tests fail here (they pin the bug)",
+   "detail": "aborted: Assertion '__pos < this->_M_len' failed",
+   "seconds": 1.3,
+   "log": "/usr/include/c++/15/string_view:260: constexpr const std::basic_string_view<_CharT, _Traits>::value_type& std::basic_string_view<_CharT, _Traits>::operator[](size_type) const [with _CharT = char; _Traits = std::char_traits<char>; const_reference = const char&; size_type = long unsigned int]: Assertion '__pos < this->_M_len' failed.",
+   "data": {
+    "exit": 134,
+    "cases": 0,
+    "failed": [],
+    "aborted": true
+   }
+  },
+  {
+   "key": "build.base.release",
+   "title": "Release build of the base with the branch's tests",
+   "ok": true,
+   "expected": "it compiles (-Werror)",
+   "detail": "built in 102 s",
+   "seconds": 102.1,
+   "log": "Generating aggregated env files\nGenerated aggregated env files: ['conanbuild.sh', 'conanrun.sh']\nInstall finished successfully\n-- CMake-Conan: CONAN_GENERATORS_FOLDER=~/xania-gate/_base-ec8e7644d1e8/cmake-build-release/conan\n-- CMake-Conan: CONANFILE=~/xania-gate/_base-ec8e7644d1e8/conanfile.txt\n-- Conan: Component target declared 'spdlog::spdlog'\n-- CMake-Conan: find_package(fmt) found, 'conan install' already ran\n-- Conan: Component target declared 'fmt::fmt'\n-- CMake-Conan: find_package(fmt) found, 'conan install' already ran\n-- CMake-Conan: find_package(range-v3) found, 'conan install' already ran\n-- Conan: Component target declared 'range-v3::range-v3-meta'\n-- Conan: Component target declared 'range-v3::range-v3-concepts'\n-- Conan: Target declared 'range-v3::range-v3'\n-- CMake-Conan: find_package(magic_enum) found, 'conan install' already ran\n-- Conan: Target declared 'magic_enum::magic_enum'\n-- CMake-Conan: find_package(date) found, 'conan install' already ran\n-- Conan: Component target declared 'date::date-tz'\n-- Conan: Target declared 'date::date'\n-- CMake-Conan: find_package(CURL) found, 'conan install' already ran\n-- Conan: Component target declared 'CURL::libcurl'\n-- CMake-Conan: find_package(OpenSSL) found, 'conan install' already ran\n-- Conan: Component target declared 'OpenSSL::Crypto'\n-- Conan: Component target declared 'OpenSSL::SSL'\n-- Conan: Target declared 'openssl::openssl'\n-- CMake-Conan: find_package(ZLIB) found, 'conan install' already ran\n-- Conan: Target declared 'ZLIB::ZLIB'\n-- Conan: Including build module from '~/.conan2/p/b/opens50b520e94960d/p/lib/cmake/conan-official-openssl-variables.cmake'\n-- CMake-Conan: find_package(Microsoft.GSL) found, 'conan install' already ran\n-- Conan: Component target declared 'Microsoft.GSL::GSL'\n-- CMake-Conan: find_package(Catch2) found, 'conan install' already ran\n-- Conan: Component target declared 'Catch2::Catch2'\n-- Conan: Component target declared 'Catch2::Catch2WithMain'\n-- CMake-Conan: find_package(trompeloeil) found, 'conan install' already ran\n-- Conan: Target declared 'trompeloeil::trompeloeil'\n-- CMake-Conan: find_package(lyra) found, 'conan install' already ran\n-- Conan: Component target declared 'bfg::lyra'\n-- Configuring done (32.6s)\n-- Generating done (0.0s)\n-- Build files have been written to: ~/xania-gate/_base-ec8e7644d1e8/cmake-build-release\n/usr/bin/cmake --build ~/xania-gate/_base-ec8e7644d1e8/cmake-build-release",
+   "data": {
+    "exit": 0
+   }
+  },
+  {
+   "key": "unit.base.release",
+   "title": "Unit tests, Release, the base with the branch's tests",
+   "ok": null,
+   "expected": "the new tests fail here (they pin the bug)",
+   "detail": "1 of 1164 failed: permit/with an empty name asks whom",
+   "seconds": 0.2,
+   "log": "",
+   "data": {
+    "exit": 42,
+    "cases": 1164,
+    "failed": [
+     "permit/with an empty name asks whom"
+    ],
+    "aborted": false
+   }
+  },
+  {
+   "key": "before-after",
+   "title": "The new tests, before and after the change",
+   "ok": true,
+   "expected": "each new test fails or aborts on the base in at least one build, and passes on the branch",
+   "detail": "1 of 1 new tests pin the fix",
+   "seconds": 0.0,
+   "log": "",
+   "data": {
+    "table": [
+     {
+      "case": "permit",
+      "base.debug": "aborted",
+      "base.release": "fail",
+      "branch.debug": "pass",
+      "branch.release": "pass",
+      "verdict": "pins the fix"
+     }
+    ]
+   }
+  },
+  {
+   "key": "sim.0.branch",
+   "title": "Sim `smoke` on the branch",
+   "ok": true,
+   "expected": "it runs and finds no crash",
+   "detail": "no crash in 21 s",
+   "seconds": 21.7,
+   "log": "smoke: Smoke: create a bot, look, quit (21 s, Xania 4111d64446)\n  transcript: runs\\20261210-102858\\Smokea.log\n  result: clean",
+   "data": {
+    "measurements": {},
+    "findings": [],
+    "seconds": 20.9,
+    "commit": "4111d64446539c2f7b6b3427793464f43ba00607",
+    "outcomes": [
+     {
+      "ok": true,
+      "summary": "Smokea created"
+     },
+     {
+      "ok": true,
+      "summary": "looked around"
+     }
+    ]
+   }
+  },
+  {
+   "key": "sim.1.base",
+   "title": "Sim `pytest scenarios/test_live_bugs.py -k permit_empty` on the base",
+   "ok": true,
+   "expected": "xania aborts in do_permit on `permit ''` (the known-bug check sees the crash)",
+   "detail": "pytest exit 0: 1 passed, 2 deselected in 39.99s",
+   "seconds": 40.7,
+   "log": ".                                                                        [100%]\n1 passed, 2 deselected in 39.99s",
+   "data": {}
+  },
+  {
+   "key": "sim.1.branch",
+   "title": "Sim `pytest scenarios/test_live_bugs.py -k permit_empty` on the branch",
+   "ok": true,
+   "expected": "xania replies \"Permit whom?\" and survives (the known-bug check reports the bug gone and asks to be moved)",
+   "detail": "pytest exit 1: 1 failed, 2 deselected in 37.60s",
+   "seconds": 38.2,
+   "log": "        d = await Director.create(mud)\n        r = await d.do(\"permit\", expect=r\"Permit whom\\?\")  # control: no argument at all is handled\n        assert \"Permit whom?\" in r\n        try:\n            await d.do(\"permit ''\", expect=None, timeout=4)\n        except Exception:  # noqa: BLE001 - the connection hangs or closes as xania dies\n            pass\n        for _ in range(40):\n            if not mud.alive():\n                break\n            await asyncio.sleep(0.25)\n        crashed = not mud.alive()\n        if crashed:\n            report = mud.crash_report()\n            await mud.restart()\n            assert \"do_permit\" in report, f\"xania died, but not in do_permit:\\n{report}\"\n        else:\n            await d.close()\n>       assert crashed, \"permit '' no longer crashes xania: the bug looks fixed, so move this check to test_live_fixed.py\"\nE       AssertionError: permit '' no longer crashes xania: the bug looks fixed, so move this check to test_live_fixed.py\nE       assert False\nscenarios\\test_live_bugs.py:109: AssertionError\n=========================== short test summary info ===========================\nFAILED scenarios/test_live_bugs.py::test_permit_empty_name_crashes_debug_builds\n1 failed, 2 deselected in 37.60s",
+   "data": {}
+  },
+  {
+   "key": "static",
+   "title": "Builder's detectors on the focus, base against branch",
+   "ok": true,
+   "expected": "no string_view indexed like a C string is left in the focus",
+   "detail": "2 before, 0 after",
+   "seconds": 0.0,
+   "log": "",
+   "data": {
+    "table": [
+     {
+      "function": "do_permit",
+      "base": [
+       "`player[0]` at src/act_wiz.cpp:95",
+       "`player[0]` at src/act_wiz.cpp:98"
+      ],
+      "branch": []
+     }
+    ]
+   }
+  }
+ ],
+ "error": "",
+ "passed": true,
+ "exit_code": 0
+}
