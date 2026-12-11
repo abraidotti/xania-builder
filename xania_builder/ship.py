@@ -31,9 +31,11 @@ def _outside_code(md: str, fn) -> str:
 
 def retarget(md: str, target: str, fork: str, upstream: str) -> str:
     """Issue references, written in analyses as ``#N`` (the fork's) and ``upstream #N``, made right for the repo
-    the PR goes to: on the fork, upstream's become ``owner/repo#N``; on upstream, the fork's do."""
+    the PR goes to: on the fork, upstream's become ``owner/repo#N``; on upstream, the fork's do. A ``#N`` in a quoted
+    commit title (``*"..."*``, as Root cause tables quote them) is upstream's: the fork's main mirrors upstream."""
     def fix(text: str) -> str:
         text = re.sub(r"\bupstream #(\d+)", lambda m: f"\x00{m.group(1)}\x00", text)
+        text = re.sub(r'\*"[^"\n]*"\*', lambda t: re.sub(r"#(\d+)\b", "\x00\\1\x00", t.group(0)), text)
         if target == "upstream":
             text = re.sub(r"(?<![\w/#\[])#(\d+)\b", lambda m: f"{fork}#{m.group(1)}", text)
             return re.sub(r"\x00(\d+)\x00", r"#\1", text)

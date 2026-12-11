@@ -206,6 +206,16 @@ def test_retarget_issue_references():
     assert "Fixes abraidotti/xania#1; see #279" in up and "\n#2 in code\n" in up and up.endswith("abraidotti/xania#4")
 
 
+def test_retarget_reads_numbers_in_a_quoted_commit_title_as_upstream():
+    # The fork's main mirrors upstream, so a quoted commit title's #N is upstream's, whatever the target.
+    md = '| `f1efe85` | *"Part two of doorman PR (see #54) (#81)"* writes it; fixes #3 |'
+    fork = ship.retarget(md, "fork", "abraidotti/xania", "mattgodbolt/xania")
+    assert '*"Part two of doorman PR (see mattgodbolt/xania#54) (mattgodbolt/xania#81)"*' in fork
+    assert "fixes #3" in fork
+    up = ship.retarget(md, "upstream", "abraidotti/xania", "mattgodbolt/xania")
+    assert '*"Part two of doorman PR (see #54) (#81)"*' in up and "fixes abraidotti/xania#3" in up
+
+
 def test_unwrap_joins_paragraphs_only():
     md = ("One line\nwraps here.\n\n- item\n  continues\n- two\n\n| a |\n|---|\n\n```\nx\ny\n```\n"
           "<details><summary>s</summary>\n\nbody\nmore\n\n</details>\n## Head\ntext")
