@@ -1,0 +1,304 @@
+{
+ "schema": 1,
+ "slug": "issue-30-after-a-reconnect-xania-never-tells",
+ "branch": "upstream/178-reconnect-auth",
+ "branch_sha": "4d6d230bd5f6ac64b4257c0ab8b8be3ae898b033",
+ "base_sha": "ec8e7644d1e89997129251188c3b459c2876d490",
+ "started": 1796958941.5887413,
+ "seconds": 371.2,
+ "environment": {
+  "gcc": "g++-15 (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+  "cmake": "cmake version 4.2.3",
+  "os": "Ubuntu 26.04.1 LTS",
+  "distro": "Ubuntu-26.04"
+ },
+ "changes": {
+  "files": [
+   [
+    "M",
+    "src/Descriptor.cpp"
+   ],
+   [
+    "M",
+    "src/Descriptor.hpp"
+   ],
+   [
+    "M",
+    "src/MudImpl.cpp"
+   ],
+   [
+    "M",
+    "src/test/DescriptorTest.cpp"
+   ]
+  ],
+  "stat": "4 files changed, 45 insertions(+), 10 deletions(-)",
+  "commits": [
+   "4d6d230 Format DescriptorTest as clang-format 14 does",
+   "950ca86 Tell doorman who is playing on every way out of the lobby"
+  ],
+  "new_tests": [
+   "Leaving the lobby tells doorman who is playing"
+  ]
+ },
+ "steps": [
+  {
+   "key": "format",
+   "title": "clang-format (make check-format, as CI)",
+   "ok": true,
+   "expected": "no formatting differences",
+   "detail": "clean",
+   "seconds": 1.8,
+   "log": "~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/.tools/clang-format-14 --dry-run -Werror ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/Class.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/AreaList.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/entity_balance.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/ScrollTargetValidator.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/TimeInfoData.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/update.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/Learning.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/WrappedFd.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/PracticeTabulator.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/Char.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/Pronouns.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/VnumMobiles.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/Shop.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/Types.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/act_obj.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/ObjectIndex.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/magic.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/MProgLoader.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/AFFECT_DATA.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/channels.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/SkillTables.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/Constants.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/DescriptorFilter.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/fight.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/Help.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/MobAttacks.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/ScrollTargetValidator.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/DamageMessages.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/ObjectType.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/Stats.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/Finger.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/PcCustomization.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/SkillsTabulator.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/PerEnum.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/Stats.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/CommandSet.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/SectorType.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/string_utils.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/Weapon.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/merc.h ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/Socials.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/Alignment.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/InterpreterImpl.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/CharActFlag.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/spec_concordius.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/AreaList.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/Titles.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/magic2.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/common/Fd.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/common/mask_hostname.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/common/Time.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/common/Fd.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/common/BitOps.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/common/StandardBits.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/common/Configuration.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/common/Byte.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/common/test/ConfigurationTest.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/common/test/TimeTest.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/common/test/mask_hostname_test.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/common/test/main.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/common/mask_hostname.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/common/doorman_protocol.h ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/common/Configuration.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/Dice.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/Visitor.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/handler.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/MProgImpl.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/doorman/Channel.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/doorman/Doorman.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/doorman/Channel.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/doorman/TelnetProtocol.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/doorman/test/TelnetProtocolTest.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/doorman/test/IdAllocatorTest.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/doorman/test/main.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/doorman/Logger.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/doorman/Doorman.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/doorman/TelnetProtocol.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/doorman/Xania.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/doorman/Logger.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/doorman/Xania.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/doorman/IdAllocator.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/doorman/IdAllocator.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/doorman/main.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/ClanCommFlag.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/clan.h ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/Attacks.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/Learning.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/lookup.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/ArgParser.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/update.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/ObjectType.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/Worn.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/PlayerActFlag.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/Finger.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/Weapon.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/Rng.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/RoomFlag.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/phil.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/MobTrig.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/BodyPartFlag.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/ResetData.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/Direction.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/MudImpl.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/DamageMessages.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/AffectList.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/Pronouns.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/InjuredPart.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/Note.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/MobIndexData.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/act_move.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/FlagFormat.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/act_info.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/Char.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/act_info.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/skills.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/ExitFlag.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/act_comm.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/Ban.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/MProg.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/Ban.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/ride.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/TimeInfoData.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/DamageContext.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/db.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/AffectList.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/Object.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/MProg.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/MobIndexData.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/CorpseSummoner.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/AFFECT_DATA.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/save.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/BodySize.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/Lights.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/skills.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/Sex.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/save.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/DescriptorList.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/Materials.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/Duel.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/ObjectComparison.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/Flag.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/Area.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/PromptFormat.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/PromptFormat.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/ride.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/MudImpl.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/SpellTarget.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/Sex.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/BodySize.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/CorpseSummoner.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/VnumObjects.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/Position.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/string_utils_impl.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/ArmourClass.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/Races.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/Class.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/Descriptor.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/PcNutrition.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/MorphologyFlag.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/ArgParser.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/Descriptor.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/apps/map.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/apps/pfu.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/apps/pfu.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/apps/areas.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/apps/test/pfutest.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/apps/test/main.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/apps/pfumain.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/wiznet.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/SkillTables.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/AffectLocation.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/Room.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/Act.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/Logging.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/Direction.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/Note.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/MProgTriggerCtx.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/test/act_obj_test.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/test/CharTest.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/test/PracticeTabulatorTest.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/test/MProgImplTest.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/test/PromptFormatTest.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/test/fileutils.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/test/BodySizeTest.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/test/TitlesTest.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/test/HelpTest.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/test/magic_test.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/test/GetTest.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/test/WeaponTest.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/test/DescriptorTest.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/test/PositionTest.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/test/DuelTest.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/test/ScrollTargetValidatorTest.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/test/LoggingTest.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/test/FlagTest.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/test/SkillsTabulatorTest.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/test/CatchFormatters.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/test/ClassTest.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/test/db_test.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/test/ExtractCharTest.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/test/ObjectTest.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/test/AffectListTest.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/test/AreaTest.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/test/MemFile.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/test/VampiricDrainTest.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/test/WearTest.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/test/BansTest.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/test/TimeInfoDataTest.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/test/PronounsTest.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/test/HitChanceTest.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/test/AFFECT_DATATest.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/test/RacesTest.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/test/MockMud.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/test/ObjectComparisonTest.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/test/DamageMessagesTest.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/test/LearningTest.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/test/AttacksTest.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/test/SectorTypeTest.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/test/MaterialsTest.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/test/InjuredPartTest.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/test/lookup_test.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/test/DamageToleranceTest.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/test/CommandSetTest.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/test/MobAttacksTest.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/test/PcNutritionTest.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/test/nth_test.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/test/MProgLoaderTest.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/test/InterpreterImplTest.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/test/save_test.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/test/DiceTest.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/test/MobIndexDataTest.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/test/string_utils_test.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/test/SexTest.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/test/MockRng.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/test/WeatherDataTest.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/test/NoteTest.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/test/ObjectTypeTest.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/test/CorpseSummonerTest.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/test/HeadbuttTest.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/test/SocialsTest.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/test/ArgParserTest.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/test/MProgTest.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/test/TipsTest.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/test/main.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/test/GenericListTest.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/ObjectIndex.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/ObjectExtraFlag.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/ObjectIndexValidator.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/mob_commands.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/Tips.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/VnumRooms.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/SkillsTabulator.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/Races.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/OffensiveFlag.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/SkillNumbers.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/PracticeTabulator.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/Materials.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/HitChance.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/nth.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/Logging.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/AffectFlag.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/fight.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/Position.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/WeatherData.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/Flag.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/ExtraDescription.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/clan.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/HitChance.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/CommFlag.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/Interpreter.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/db.h ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/PcData.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/InjuredPart.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/Columner.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/Attacks.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/Tip.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/InterpreterImpl.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/nth.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/Dice.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/Object.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/ContainerFlag.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/WeatherData.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/Rng.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/act_obj.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/MobAttacks.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/PcNutrition.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/string_utils.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/Titles.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/healer.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/DamageType.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/Mud.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/DamageTolerance.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/act_comm.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/MProgProgram.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/act_wiz.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/DescriptorList.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/Socials.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/Tips.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/act_move.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/MProgImpl.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/Format.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/lookup.h ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/Tip.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/Room.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/special.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/MProgTypeFlag.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/Exit.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/Target.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/CharExtraFlag.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/VampiricDrain.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/CharVersion.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/MProgLoader.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/Act.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/magic.h ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/VampiricDrain.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/SectorType.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/GenericList.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/Area.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/handler.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/ObjectComparison.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/WeaponFlag.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/act_wiz.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/main.cpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/ObjectWearFlag.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/Help.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/DamageTolerance.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/Duel.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/WrappedFd.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/Headbutt.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/ToleranceFlag.hpp ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/src/CharFileMeta.hpp",
+   "data": {
+    "exit": 0
+   }
+  },
+  {
+   "key": "build.branch.debug",
+   "title": "Debug build of the branch",
+   "ok": true,
+   "expected": "it compiles (-Werror)",
+   "detail": "built in 10 s",
+   "seconds": 10.0,
+   "log": "/usr/bin/cmake --build ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/cmake-build-debug",
+   "data": {
+    "exit": 0
+   }
+  },
+  {
+   "key": "unit.branch.debug",
+   "title": "Unit tests, Debug, the branch",
+   "ok": true,
+   "expected": "every test passes",
+   "detail": "1262 test cases and sections, all passed",
+   "seconds": 4.9,
+   "log": "4/4 Test #4: apps_test ........................   Passed    0.20 sec\n100% tests passed, 0 tests failed out of 4\nTotal Test time (real) =   1.74 sec",
+   "data": {
+    "exit": 0,
+    "cases": 1262,
+    "failed": [],
+    "aborted": false
+   }
+  },
+  {
+   "key": "build.branch.release",
+   "title": "Release build of the branch",
+   "ok": true,
+   "expected": "it compiles (-Werror)",
+   "detail": "built in 7 s",
+   "seconds": 7.3,
+   "log": "/usr/bin/cmake --build ~/xania-gate/issue-30-after-a-reconnect-xania-never-tells/branch/cmake-build-release",
+   "data": {
+    "exit": 0
+   }
+  },
+  {
+   "key": "unit.branch.release",
+   "title": "Unit tests, Release, the branch",
+   "ok": true,
+   "expected": "every test passes",
+   "detail": "1262 test cases and sections, all passed",
+   "seconds": 0.3,
+   "log": "4/4 Test #4: apps_test ........................   Passed    0.01 sec\n100% tests passed, 0 tests failed out of 4\nTotal Test time (real) =   0.09 sec",
+   "data": {
+    "exit": 0,
+    "cases": 1262,
+    "failed": [],
+    "aborted": false
+   }
+  },
+  {
+   "key": "build.base.debug",
+   "title": "Debug build of the base with the branch's tests",
+   "ok": true,
+   "expected": "it compiles (-Werror)",
+   "detail": "built in 10 s",
+   "seconds": 10.1,
+   "log": "/usr/bin/cmake --build ~/xania-gate/_base-ec8e7644d1e8/cmake-build-debug",
+   "data": {
+    "exit": 0
+   }
+  },
+  {
+   "key": "unit.base.debug",
+   "title": "Unit tests, Debug, the base with the branch's tests",
+   "ok": null,
+   "expected": "the new tests fail here (they pin the bug)",
+   "detail": "2 of 1262 failed: Leaving the lobby tells doorman who is playing/on proceeding into the world, Leaving the lobby tells doorman who is playing/on reconnecting to a character already in the world",
+   "seconds": 3.1,
+   "log": "",
+   "data": {
+    "exit": 42,
+    "cases": 1262,
+    "failed": [
+     "Leaving the lobby tells doorman who is playing/on proceeding into the world",
+     "Leaving the lobby tells doorman who is playing/on reconnecting to a character already in the world"
+    ],
+    "aborted": false
+   }
+  },
+  {
+   "key": "build.base.release",
+   "title": "Release build of the base with the branch's tests",
+   "ok": true,
+   "expected": "it compiles (-Werror)",
+   "detail": "built in 7 s",
+   "seconds": 7.3,
+   "log": "/usr/bin/cmake --build ~/xania-gate/_base-ec8e7644d1e8/cmake-build-release",
+   "data": {
+    "exit": 0
+   }
+  },
+  {
+   "key": "unit.base.release",
+   "title": "Unit tests, Release, the base with the branch's tests",
+   "ok": null,
+   "expected": "the new tests fail here (they pin the bug)",
+   "detail": "2 of 1262 failed: Leaving the lobby tells doorman who is playing/on proceeding into the world, Leaving the lobby tells doorman who is playing/on reconnecting to a character already in the world",
+   "seconds": 0.3,
+   "log": "",
+   "data": {
+    "exit": 42,
+    "cases": 1262,
+    "failed": [
+     "Leaving the lobby tells doorman who is playing/on proceeding into the world",
+     "Leaving the lobby tells doorman who is playing/on reconnecting to a character already in the world"
+    ],
+    "aborted": false
+   }
+  },
+  {
+   "key": "before-after",
+   "title": "The new tests, before and after the change",
+   "ok": true,
+   "expected": "each new test fails or aborts on the base in at least one build, and passes on the branch",
+   "detail": "1 of 1 new tests pin the fix",
+   "seconds": 0.0,
+   "log": "",
+   "data": {
+    "table": [
+     {
+      "case": "Leaving the lobby tells doorman who is playing",
+      "base.debug": "fail",
+      "base.release": "fail",
+      "branch.debug": "pass",
+      "branch.release": "pass",
+      "verdict": "pins the fix"
+     }
+    ]
+   }
+  },
+  {
+   "key": "sim.0.branch",
+   "title": "Sim `smoke` on the branch",
+   "ok": true,
+   "expected": "it runs and finds no crash",
+   "detail": "no crash in 21 s",
+   "seconds": 21.7,
+   "log": "smoke: Smoke: create a bot, look, quit (21 s, Xania 4d6d230bd5)\n  transcript: runs\\20261210-221644\\Smokea.log\n  result: clean",
+   "data": {
+    "measurements": {},
+    "findings": [],
+    "seconds": 21.0,
+    "commit": "4d6d230bd5f6ac64b4257c0ab8b8be3ae898b033",
+    "outcomes": [
+     {
+      "ok": true,
+      "summary": "Smokea created"
+     },
+     {
+      "ok": true,
+      "summary": "looked around"
+     }
+    ]
+   }
+  },
+  {
+   "key": "sim.1.branch",
+   "title": "Sim `churn --minutes 3` on the branch",
+   "ok": true,
+   "expected": "it runs and finds no crash",
+   "detail": "no crash in 193 s (quits 240, bot errors 0, crashed False)",
+   "seconds": 193.9,
+   "log": "churn: Churn: 6 bots creating and quitting (193 s, Xania 4d6d230bd5)\n  quits 240, bot errors 0, crashed False\n  result: clean",
+   "data": {
+    "measurements": {
+     "quits": 240,
+     "bot_errors": 0,
+     "crashed": false
+    },
+    "findings": [],
+    "seconds": 193.2,
+    "commit": "4d6d230bd5f6ac64b4257c0ab8b8be3ae898b033",
+    "outcomes": []
+   }
+  },
+  {
+   "key": "sim.2.base",
+   "title": "Sim `pytest scenarios/test_live_bugs.py -k reboot_sends_a_reconnected` on the base",
+   "ok": true,
+   "expected": "after the reboot only the control is logged back in; the reconnected player gets the login screen (the known-bug check sees the bug)",
+   "detail": "pytest exit 0: 1 passed, 4 deselected in 46.66s",
+   "seconds": 47.3,
+   "log": ".                                                                        [100%]\n1 passed, 4 deselected in 46.66s",
+   "data": {}
+  },
+  {
+   "key": "sim.2.branch",
+   "title": "Sim `pytest scenarios/test_live_bugs.py -k reboot_sends_a_reconnected` on the branch",
+   "ok": true,
+   "expected": "the reconnected player is logged back in too (the known-bug check reports the bug gone and asks to be moved)",
+   "detail": "pytest exit 1: 1 failed, 4 deselected in 46.81s",
+   "seconds": 47.4,
+   "log": "                    await conn.close()\n        connects = \"\\n\".join(ln for ln in log.splitlines() if \"Incoming\" in ln)\n        assert \"Incoming reconnection on channel\" in log and f\"for {control.name}.\" in log, (\n            f\"the control {control.name} wasn't logged back in after the reboot, so the stage is wrong and the check \"\n            f\"proved nothing:\\n{connects}\")\n>       assert f\"for {back.name}.\" not in log, (\n            f\"{back.name}, who had reconnected, was logged back in after the reboot: mattgodbolt/xania#178 looks fixed, \"\n            f\"so move this check to test_live_fixed.py and flip it\\n{connects}\")\nE       AssertionError: Simbotb, who had reconnected, was logged back in after the reboot: mattgodbolt/xania#178 looks fixed, so move this check to test_live_fixed.py and flip it\nE         2026-12-11 03:21:36Z :: Incoming reconnection on channel 3 for Simbotb.\nE         2026-12-11 03:21:36Z :: Incoming reconnection on channel 1 for Simbota.\nE         2026-12-11 03:21:36Z :: Incoming reconnection on channel 0 for Directrix.\nE       assert 'for Simbotb.' not in '[Thread deb...connected.\\n'\nE         \nE         'for Simbotb.' is contained here:\nE           channel 3 for Simbotb.\nE           2026-12-11 03:21:36Z :: Simbotb@unknown has connected.\nE           2026-12-11 03:21:36Z :: Incoming reconnection on channel 1 for Simbota.\nE           2026-12-11 03:21:36Z :: Simbota@unknown has connected.\nE           2026-12-11 03:21:36Z :: Incoming reconnection on channel 0 for Directrix.\nE           2026-12-11 03:21:36Z :: Directrix@unknown has connected.\nscenarios\\test_live_bugs.py:199: AssertionError\n=========================== short test summary info ===========================\nFAILED scenarios/test_live_bugs.py::test_reboot_sends_a_reconnected_player_to_the_login_screen\n1 failed, 4 deselected in 46.81s",
+   "data": {}
+  },
+  {
+   "key": "static",
+   "title": "Builder's detectors on the focus, base against branch",
+   "ok": null,
+   "expected": "no string_view indexed like a C string, and no char put back in a room after a call that may have killed it, is left in the focus",
+   "detail": "doesn't apply: no detector flags the focus, before or after",
+   "seconds": 0.0,
+   "log": "",
+   "data": {
+    "table": [
+     {
+      "function": "MudImpl::check_reconnect",
+      "base": [],
+      "branch": []
+     },
+     {
+      "function": "Descriptor::reconnect_from_lobby",
+      "base": [],
+      "branch": []
+     },
+     {
+      "function": "MudImpl::nanny",
+      "base": [],
+      "branch": []
+     },
+     {
+      "function": "Channel::send_connect_packet",
+      "base": [],
+      "branch": []
+     },
+     {
+      "function": "Descriptor::proceed_from_lobby",
+      "base": [],
+      "branch": []
+     },
+     {
+      "function": "MudImpl::send_to_doorman",
+      "base": [],
+      "branch": []
+     }
+    ]
+   }
+  }
+ ],
+ "error": "",
+ "fast": false,
+ "passed": true,
+ "exit_code": 0
+}

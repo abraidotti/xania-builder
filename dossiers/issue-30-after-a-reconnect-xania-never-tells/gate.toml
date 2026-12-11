@@ -1,0 +1,22 @@
+# What `prototype` runs for #30 (upstream mattgodbolt/xania#178), beyond format, builds and unit tests (always run).
+base = "ec8e764"   # upstream main (and the fork's main) on 2026-12-10
+title = "Tell doorman who is playing when a player reconnects, so a reboot logs them back in"
+closes = "upstream #178"  # the upstream PR closes mattgodbolt/xania#178
+
+[[sim]]
+args = ["smoke"]
+why = "the game still boots and a player can create a character, look and quit (the lobby's normal way into the game)"
+branch = "clean"
+
+[[sim]]
+args = ["churn", "--minutes", "3"]
+why = "bots create characters and quit in a loop, through both lobby exits' code; it stops at the first crash"
+branch = "clean"
+
+[[sim]]
+args = ["pytest", "scenarios/test_live_bugs.py", "-k", "reboot_sends_a_reconnected"]
+why = "two players, one logged in normally (the control) and one reconnected to their link-dead character, go through an immortal's `reboot`. The scenario is a known-bug check: it passes while the bug is there"
+base = "pass"
+base_means = "after the reboot only the control is logged back in; the reconnected player gets the login screen (the known-bug check sees the bug)"
+branch = "fail"
+branch_means = "the reconnected player is logged back in too (the known-bug check reports the bug gone and asks to be moved)"

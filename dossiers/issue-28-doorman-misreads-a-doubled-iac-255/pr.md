@@ -10,7 +10,7 @@ Unit tests (any build: `doorman_test` alone, no MUD), each feeding `TelnetProtoc
 
 | When | Commit | What happened |
 |---|---|---|
-| 2020-08-02 | `f1efe85` | *"Part two of doorman PR (see #54) (#81)"* writes `on_subcommand`: `std::search` for `IAC SE`, then the raw bytes before it as the body. Doubled IACs aren't undone. |
+| 2020-08-02 | `f1efe85` | *"Part two of doorman PR (see mattgodbolt/xania#54) (mattgodbolt/xania#81)"* writes `on_subcommand`: `std::search` for `IAC SE`, then the raw bytes before it as the body. Doubled IACs aren't undone. |
 | 2026-04-28 | | AbigailBrady opens mattgodbolt/xania#306 with the RFC 1073 text, the 255x80 example and the `IAC SE` edge. |
 
 ## The fix
