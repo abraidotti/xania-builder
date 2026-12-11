@@ -125,8 +125,48 @@ def parse_junit(xml: str) -> dict[str, str]:
     return out
 
 
-def new_test_cases(diff: str) -> list[str]:
-    return re.findall(r'^\+\s*TEST_CASE\("([^"]+)"', diff, re.M)
+_CPP_TOKEN = re.compile(
+    r'\b(?P<kind>TEST_CASE|SECTION)\s*\(\s*"(?P<name>(?:[^"\\\n]|\\.)*)"'  # a test or section and its name
+    r'|R"(?P<delim>[^(\s]*)\(.*?\)(?P=delim)"'                            # a raw string, skipped
+    r'|"(?:[^"\\\n]|\\.)*"'                                                # a string, skipped
+    r"|'(?:[^'\\\n]|\\.)*'"                                                # a char literal, skipped
+    r'|//[^\n]*|/\*.*?\*/'                                                 # comments, skipped
+    r'|(?P<brace>[{}])', re.S)
+
+
+def test_paths(source: str) -> list[str]:
+    """Every Catch2 test case and section in a test file, as the JUnit report names them: "case",
+    "case/section", "case/section/subsection". Sections nest by the braces that follow them; braces in strings,
+    character literals and comments don't count."""
+    out: list[str] = []
+    stack: list[tuple[str, int]] = []  # (path, the brace depth its block opened at)
+    pending = ""
+    depth = 0
+    for m in _CPP_TOKEN.finditer(source):
+        if m.group("kind"):
+            name = m.group("name").replace('\\"', '"').replace("\\\\", "\\")
+            pending = name if m.group("kind") == "TEST_CASE" or not stack else f"{stack[-1][0]}/{name}"
+        elif m.group("brace") == "{":
+            depth += 1
+            if pending:
+                stack.append((pending, depth))
+                out.append(pending)
+                pending = ""
+        elif m.group("brace") == "}":
+            if stack and stack[-1][1] == depth:
+                stack.pop()
+            depth -= 1
+    return out
+
+
+def new_test_cases(before: dict[str, str], after: dict[str, str]) -> list[str]:
+    """The tests ``after`` has that ``before`` doesn't, given {file: source} for the changed test files: a new test
+    case once by its name, a new section in an existing case by its path ("case/section")."""
+    old = {p for src in before.values() for p in test_paths(src)}
+    new = [p for src in after.values() for p in test_paths(src) if p not in old]
+    added = set(new)
+    # Only the outermost: a new case's own sections are part of it.
+    return [p for p in new if not any(p.startswith(q + "/") for q in added)]
 
 
 def case_status(results: dict[str, str], case: str, aborted: bool) -> str:
@@ -168,6 +208,13 @@ def _git(root: Path, *args: str) -> str:
     return r.stdout
 
 
+def _git_show(root: Path, sha: str, path: str) -> str:
+    """A file as it is at ``sha``; "" if it isn't there (added or deleted by the change)."""
+    r = subprocess.run(["git", "-C", str(root), "show", f"{sha}:{path}"], capture_output=True, text=True,
+                       timeout=120, encoding="utf-8", errors="replace")
+    return r.stdout if r.returncode == 0 else ""
+
+
 def shared_base_dir(base_sha: str) -> str:
     return f"_base-{base_sha[:12]}"
 
@@ -205,14 +252,16 @@ def _run(cfg, folder: Path, branch: str, base: str = "", only: set[str] | None =
 
     # What changed, and the tests to replay on the base.
     diff_tests = _git(src, "diff", f"{base_sha}..{branch_sha}", "--", "src/test")
+    test_files = [f for f in _git(src, "diff", "--name-only", f"{base_sha}..{branch_sha}", "--", "src/test")
+                  .splitlines() if f.endswith(".cpp")]
     g.changes = {
         "files": [ln.split("\t", 1) for ln in _git(src, "diff", "--name-status", f"{base_sha}..{branch_sha}")
                   .splitlines()],
         "stat": _git(src, "diff", "--shortstat", f"{base_sha}..{branch_sha}").strip(),
         "commits": _git(src, "log", "--format=%h %s", f"{base_sha}..{branch_sha}").splitlines(),
-        # Test cases the diff adds that the base didn't have (an edit next to an old one can show it as added).
-        "new_tests": [t for t in new_test_cases(diff_tests) if t not in set(re.findall(
-            r'TEST_CASE\("([^"]+)"', _git(src, "grep", "-h", "TEST_CASE(", base_sha, "--", "src/test")))],
+        # Test cases and sections the branch's test files have that the base's didn't.
+        "new_tests": new_test_cases(*({f: _git_show(src, sha, f) for f in test_files}
+                                      for sha in (base_sha, branch_sha))),
     }
     work = cfg.gate_dir / g.slug
     work.mkdir(parents=True, exist_ok=True)

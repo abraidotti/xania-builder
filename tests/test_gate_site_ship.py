@@ -22,9 +22,41 @@ def test_parse_junit_and_case_status():
     assert gate.parse_junit("\n" + JUNIT) == r  # as it comes out of the shell, after a marker line
 
 
-def test_new_test_cases_from_a_diff():
-    diff = '+TEST_CASE("get all and get all.<name> in a room") {\n TEST_CASE("old one") {\n+  TEST_CASE("b") {'
-    assert gate.new_test_cases(diff) == ["get all and get all.<name> in a room", "b"]
+CHAR_TEST = '''
+TEST_CASE("Character tests", "[Char]") {
+    Char bob{mock_mud};
+    SECTION("should describe correctly") {
+        if (x) { y(); }  // a brace that isn't a section's: } {
+        SECTION("when they can see each other") { CHECK(a == "}"); CHECK(b == '{'); }
+    }
+    /* SECTION("commented out") { } */
+    auto s = R"(SECTION("in a raw string") { )";
+    SECTION("say \\"hi\\"") { }
+}
+TEST_CASE("Another") {}
+'''
+
+
+def test_test_paths_follow_section_nesting_and_skip_strings_and_comments():
+    assert gate.test_paths(CHAR_TEST) == [
+        "Character tests", "Character tests/should describe correctly",
+        "Character tests/should describe correctly/when they can see each other",
+        'Character tests/say "hi"', "Another"]
+
+
+def test_new_test_cases_names_a_new_case_once_and_a_new_section_by_its_path():
+    before = {"src/test/CharTest.cpp": CHAR_TEST}
+    after = {"src/test/CharTest.cpp": CHAR_TEST.replace(
+        'TEST_CASE("Another") {}',
+        'TEST_CASE("Another") { SECTION("new here") {} }\nTEST_CASE("Brand new") { SECTION("inside it") {} }')}
+    assert gate.new_test_cases(before, after) == ["Another/new here", "Brand new"]
+
+
+def test_new_test_cases_finds_nothing_new_when_tests_only_move_or_change_inside():
+    moved = CHAR_TEST.replace("CHECK(a == \"}\");", "CHECK(a == \"}\"); CHECK(c);")
+    assert gate.new_test_cases({"a.cpp": CHAR_TEST}, {"a.cpp": moved}) == []
+    # a file the change adds: all of its cases are new
+    assert gate.new_test_cases({"b.cpp": ""}, {"b.cpp": 'TEST_CASE("x") { SECTION("y") {} }'}) == ["x"]
 
 
 def test_wsl_path():

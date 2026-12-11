@@ -67,6 +67,22 @@ def test_a_fast_gate_builds_debug_only_and_still_judges_the_new_tests(repo_and_d
     assert ba.data["table"][0]["verdict"].startswith("passes before too")
 
 
+def test_a_new_section_in_an_old_test_case_is_judged_as_a_new_test(repo_and_dossier, monkeypatch):
+    cfg, folder = repo_and_dossier
+    src = cfg.source / "src" / "test" / "ATest.cpp"
+    src.write_text('TEST_CASE("old test") {\n    SECTION("new section") { CHECK(fixed()); }\n}\n', encoding="utf-8")
+    git(cfg.source, "commit", "-qam", "a section, not a case")
+    junit = ('<testsuites><testsuite name="x" tests="1">'
+             '<testcase classname="x" name="old test/new section"/></testsuite></testsuites>')
+    monkeypatch.setattr(FakeShell, "run", lambda self, script, timeout=3600: (
+        0, "=== junit ===\n" + junit if "xania_test -r junit" in script else ""))
+    g = gate.run(cfg, folder, "fix", only={"build", "unit", "before-after"}, say=lambda *a: None, fast=True)
+    assert g.changes["new_tests"] == ["old test/new section"]
+    ba = next(s for s in g.steps if s.key == "before-after")
+    assert [r["case"] for r in ba.data["table"]] == ["old test/new section"]
+    assert ba.data["table"][0]["branch.debug"] == "pass"
+
+
 def test_a_full_gate_builds_debug_and_release(repo_and_dossier):
     cfg, folder = repo_and_dossier
     g = gate.run(cfg, folder, "fix", only={"build", "unit"}, say=lambda *a: None)
