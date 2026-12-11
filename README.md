@@ -114,8 +114,8 @@ The gate proves the change against its base (the merge-base with the fork's main
 |---|---|
 | format | `make check-format`, as CI |
 | builds | Debug (here: ASan, UBSan, LSan, and libstdc++'s assertions, which GCC 15 turns on at -O0) and Release (-O2), as CI; `-Werror` |
-| unit tests | the whole suite on the branch in both builds (`ctest` as CI, plus Catch2's JUnit report for each case) |
-| before/after | the branch's tests applied to the **base** and run in both builds: a test that pins a bug must fail or abort there and pass on the branch; one that passes on both doesn't test the fix. A new test is a `TEST_CASE` the base doesn't have, or a new `SECTION` in one it does (judged by its path, `case/section`) |
+| unit tests | the whole suite on the branch in both builds (`ctest` as CI, plus a Catch2 JUnit report from each test program: `xania_test`, `common_test`, `doorman_test`, `apps_test`) |
+| before/after | the branch's tests applied to the **base** and run in both builds: a test that pins a bug must fail or abort there and pass on the branch; one that passes on both doesn't test the fix. A new test is a `TEST_CASE` the base doesn't have, or a new `SECTION` in one it does, in any `src/**/test/` folder. Each new test is judged by running it alone on each side (its case, then `-c` for each section) and reading the exit code: Catch2's JUnit report scrambles nested section names after a failure, so it can't be matched by name. A run that selects nothing counts as missing, never as a pass |
 | Sim | the trials in `gate.toml`, each with what it should find on the base (`reproduces` the finding, or a scenario that `pass`es while the bug is there) and on the branch (`clean`) |
 | static | Builder's detectors on the focus functions, base against branch |
 

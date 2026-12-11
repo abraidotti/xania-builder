@@ -31,6 +31,10 @@ from pathlib import Path
 
 SCHEMA = 1
 MODES = ("Debug", "Release")
+# Xania's Catch2 suites: where their sources live, and the programs ctest runs (from each one's build folder).
+TEST_SOURCES = ":(glob)src/**/test/**"  # src/test, src/common/test, src/doorman/test, src/apps/test
+TEST_PROGRAMS = ("src/test/xania_test", "src/common/test/common_test", "src/doorman/test/doorman_test",
+                 "src/apps/test/apps_test")
 
 
 @dataclass
@@ -125,6 +129,34 @@ def parse_junit(xml: str) -> dict[str, str]:
     return out
 
 
+def unit_report_script(xml: str) -> str:
+    """Bash, run in a build folder: every test program writes its JUnit report (``{xml}.<program>``) from its own
+    folder, as ctest runs it; then the first sanitizer or assertion lines, and each report after a marker line.
+    Exits with the worst exit code (``c`` from ctest, if it ran, else 0)."""
+    progs = " ".join(TEST_PROGRAMS)
+    return (f": > /tmp/catch.log; x=0; for t in {progs}; do [ -x $t ] || continue; n=$(basename $t); "
+            f"(cd $(dirname $t) && ./$n -r junit -o {xml}.$n) >> /tmp/catch.log 2>&1; r=$?; "
+            "[ $r -gt $x ] && x=$r; done; "
+            "grep -m3 -E 'Assertion|ERROR: AddressSanitizer|runtime error' /tmp/catch.log; "
+            f"for f in {xml}.*; do [ -e $f ] && {{ echo \"=== junit $(basename $f) ===\"; cat $f; echo; }}; done; "
+            "exit $(( c > x ? c : x ))")
+
+
+def split_reports(out: str) -> tuple[str, list[str]]:
+    """(the log before the first report, each JUnit report) from a unit run's output."""
+    parts = re.split(r"^=== junit[^\n]*===$", out, flags=re.M)
+    return parts[0], [p.strip() for p in parts[1:]]
+
+
+def merge_cases(reports) -> dict[str, str]:
+    """One {name: "pass" | "fail"} for several programs' reports; a name failing in any of them fails."""
+    out: dict[str, str] = {}
+    for cases in reports:
+        for name, status in cases.items():
+            out[name] = "fail" if "fail" in (status, out.get(name)) else "pass"
+    return out
+
+
 _CPP_TOKEN = re.compile(
     r'\b(?P<kind>TEST_CASE|SECTION)\s*\(\s*"(?P<name>(?:[^"\\\n]|\\.)*)"'  # a test or section and its name
     r'|R"(?P<delim>[^(\s]*)\(.*?\)(?P=delim)"'                            # a raw string, skipped
@@ -134,24 +166,24 @@ _CPP_TOKEN = re.compile(
     r'|(?P<brace>[{}])', re.S)
 
 
-def test_paths(source: str) -> list[str]:
-    """Every Catch2 test case and section in a test file, as the JUnit report names them: "case",
-    "case/section", "case/section/subsection". Sections nest by the braces that follow them; braces in strings,
-    character literals and comments don't count."""
-    out: list[str] = []
-    stack: list[tuple[str, int]] = []  # (path, the brace depth its block opened at)
-    pending = ""
+def test_parts(source: str) -> list[tuple[str, ...]]:
+    """Every Catch2 test case and section in a test file, as its names from the case down: ("case",),
+    ("case", "section"), ("case", "section", "subsection"). Sections nest by the braces that follow them; braces in
+    strings, character literals and comments don't count."""
+    out: list[tuple[str, ...]] = []
+    stack: list[tuple[tuple[str, ...], int]] = []  # (names, the brace depth its block opened at)
+    pending: tuple[str, ...] = ()
     depth = 0
     for m in _CPP_TOKEN.finditer(source):
         if m.group("kind"):
             name = m.group("name").replace('\\"', '"').replace("\\\\", "\\")
-            pending = name if m.group("kind") == "TEST_CASE" or not stack else f"{stack[-1][0]}/{name}"
+            pending = (name,) if m.group("kind") == "TEST_CASE" or not stack else stack[-1][0] + (name,)
         elif m.group("brace") == "{":
             depth += 1
             if pending:
                 stack.append((pending, depth))
                 out.append(pending)
-                pending = ""
+                pending = ()
         elif m.group("brace") == "}":
             if stack and stack[-1][1] == depth:
                 stack.pop()
@@ -159,14 +191,64 @@ def test_paths(source: str) -> list[str]:
     return out
 
 
+def test_paths(source: str) -> list[str]:
+    """Every test case and section in a test file, as the JUnit report names them when nothing fails: "case",
+    "case/section", "case/section/subsection"."""
+    return ["/".join(parts) for parts in test_parts(source)]
+
+
+def new_tests(before: dict[str, str], after: dict[str, str]) -> dict[str, dict]:
+    """The tests ``after`` has that ``before`` doesn't, given {file: source} for the changed test files, as
+    {path: {"program": the test program that holds it, "parts": its names}}: a new test case once by its name, a new
+    section in an existing case by its path ("case/section"). Only the outermost: a new case's sections are part of
+    it."""
+    old = {parts for src in before.values() for parts in test_parts(src)}
+    new = {parts: f for f, src in after.items() for parts in test_parts(src) if parts not in old}
+    return {"/".join(parts): {"program": program_for(f), "parts": list(parts)} for parts, f in new.items()
+            if not any(parts[:n] in new for n in range(1, len(parts)))}
+
+
 def new_test_cases(before: dict[str, str], after: dict[str, str]) -> list[str]:
-    """The tests ``after`` has that ``before`` doesn't, given {file: source} for the changed test files: a new test
-    case once by its name, a new section in an existing case by its path ("case/section")."""
-    old = {p for src in before.values() for p in test_paths(src)}
-    new = [p for src in after.values() for p in test_paths(src) if p not in old]
-    added = set(new)
-    # Only the outermost: a new case's own sections are part of it.
-    return [p for p in new if not any(p.startswith(q + "/") for q in added)]
+    return list(new_tests(before, after))
+
+
+def program_for(test_file: str) -> str:
+    """The test program (from TEST_PROGRAMS) built from a test source file; "" if none is."""
+    return next((p for p in TEST_PROGRAMS if test_file.startswith(p.rsplit("/", 1)[0] + "/")), "")
+
+
+def _spec_escape(name: str) -> str:
+    """A test case name as a Catch2 test spec matches it literally: its special characters backslash-escaped."""
+    return re.sub(r'([\\,\[\]*~"])', r"\\\1", name)
+
+
+def single_runs_script(tests: dict[str, dict]) -> str:
+    """Bash, run in a build folder: each new test alone (its case, then -c for each section, as Catch2 selects one
+    section), from its program's folder, printing "=== single <n> <exit code> <matched nothing> ===". Judging by exit
+    code doesn't depend on the JUnit report, whose section names Catch2 scrambles after a failure. A run that selects
+    nothing ("No tests ran" for an unknown case, exit 2; "assertions: - none -" for an unknown section, exit 0)
+    counts as matched-nothing, so it can never pass for the test."""
+    out = []
+    for n, t in enumerate(tests.values()):
+        if not t.get("program"):
+            continue
+        folder, prog = t["program"].rsplit("/", 1)
+        args = [_spec_escape(t["parts"][0])] + [a for sec in t["parts"][1:] for a in ("-c", sec)]
+        out.append(f"(cd {folder} && ./{prog} {' '.join(shlex.quote(a) for a in args)} -r compact) "
+                   f"> /tmp/single.log 2>&1 < /dev/null; r=$?; "
+                   f"echo \"=== single {n} $r $(grep -c -E 'No test cases matched|No tests ran|assertions: - none -' /tmp/single.log) ===\"; ")
+    return "".join(out)
+
+
+def single_statuses(out: str, tests: dict[str, dict]) -> dict[str, str]:
+    """{path: "pass" | "fail" | "aborted" | "missing"} from single_runs_script's output."""
+    paths = list(tests)
+    status = {}
+    for n, code, unmatched in re.findall(r"^=== single (\d+) (\d+) (\d+) ===$", out, re.M):
+        code = int(code)
+        status[paths[int(n)]] = ("missing" if int(unmatched) else "pass" if code == 0 else
+                                 "aborted" if code >= 128 else "fail")
+    return status
 
 
 def case_status(results: dict[str, str], case: str, aborted: bool) -> str:
@@ -251,8 +333,8 @@ def _run(cfg, folder: Path, branch: str, base: str = "", only: set[str] | None =
     want = (lambda k: only is None or any(k.startswith(o) for o in only))
 
     # What changed, and the tests to replay on the base.
-    diff_tests = _git(src, "diff", f"{base_sha}..{branch_sha}", "--", "src/test")
-    test_files = [f for f in _git(src, "diff", "--name-only", f"{base_sha}..{branch_sha}", "--", "src/test")
+    diff_tests = _git(src, "diff", f"{base_sha}..{branch_sha}", "--", TEST_SOURCES)
+    test_files = [f for f in _git(src, "diff", "--name-only", f"{base_sha}..{branch_sha}", "--", TEST_SOURCES)
                   .splitlines() if f.endswith(".cpp")]
     g.changes = {
         "files": [ln.split("\t", 1) for ln in _git(src, "diff", "--name-status", f"{base_sha}..{branch_sha}")
@@ -260,9 +342,10 @@ def _run(cfg, folder: Path, branch: str, base: str = "", only: set[str] | None =
         "stat": _git(src, "diff", "--shortstat", f"{base_sha}..{branch_sha}").strip(),
         "commits": _git(src, "log", "--format=%h %s", f"{base_sha}..{branch_sha}").splitlines(),
         # Test cases and sections the branch's test files have that the base's didn't.
-        "new_tests": new_test_cases(*({f: _git_show(src, sha, f) for f in test_files}
-                                      for sha in (base_sha, branch_sha))),
+        "new_tests": [],
     }
+    singles = new_tests(*({f: _git_show(src, sha, f) for f in test_files} for sha in (base_sha, branch_sha)))
+    g.changes["new_tests"] = list(singles)
     work = cfg.gate_dir / g.slug
     work.mkdir(parents=True, exist_ok=True)
     (work / "tests.patch").write_text(diff_tests, encoding="utf-8", newline="\n")
@@ -351,22 +434,20 @@ echo "user: $(whoami)"
             xml = f"/tmp/xania-gate-{g.slug}-{where}-{lc}.xml"
             u = step(f"unit.{where}.{lc}", f"Unit tests, {mode}, {label}",
                      "every test passes" if where == "branch" else "the new tests fail here (they pin the bug)",
-                     f"cd {D[where]}/cmake-build-{lc} && rm -f {xml}; "
+                     f"cd {D[where]}/cmake-build-{lc} && rm -f {xml}.*; "
                      + ("ctest --output-on-failure > /tmp/ctest.log 2>&1; c=$?; tail -5 /tmp/ctest.log; "
                         if where == "branch" else "c=0; ")
-                     + f"./src/test/xania_test -r junit -o {xml} > /tmp/catch.log 2>&1; x=$?; "
-                     "grep -m3 -E 'Assertion|ERROR: AddressSanitizer|runtime error' /tmp/catch.log; "
-                     f"echo '=== junit ==='; cat {xml} 2>/dev/null; exit $(( c > x ? c : x ))")
+                     + single_runs_script(singles) + unit_report_script(xml))
             if not u:
                 continue
             out = u.data.pop("output")
-            junit = out.split("=== junit ===", 1)[1] if "=== junit ===" in out else ""
-            cases = parse_junit(junit)
+            log, reports = split_reports(out)
+            cases = merge_cases(parse_junit(r) for r in reports)
             # A run that died (an assertion, ASan, or any signal: 134 abort, 139 segfault) leaves no full report.
             died = u.data.get("exit", 0) >= 128 or bool(re.search(r"Assertion '.*' failed|ERROR: AddressSanitizer", out))
-            aborted = died and (not cases or "</testsuites>" not in junit)
-            results[(where, lc)] = (cases, aborted)
-            u.log = _tail(out.split("=== junit ===", 1)[0], 15)
+            aborted = died and (not cases or any("</testsuites>" not in r for r in reports))
+            results[(where, lc)] = (cases, aborted, single_statuses(out, singles))
+            u.log = _tail(re.sub(r"^=== single .*$\n?", "", log, flags=re.M), 15)
             fails = sorted(k for k, v in cases.items() if v == "fail")
             u.data.update(cases=len(cases), failed=fails, aborted=aborted)
             if where == "branch":
@@ -399,8 +480,9 @@ echo "user: $(whoami)"
             row = {"case": case}
             for where in ("base", "branch"):
                 for lc in ("debug", "release"):
-                    cases, aborted = results.get((where, lc), ({}, False))
-                    row[f"{where}.{lc}"] = case_status(cases, case, aborted) if (where, lc) in results else "not run"
+                    cases, aborted, alone = results.get((where, lc), ({}, False, {}))
+                    row[f"{where}.{lc}"] = ("not run" if (where, lc) not in results else
+                                            alone.get(case) or case_status(cases, case, aborted))
             ran = [m.lower() for m in modes]
             pins = any(row[f"base.{m}"] in ("fail", "aborted") for m in ran)
             fixed = all(row[f"branch.{m}"] == "pass" for m in ran)

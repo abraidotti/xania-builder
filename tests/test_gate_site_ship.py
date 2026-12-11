@@ -59,6 +59,35 @@ def test_new_test_cases_finds_nothing_new_when_tests_only_move_or_change_inside(
     assert gate.new_test_cases({"b.cpp": ""}, {"b.cpp": 'TEST_CASE("x") { SECTION("y") {} }'}) == ["x"]
 
 
+def test_several_programs_reports_merge_and_a_failure_anywhere_wins():
+    a = '<testsuites><testsuite><testcase name="x"/><testcase name="y"/></testsuite></testsuites>'
+    b = '<testsuites><testsuite><testcase name="y"><failure/></testcase><testcase name="z"/></testsuite></testsuites>'
+    log, reports = gate.split_reports(f"Assertion failed\n=== junit r.xania_test ===\n{a}\n=== junit r.doorman_test ===\n{b}\n")
+    assert log.strip() == "Assertion failed"
+    assert gate.merge_cases(gate.parse_junit(r) for r in reports) == {"x": "pass", "y": "fail", "z": "pass"}
+    assert gate.split_reports(f"=== junit ===\n{a}")[1] == [a]  # the plain marker, as older output had
+
+
+def test_new_tests_know_their_program_and_names():
+    before = {"src/doorman/test/T.cpp": 'TEST_CASE("Telnet") { SECTION("a/b") {} }'}
+    after = {"src/doorman/test/T.cpp": 'TEST_CASE("Telnet") { SECTION("a/b") { SECTION("c, d") {} } }'}
+    assert gate.new_tests(before, after) == {
+        "Telnet/a/b/c, d": {"program": "src/doorman/test/doorman_test", "parts": ["Telnet", "a/b", "c, d"]}}
+    assert gate.program_for("src/test/CharTest.cpp") == "src/test/xania_test"
+    assert gate.program_for("src/apps/test/test_data/x.are") == "src/apps/test/apps_test"
+    assert gate.program_for("docs/x.cpp") == ""
+
+
+def test_spec_escape_makes_catch2_test_specs_literal():
+    assert gate._spec_escape("get all, then [some] *x~") == r"get all\, then \[some\] \*x\~"
+
+
+def test_single_statuses_from_exit_codes():
+    tests = {"a": {}, "b": {}, "c": {}, "d": {}}
+    out = "=== single 0 0 0 ===\n=== single 1 42 0 ===\n=== single 2 134 0 ===\n=== single 3 0 1 ===\n"
+    assert gate.single_statuses(out, tests) == {"a": "pass", "b": "fail", "c": "aborted", "d": "missing"}
+
+
 def test_wsl_path():
     assert gate.wsl_path("C:\\Users\\a\\x") == "/mnt/c/Users/a/x"
 
