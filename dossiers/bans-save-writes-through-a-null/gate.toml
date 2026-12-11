@@ -1,0 +1,18 @@
+# What `prototype` runs for #15's C3 (Bans::save writes through a null FILE*), beyond format, builds and unit tests.
+# The Sim check is #15's, which asserts the correct behaviour: it fails on the base and passes on the branch, and
+# moves to test_live_fixed.py once the fix merges upstream.
+base = "ec8e764"   # upstream main (and the fork's main) on 2026-12-11
+title = "Bans::save: stop when the ban file can't be opened for writing"
+
+[[sim]]
+args = ["smoke"]
+why = "the game still boots and a player can create a character, look and quit"
+branch = "clean"
+
+[[sim]]
+args = ["pytest", "scenarios/test_live_rom24b6.py", "-k", "permban_survives"]
+why = "the ban file is replaced by a directory, so it can't be opened for writing, and the Director (an immortal) types `permban example.com all`"
+base = "fail"
+base_means = "xania crashes in Bans::save (SIGSEGV in fmt::print on the null FILE*)"
+branch = "pass"
+branch_means = "xania replies \"Bans updated.\" and stays up"

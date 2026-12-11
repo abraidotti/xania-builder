@@ -1,0 +1,187 @@
+{
+ "schema": 1,
+ "idea": {
+  "kind": "issue",
+  "ref": "#15",
+  "title": "Bans::save writes through a null FILE* when the ban file can't be opened",
+  "text": "Bans::save writes through a null FILE* when the ban file can't be opened",
+  "url": "https://github.com/abraidotti/xania/issues/15",
+  "labels": []
+ },
+ "focus": {
+  "functions": [
+   {
+    "name": "Bans::save",
+    "where": "src/Ban.cpp:155",
+    "lines": 16
+   },
+   {
+    "name": "do_permban",
+    "where": "src/Ban.cpp:37",
+    "lines": 1
+   }
+  ],
+  "files": [
+   "src/Ban.cpp"
+  ],
+  "commands": [
+   "permban"
+  ],
+  "lines": [],
+  "stack": [],
+  "why": {
+   "function:Bans::save": "named with --symbol",
+   "function:do_permban": "handles the 'permban' command"
+  }
+ },
+ "commit": "ec8e7644d1e89997129251188c3b459c2876d490",
+ "dirty": false,
+ "generated": 1797000589.007708,
+ "gate": {
+  "builds": [
+   "Debug (ASan, UBSan, LSan, libstdc++ assertions)",
+   "Release (-O2)"
+  ],
+  "unit_tests": [
+   "src/apps/test/pfutest.cpp",
+   "src/test/BansTest.cpp",
+   "src/test/NoteTest.cpp"
+  ],
+  "sim": [
+   {
+    "command": "smoke",
+    "why": "the game still boots and a player can log in"
+   },
+   {
+    "command": "pytest scenarios/test_live_rom24b6.py",
+    "why": "it sends the commands involved"
+   }
+  ],
+  "regressions": []
+ },
+ "sections": [
+  {
+   "key": "explorer",
+   "title": "Explorer insights",
+   "facts": [
+    "Bug check `content.vanish-on-save` (present, wrong-behaviour): Drops that vanish when the finder saves. mentions `save`"
+   ],
+   "questions": [
+    "No Explorer code check covers this. Should one be added for the faulty pattern, so other places with it show up and the fix shows as `fixed`?"
+   ],
+   "note": ""
+  },
+  {
+   "key": "architecture",
+   "title": "Architecture",
+   "facts": [
+    "`Bans::save` is defined at src/Ban.cpp:155-170 (16 lines): `void Bans::save()`",
+    "Called from `upgrade_players` (src/apps/pfu.cpp:53), `Bans::ban_site` (src/Ban.cpp:66), `Bans::allow_site` (src/Ban.cpp:116), `Notes::save` (src/Note.cpp:92), `NoteHandler::write_to` (src/Note.cpp:171), `CharSaver::save` (src/save.cpp:840), `save_char_obj` (src/save.cpp:883)",
+    "`save` calls `check_enum_bit`, `close` (6 definitions), `open_write` (2 definitions), `serialize_flags`, `unlink`",
+    "`do_permban` is defined at src/Ban.cpp:37-37 (1 lines): `void do_permban(Char *ch, ArgParser args)`",
+    "`do_permban` handles the command(s) `permban` (minimum position Dead, src/InterpreterImpl.cpp:313)",
+    "`do_permban` calls `ban_site`, `bans`",
+    "`src/Ban.cpp`: 220 lines, 18 functions"
+   ],
+   "questions": [
+    "Is the change local to these functions, or does the fix belong in a shared helper their callers use too?",
+    "Does every caller (including automatic ones) still get the behaviour it expects?"
+   ],
+   "note": ""
+  },
+  {
+   "key": "patterns",
+   "title": "Design patterns",
+   "facts": [
+    "In `do_permban`: ArgParser x1 (modern)",
+    "140 other functions share the signature `(Char *ch, ArgParser args)`; in the same file: `allow_site`, `do_allow`, `do_ban`",
+    "Across src/: act() 788, std::string_view 628, ArgParser 403, matches()/matches_start() 290, range-for over contents 271, fmt::format 211, sprintf/strcpy/strcat 19, '\\0' terminator checks 13, char buffers 10"
+   ],
+   "questions": [
+    "Which existing idiom does the change follow, and does it leave the function more consistent?",
+    "Is there a helper already (in the same file or a header) that does what the change needs?"
+   ],
+   "note": ""
+  },
+  {
+   "key": "debt",
+   "title": "Technical debt",
+   "facts": [
+    "No debt markers found in the focus."
+   ],
+   "questions": [
+    "Are the other places with the same pattern the same bug, and do they belong in this change?",
+    "What debt does the change pay down while it's here, and what does it deliberately leave?",
+    "Does the change add any (a special case, a duplicated check, a new legacy idiom)?"
+   ],
+   "note": ""
+  },
+  {
+   "key": "gameplay",
+   "title": "Gameplay",
+   "facts": [
+    "Players reach this with `permban` (from position Dead up).",
+    "Messages `save` can show: \"Error opening ban file for write\"",
+    "Balance numbers Explorer models from these files: none (the change is behaviour, not balance; Explorer's predictions shouldn't move)"
+   ],
+   "questions": [
+    "What does a player notice before and after (messages, what they get, what's refused)?",
+    "Can a careless or abusive player use the change (or the old behaviour) to their advantage?",
+    "Does it change balance for any class, race or level range? If so, which Explorer numbers?"
+   ],
+   "note": ""
+  },
+  {
+   "key": "docs",
+   "title": "Documentation",
+   "facts": [
+    "Help `ALLOW BAN PERMBAN PERMIT` (area/Help.are:1206, level 98): Syntax: ",
+    "Help `SUMMARY` mentions `save` (area/Help.are:59)",
+    "Help `QUIT SAVE` mentions `save` (area/Help.are:1024)",
+    "Help `FORCE` mentions `save` (area/Help.are:1299)"
+   ],
+   "questions": [
+    "Does any help entry describe the behaviour being changed, and does it need rewording?",
+    "Does the change need a note anywhere else (README, release notes, an issue comment)?"
+   ],
+   "note": ""
+  },
+  {
+   "key": "tests",
+   "title": "Test coverage",
+   "facts": [
+    "`src/apps/test/pfutest.cpp`: mentions save",
+    "`src/test/BansTest.cpp`: includes Ban.hpp",
+    "`src/test/NoteTest.cpp`: mentions save",
+    "No unit test calls `do_permban`.",
+    "Sim `scenarios/test_live_rom24b6.py` sends `permban`"
+   ],
+   "questions": [
+    "Which unit test pins the fixed behaviour (a test that fails before the change)?",
+    "Which Sim trial or scenario shows it from a player's side, and should a new one be added?"
+   ],
+   "note": ""
+  },
+  {
+   "key": "history",
+   "title": "History",
+   "facts": [
+    "`save` (16 lines) comes from 6 commits; the most: `7b644a6` (2021-07-16, snellers): C++ify the Ban code: (8 lines); `82c7974` (2025-05-13, snellers): Step 3: remove the Bans singleton and make it a member of Mud. (3 lines); `33a9553` (2020-07-05, Matt Godbolt): Initial import of just code, areas, and html (2 lines); `67c49c7` (2020-08-04, Phil Norman): s/FALSE/false/g;s/TRUE/true/g (1 lines)",
+    "`do_permban` (1 lines) comes from 1 commits; the most: `82c7974` (2025-05-13, snellers): Step 3: remove the Bans singleton and make it a member of Mud. (1 lines)",
+    "Debug builds add `-fno-omit-frame-pointer -fsanitize=leak -fsanitize=address -fsanitize=undefined`",
+    "Release builds add `-O2 -DNDEBUG -Wno-error=array-bounds`",
+    "Upstream PR [#328](https://github.com/mattgodbolt/xania/pull/328) (open): Tell doorman who is playing when a player reconnects, so a reboot logs them back in (mentions `save`)",
+    "Upstream PR [#326](https://github.com/mattgodbolt/xania/pull/326) (open): Titles: only punctuation that follows a word abuts the name (mentions `save`)",
+    "Upstream PR [#317](https://github.com/mattgodbolt/xania/pull/317) (merged): Give the dragon race a tail (mentions `save`)",
+    "Upstream issue [#192](https://github.com/mattgodbolt/xania/issues/192) (open): APPLY_SAVING_ROD etc all map to saving throw (mentions `save`)",
+    "Upstream issue [#44](https://github.com/mattgodbolt/xania/issues/44) (open): fread_obj no match no helpful bug... (mentions `save`)"
+   ],
+   "questions": [
+    "When did the behaviour start, and why did nobody notice until now?",
+    "Did a toolchain change (compiler, flags, sanitizers) make it show, or change how it shows?",
+    "Has upstream seen or tried this before, and does the change fit what was decided then?"
+   ],
+   "note": ""
+  }
+ ]
+}

@@ -1,0 +1,260 @@
+{
+ "schema": 1,
+ "slug": "bans-save-writes-through-a-null",
+ "branch": "upstream/15-ban-save-null-file",
+ "branch_sha": "2ee514a93569c547f777fc146f4a39cebde90066",
+ "base_sha": "ec8e7644d1e89997129251188c3b459c2876d490",
+ "started": 1797001130.8643212,
+ "seconds": 151.5,
+ "environment": {
+  "gcc": "g++-15 (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+  "cmake": "cmake version 4.2.3",
+  "os": "Ubuntu 26.04.1 LTS",
+  "distro": "Ubuntu-26.04"
+ },
+ "changes": {
+  "files": [
+   [
+    "M",
+    "src/Ban.cpp"
+   ],
+   [
+    "M",
+    "src/test/BansTest.cpp"
+   ]
+  ],
+  "stat": "2 files changed, 32 insertions(+)",
+  "commits": [
+   "2ee514a Bans::save: stop when the ban file can't be opened for writing"
+  ],
+  "new_tests": [
+   "bans/ban site/permanent, ban file can't be written",
+   "bans/ban site/temporary, ban file can't be written"
+  ]
+ },
+ "steps": [
+  {
+   "key": "format",
+   "title": "clang-format (make check-format, as CI)",
+   "ok": true,
+   "expected": "no formatting differences",
+   "detail": "clean",
+   "seconds": 2.0,
+   "log": "~/xania-gate/bans-save-writes-through-a-null/branch/.tools/clang-format-14 --dry-run -Werror ~/xania-gate/bans-save-writes-through-a-null/branch/src/Class.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/AreaList.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/entity_balance.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/ScrollTargetValidator.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/TimeInfoData.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/update.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/Learning.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/WrappedFd.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/PracticeTabulator.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/Char.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/Pronouns.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/VnumMobiles.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/Shop.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/Types.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/act_obj.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/ObjectIndex.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/magic.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/MProgLoader.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/AFFECT_DATA.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/channels.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/SkillTables.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/Constants.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/DescriptorFilter.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/fight.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/Help.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/MobAttacks.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/ScrollTargetValidator.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/DamageMessages.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/ObjectType.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/Stats.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/Finger.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/PcCustomization.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/SkillsTabulator.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/PerEnum.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/Stats.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/CommandSet.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/SectorType.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/string_utils.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/Weapon.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/merc.h ~/xania-gate/bans-save-writes-through-a-null/branch/src/Socials.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/Alignment.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/InterpreterImpl.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/CharActFlag.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/spec_concordius.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/AreaList.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/Titles.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/magic2.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/common/Fd.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/common/mask_hostname.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/common/Time.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/common/Fd.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/common/BitOps.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/common/StandardBits.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/common/Configuration.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/common/Byte.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/common/test/ConfigurationTest.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/common/test/TimeTest.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/common/test/mask_hostname_test.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/common/test/main.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/common/mask_hostname.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/common/doorman_protocol.h ~/xania-gate/bans-save-writes-through-a-null/branch/src/common/Configuration.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/Dice.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/Visitor.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/handler.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/MProgImpl.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/doorman/Channel.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/doorman/Doorman.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/doorman/Channel.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/doorman/TelnetProtocol.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/doorman/test/TelnetProtocolTest.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/doorman/test/IdAllocatorTest.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/doorman/test/main.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/doorman/Logger.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/doorman/Doorman.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/doorman/TelnetProtocol.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/doorman/Xania.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/doorman/Logger.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/doorman/Xania.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/doorman/IdAllocator.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/doorman/IdAllocator.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/doorman/main.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/ClanCommFlag.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/clan.h ~/xania-gate/bans-save-writes-through-a-null/branch/src/Attacks.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/Learning.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/lookup.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/ArgParser.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/update.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/ObjectType.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/Worn.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/PlayerActFlag.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/Finger.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/Weapon.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/Rng.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/RoomFlag.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/phil.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/MobTrig.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/BodyPartFlag.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/ResetData.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/Direction.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/MudImpl.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/DamageMessages.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/AffectList.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/Pronouns.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/InjuredPart.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/Note.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/MobIndexData.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/act_move.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/FlagFormat.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/act_info.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/Char.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/act_info.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/skills.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/ExitFlag.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/act_comm.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/Ban.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/MProg.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/Ban.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/ride.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/TimeInfoData.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/DamageContext.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/db.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/AffectList.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/Object.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/MProg.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/MobIndexData.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/CorpseSummoner.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/AFFECT_DATA.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/save.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/BodySize.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/Lights.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/skills.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/Sex.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/save.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/DescriptorList.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/Materials.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/Duel.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/ObjectComparison.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/Flag.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/Area.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/PromptFormat.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/PromptFormat.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/ride.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/MudImpl.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/SpellTarget.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/Sex.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/BodySize.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/CorpseSummoner.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/VnumObjects.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/Position.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/string_utils_impl.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/ArmourClass.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/Races.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/Class.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/Descriptor.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/PcNutrition.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/MorphologyFlag.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/ArgParser.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/Descriptor.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/apps/map.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/apps/pfu.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/apps/pfu.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/apps/areas.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/apps/test/pfutest.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/apps/test/main.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/apps/pfumain.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/wiznet.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/SkillTables.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/AffectLocation.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/Room.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/Act.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/Logging.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/Direction.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/Note.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/MProgTriggerCtx.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/test/act_obj_test.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/test/CharTest.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/test/PracticeTabulatorTest.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/test/MProgImplTest.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/test/PromptFormatTest.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/test/fileutils.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/test/BodySizeTest.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/test/TitlesTest.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/test/HelpTest.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/test/magic_test.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/test/GetTest.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/test/WeaponTest.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/test/DescriptorTest.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/test/PositionTest.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/test/DuelTest.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/test/ScrollTargetValidatorTest.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/test/LoggingTest.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/test/FlagTest.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/test/SkillsTabulatorTest.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/test/CatchFormatters.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/test/ClassTest.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/test/db_test.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/test/ExtractCharTest.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/test/ObjectTest.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/test/AffectListTest.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/test/AreaTest.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/test/MemFile.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/test/VampiricDrainTest.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/test/WearTest.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/test/BansTest.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/test/TimeInfoDataTest.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/test/PronounsTest.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/test/HitChanceTest.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/test/AFFECT_DATATest.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/test/RacesTest.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/test/MockMud.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/test/ObjectComparisonTest.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/test/DamageMessagesTest.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/test/LearningTest.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/test/AttacksTest.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/test/SectorTypeTest.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/test/MaterialsTest.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/test/InjuredPartTest.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/test/lookup_test.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/test/DamageToleranceTest.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/test/CommandSetTest.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/test/MobAttacksTest.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/test/PcNutritionTest.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/test/nth_test.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/test/MProgLoaderTest.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/test/InterpreterImplTest.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/test/save_test.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/test/DiceTest.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/test/MobIndexDataTest.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/test/string_utils_test.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/test/SexTest.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/test/MockRng.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/test/WeatherDataTest.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/test/NoteTest.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/test/ObjectTypeTest.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/test/CorpseSummonerTest.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/test/HeadbuttTest.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/test/SocialsTest.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/test/ArgParserTest.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/test/MProgTest.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/test/TipsTest.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/test/main.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/test/GenericListTest.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/ObjectIndex.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/ObjectExtraFlag.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/ObjectIndexValidator.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/mob_commands.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/Tips.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/VnumRooms.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/SkillsTabulator.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/Races.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/OffensiveFlag.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/SkillNumbers.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/PracticeTabulator.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/Materials.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/HitChance.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/nth.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/Logging.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/AffectFlag.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/fight.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/Position.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/WeatherData.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/Flag.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/ExtraDescription.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/clan.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/HitChance.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/CommFlag.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/Interpreter.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/db.h ~/xania-gate/bans-save-writes-through-a-null/branch/src/PcData.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/InjuredPart.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/Columner.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/Attacks.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/Tip.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/InterpreterImpl.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/nth.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/Dice.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/Object.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/ContainerFlag.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/WeatherData.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/Rng.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/act_obj.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/MobAttacks.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/PcNutrition.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/string_utils.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/Titles.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/healer.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/DamageType.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/Mud.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/DamageTolerance.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/act_comm.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/MProgProgram.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/act_wiz.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/DescriptorList.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/Socials.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/Tips.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/act_move.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/MProgImpl.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/Format.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/lookup.h ~/xania-gate/bans-save-writes-through-a-null/branch/src/Tip.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/Room.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/special.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/MProgTypeFlag.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/Exit.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/Target.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/CharExtraFlag.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/VampiricDrain.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/CharVersion.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/MProgLoader.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/Act.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/magic.h ~/xania-gate/bans-save-writes-through-a-null/branch/src/VampiricDrain.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/SectorType.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/GenericList.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/Area.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/handler.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/ObjectComparison.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/WeaponFlag.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/act_wiz.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/main.cpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/ObjectWearFlag.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/Help.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/DamageTolerance.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/Duel.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/WrappedFd.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/Headbutt.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/ToleranceFlag.hpp ~/xania-gate/bans-save-writes-through-a-null/branch/src/CharFileMeta.hpp",
+   "data": {
+    "exit": 0
+   }
+  },
+  {
+   "key": "build.branch.debug",
+   "title": "Debug build of the branch",
+   "ok": true,
+   "expected": "it compiles (-Werror)",
+   "detail": "built in 9 s",
+   "seconds": 9.4,
+   "log": "/usr/bin/cmake --build ~/xania-gate/bans-save-writes-through-a-null/branch/cmake-build-debug",
+   "data": {
+    "exit": 0
+   }
+  },
+  {
+   "key": "unit.branch.debug",
+   "title": "Unit tests, Debug, the branch",
+   "ok": true,
+   "expected": "every test passes",
+   "detail": "1261 test cases and sections, all passed",
+   "seconds": 5.5,
+   "log": "4/4 Test #4: apps_test ........................   Passed    0.20 sec\n100% tests passed, 0 tests failed out of 4\nTotal Test time (real) =   1.64 sec",
+   "data": {
+    "exit": 0,
+    "cases": 1261,
+    "failed": [],
+    "aborted": false
+   }
+  },
+  {
+   "key": "build.branch.release",
+   "title": "Release build of the branch",
+   "ok": true,
+   "expected": "it compiles (-Werror)",
+   "detail": "built in 7 s",
+   "seconds": 6.8,
+   "log": "/usr/bin/cmake --build ~/xania-gate/bans-save-writes-through-a-null/branch/cmake-build-release",
+   "data": {
+    "exit": 0
+   }
+  },
+  {
+   "key": "unit.branch.release",
+   "title": "Unit tests, Release, the branch",
+   "ok": true,
+   "expected": "every test passes",
+   "detail": "1261 test cases and sections, all passed",
+   "seconds": 0.3,
+   "log": "4/4 Test #4: apps_test ........................   Passed    0.01 sec\n100% tests passed, 0 tests failed out of 4\nTotal Test time (real) =   0.08 sec",
+   "data": {
+    "exit": 0,
+    "cases": 1261,
+    "failed": [],
+    "aborted": false
+   }
+  },
+  {
+   "key": "build.base.debug",
+   "title": "Debug build of the base with the branch's tests",
+   "ok": true,
+   "expected": "it compiles (-Werror)",
+   "detail": "built in 9 s",
+   "seconds": 8.9,
+   "log": "/usr/bin/cmake --build ~/xania-gate/_base-ec8e7644d1e8/cmake-build-debug",
+   "data": {
+    "exit": 0
+   }
+  },
+  {
+   "key": "unit.base.debug",
+   "title": "Unit tests, Debug, the base with the branch's tests",
+   "ok": null,
+   "expected": "the new tests fail here (they pin the bug)",
+   "detail": "1 of 751 failed: bans/permanent, ban file can't be written/ban site",
+   "seconds": 4.0,
+   "log": "==812==ERROR: AddressSanitizer: SEGV on unknown address 0x03e80000032c (pc 0x5f82028e2aa1 bp 0x7fff787577d0 sp 0x7fff787577d0 T0)",
+   "data": {
+    "exit": 1,
+    "cases": 751,
+    "failed": [
+     "bans/permanent, ban file can't be written/ban site"
+    ],
+    "aborted": false
+   }
+  },
+  {
+   "key": "build.base.release",
+   "title": "Release build of the base with the branch's tests",
+   "ok": true,
+   "expected": "it compiles (-Werror)",
+   "detail": "built in 7 s",
+   "seconds": 6.8,
+   "log": "/usr/bin/cmake --build ~/xania-gate/_base-ec8e7644d1e8/cmake-build-release",
+   "data": {
+    "exit": 0
+   }
+  },
+  {
+   "key": "unit.base.release",
+   "title": "Unit tests, Release, the base with the branch's tests",
+   "ok": null,
+   "expected": "the new tests fail here (they pin the bug)",
+   "detail": "0 of 99 failed",
+   "seconds": 0.3,
+   "log": "",
+   "data": {
+    "exit": 139,
+    "cases": 99,
+    "failed": [],
+    "aborted": false
+   }
+  },
+  {
+   "key": "before-after",
+   "title": "The new tests, before and after the change",
+   "ok": true,
+   "expected": "each new test fails or aborts on the base in at least one build, and passes on the branch",
+   "detail": "2 of 2 new tests pin the fix",
+   "seconds": 0.0,
+   "log": "",
+   "data": {
+    "table": [
+     {
+      "case": "bans/ban site/permanent, ban file can't be written",
+      "base.debug": "fail",
+      "base.release": "aborted",
+      "branch.debug": "pass",
+      "branch.release": "pass",
+      "verdict": "pins the fix"
+     },
+     {
+      "case": "bans/ban site/temporary, ban file can't be written",
+      "base.debug": "fail",
+      "base.release": "fail",
+      "branch.debug": "pass",
+      "branch.release": "pass",
+      "verdict": "pins the fix"
+     }
+    ]
+   }
+  },
+  {
+   "key": "sim.0.branch",
+   "title": "Sim `smoke` on the branch",
+   "ok": true,
+   "expected": "it runs and finds no crash",
+   "detail": "no crash in 21 s",
+   "seconds": 21.4,
+   "log": "smoke: Smoke: create a bot, look, quit (21 s, Xania 2ee514a935)\n  transcript: runs\\20261211-095951\\Smokea.log\n  result: clean",
+   "data": {
+    "measurements": {},
+    "findings": [],
+    "seconds": 20.8,
+    "commit": "2ee514a93569c547f777fc146f4a39cebde90066",
+    "outcomes": [
+     {
+      "ok": true,
+      "summary": "Smokea created"
+     },
+     {
+      "ok": true,
+      "summary": "looked around"
+     }
+    ]
+   }
+  },
+  {
+   "key": "sim.1.base",
+   "title": "Sim `pytest scenarios/test_live_rom24b6.py -k permban_survives` on the base",
+   "ok": true,
+   "expected": "xania crashes in Bans::save (SIGSEGV in fmt::print on the null FILE*)",
+   "detail": "pytest exit 1: 1 failed, 22 deselected, 1 error in 52.22s",
+   "seconds": 52.8,
+   "log": "        buffer = <optimized out>\n#2  0x00005555576d80df in fmt::v12::print<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > (f=0x0, fmt=...) at ~/.conan2/p/b/fmtb0dcc6566c971/p/include/fmt/base.h:2980\n        va = {args = {{{no_value = {<No data fields>}, int_value = -171160160, uint_value = 4123807136, long_long_value = 136614148591008, ulong_long_value = 136614148591008, int128_value = 202914321424953658784, uint128_value = 202914321424953658784, bool_value = 160, char_value = -96 '\\240', float_value = -5.17970206e+32, double_value = 6.7496357554668389e-310, long_double_value = <invalid float value>, pointer = 0x7c3ff5cc4da0, string = {data = 0x7c3ff5cc4da0 \"example.com\", size = 11}, custom = {value = 0x7c3ff5cc4da0, format = 0xb}, named_args = {data = 0x7c3ff5cc4da0, size = 11}}}, {{no_value = {<No data fields>}, int_value = 100, uint_value = 100, long_long_value = 100, ulong_long_value = 100, int128_value = 2537833332573577120876324632658020, uint128_value = 2537833332573577120876324632658020, bool_value = 100, char_value = 100 'd', float_value = 1.40129846e-43, double_value = 4.9406564584124654e-322, long_double_value = <invalid float value>, pointer = 0x64, string = {data = 0x64 <error: Cannot access memory at address 0x64>, size = 137576220629120}, custom = {value = 0x64, format = 0x7d1ff5c29880}, named_args = {data = 0x64, size = 137576220629120}}}, {{no_value = {<No data fields>}, int_value = -190505248, uint_value = 4104462048, long_long_value = 136339251338976, ulong_long_value = 136339251338976, int128_value = 36893624486670442208, uint128_value = 36893624486670442208, bool_value = 224, char_value = -32 '\\340', float_value = -1.04657617e+32, double_value = 6.7360540266303215e-310, long_double_value = <invalid float value>, pointer = 0x7bfff4a51ee0, string = {data = 0x7bfff4a51ee0 \"AF\", size = 2}, custom = {value = 0x7bfff4a51ee0, format = 0x2}, named_args = {data = 0x7bfff4a51ee0, size = 2}}}}}\n#3  Bans::save (this=0x7d7ff5be0278) at ~/xania-gate/_base-ec8e7644d1e8/src/Ban.cpp:164\n        ban = std::unique_ptr<const Ban> = {get() = 0x7c3ff5cc4d90}\n        __for_range = std::vector of length 1, capacity 1 = {std::unique_ptr<const Ban> = {get() = 0x7c3ff5cc4d90}}\n        __for_begin = std::unique_ptr<const Ban> = {get() = 0x7c3ff5cc4d90}\n        __for_end = std::unique_ptr<const Ban> = {get() = 0x0}\n        fp = 0x0\n        found = true\n#4  0x00005555576d5a18 in Bans::ban_site (this=0x7d7ff5be0278, ch=0x7d5ff5e23680, args=..., is_permanent=true) at ~/xania-gate/_base-ec8e7644d1e8/src/Ban.cpp:111\n        ban_type_flag = 33\n        site_arg = \"example.com\"\n        site = \"example.com\"\n        ban_type_arg = \"all\"\n#5  0x00005555576d26dd in do_permban (ch=0x7d5ff5e23680, args=...) at ~/xania-gate/_base-ec8e7644d1e8/src/Ban.cpp:37\nNo locals.\n#6  0x000055555784b412 in std::__invoke_impl<void, void (*&)(Char*, ArgParser), Char*, ArgParser> (__f=@0x7c2ff5da7680: 0x5555576d2324 <do_permban(Char*, ArgParser)>) at /usr/include/c++/15/bits/invoke.h:63\nNo locals.\n#7  0x0000555557847e51 in std::__invoke_r<void, void (*&)(Char*, ArgParser), Char*, ArgParser> (__fn=@0x7c2ff5da7680: 0x5555576d2324 <do_permban(Char*, ArgParser)>) at /usr/include/c++/15/bits/invoke.h:113\nNo locals.\n=========================== short test summary info ===========================\nFAILED scenarios/test_live_rom24b6.py::test_permban_survives_an_unwritable_ban_file\nERROR scenarios/test_live_rom24b6.py::test_permban_survives_an_unwritable_ban_file\n1 failed, 22 deselected, 1 error in 52.22s",
+   "data": {}
+  },
+  {
+   "key": "sim.1.branch",
+   "title": "Sim `pytest scenarios/test_live_rom24b6.py -k permban_survives` on the branch",
+   "ok": true,
+   "expected": "xania replies \"Bans updated.\" and stays up",
+   "detail": "pytest exit 0: 1 passed, 22 deselected in 26.49s",
+   "seconds": 27.0,
+   "log": ".                                                                        [100%]\n1 passed, 22 deselected in 26.49s",
+   "data": {}
+  },
+  {
+   "key": "static",
+   "title": "Builder's detectors on the focus, base against branch",
+   "ok": null,
+   "expected": "no string_view indexed like a C string, and no char put back in a room after a call that may have killed it, is left in the focus",
+   "detail": "doesn't apply: no detector flags the focus, before or after",
+   "seconds": 0.0,
+   "log": "",
+   "data": {
+    "table": [
+     {
+      "function": "Bans::save",
+      "base": [],
+      "branch": []
+     },
+     {
+      "function": "do_permban",
+      "base": [],
+      "branch": []
+     }
+    ]
+   }
+  }
+ ],
+ "error": "",
+ "fast": false,
+ "passed": true,
+ "exit_code": 0
+}
