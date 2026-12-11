@@ -1,11 +1,11 @@
 {
  "schema": 1,
  "idea": {
-  "kind": "text",
-  "ref": "",
+  "kind": "issue",
+  "ref": "#25",
   "title": "permit '' reads player[0] of an empty name: debug builds abort",
   "text": "permit '' reads player[0] of an empty name: debug builds abort",
-  "url": "",
+  "url": "https://github.com/abraidotti/xania/issues/25",
   "labels": []
  },
  "focus": {
