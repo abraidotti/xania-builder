@@ -1,0 +1,241 @@
+{
+ "schema": 1,
+ "slug": "exotic-weapon-hits-index-the-skill",
+ "branch": "upstream/15-skill-index-bounds",
+ "branch_sha": "bb5ea567f8383ddaea6943a1b68729443a35a67c",
+ "base_sha": "ec8e7644d1e89997129251188c3b459c2876d490",
+ "started": 1797001529.954582,
+ "seconds": 475.9,
+ "environment": {
+  "gcc": "g++-15 (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+  "cmake": "cmake version 4.2.3",
+  "os": "Ubuntu 26.04.1 LTS",
+  "distro": "Ubuntu-26.04"
+ },
+ "changes": {
+  "files": [
+   [
+    "M",
+    "src/Char.cpp"
+   ],
+   [
+    "M",
+    "src/fight.cpp"
+   ]
+  ],
+  "stat": "2 files changed, 2 insertions(+), 2 deletions(-)",
+  "commits": [
+   "bb5ea56 Keep skill numbers in range: exotic weapon hits and get_skill"
+  ],
+  "new_tests": []
+ },
+ "steps": [
+  {
+   "key": "format",
+   "title": "clang-format (make check-format, as CI)",
+   "ok": true,
+   "expected": "no formatting differences",
+   "detail": "clean",
+   "seconds": 2.7,
+   "log": "Installing clang format static binary locally...\n/usr/bin/curl -sL --fail -m 120 --connect-timeout 3 --retry 3 --retry-max-time 360 https://github.com/muttleyxd/clang-format-static-binaries/releases/download/master-208096c1/clang-format-14_linux-amd64 -o ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/.tools/clang-format-14\n~/xania-gate/exotic-weapon-hits-index-the-skill/branch/.tools/clang-format-14 --dry-run -Werror ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/Class.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/AreaList.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/entity_balance.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/ScrollTargetValidator.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/TimeInfoData.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/update.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/Learning.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/WrappedFd.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/PracticeTabulator.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/Char.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/Pronouns.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/VnumMobiles.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/Shop.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/Types.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/act_obj.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/ObjectIndex.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/magic.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/MProgLoader.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/AFFECT_DATA.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/channels.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/SkillTables.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/Constants.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/DescriptorFilter.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/fight.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/Help.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/MobAttacks.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/ScrollTargetValidator.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/DamageMessages.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/ObjectType.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/Stats.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/Finger.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/PcCustomization.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/SkillsTabulator.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/PerEnum.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/Stats.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/CommandSet.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/SectorType.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/string_utils.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/Weapon.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/merc.h ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/Socials.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/Alignment.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/InterpreterImpl.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/CharActFlag.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/spec_concordius.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/AreaList.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/Titles.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/magic2.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/common/Fd.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/common/mask_hostname.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/common/Time.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/common/Fd.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/common/BitOps.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/common/StandardBits.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/common/Configuration.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/common/Byte.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/common/test/ConfigurationTest.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/common/test/TimeTest.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/common/test/mask_hostname_test.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/common/test/main.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/common/mask_hostname.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/common/doorman_protocol.h ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/common/Configuration.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/Dice.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/Visitor.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/handler.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/MProgImpl.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/doorman/Channel.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/doorman/Doorman.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/doorman/Channel.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/doorman/TelnetProtocol.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/doorman/test/TelnetProtocolTest.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/doorman/test/IdAllocatorTest.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/doorman/test/main.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/doorman/Logger.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/doorman/Doorman.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/doorman/TelnetProtocol.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/doorman/Xania.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/doorman/Logger.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/doorman/Xania.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/doorman/IdAllocator.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/doorman/IdAllocator.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/doorman/main.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/ClanCommFlag.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/clan.h ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/Attacks.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/Learning.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/lookup.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/ArgParser.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/update.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/ObjectType.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/Worn.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/PlayerActFlag.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/Finger.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/Weapon.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/Rng.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/RoomFlag.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/phil.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/MobTrig.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/BodyPartFlag.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/ResetData.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/Direction.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/MudImpl.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/DamageMessages.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/AffectList.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/Pronouns.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/InjuredPart.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/Note.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/MobIndexData.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/act_move.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/FlagFormat.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/act_info.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/Char.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/act_info.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/skills.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/ExitFlag.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/act_comm.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/Ban.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/MProg.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/Ban.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/ride.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/TimeInfoData.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/DamageContext.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/db.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/AffectList.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/Object.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/MProg.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/MobIndexData.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/CorpseSummoner.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/AFFECT_DATA.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/save.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/BodySize.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/Lights.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/skills.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/Sex.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/save.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/DescriptorList.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/Materials.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/Duel.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/ObjectComparison.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/Flag.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/Area.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/PromptFormat.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/PromptFormat.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/ride.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/MudImpl.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/SpellTarget.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/Sex.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/BodySize.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/CorpseSummoner.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/VnumObjects.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/Position.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/string_utils_impl.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/ArmourClass.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/Races.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/Class.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/Descriptor.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/PcNutrition.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/MorphologyFlag.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/ArgParser.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/Descriptor.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/apps/map.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/apps/pfu.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/apps/pfu.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/apps/areas.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/apps/test/pfutest.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/apps/test/main.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/apps/pfumain.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/wiznet.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/SkillTables.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/AffectLocation.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/Room.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/Act.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/Logging.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/Direction.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/Note.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/MProgTriggerCtx.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/test/act_obj_test.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/test/CharTest.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/test/PracticeTabulatorTest.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/test/MProgImplTest.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/test/PromptFormatTest.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/test/fileutils.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/test/BodySizeTest.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/test/TitlesTest.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/test/HelpTest.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/test/magic_test.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/test/GetTest.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/test/WeaponTest.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/test/DescriptorTest.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/test/PositionTest.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/test/DuelTest.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/test/ScrollTargetValidatorTest.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/test/LoggingTest.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/test/FlagTest.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/test/SkillsTabulatorTest.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/test/CatchFormatters.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/test/ClassTest.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/test/db_test.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/test/ExtractCharTest.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/test/ObjectTest.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/test/AffectListTest.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/test/AreaTest.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/test/MemFile.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/test/VampiricDrainTest.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/test/WearTest.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/test/BansTest.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/test/TimeInfoDataTest.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/test/PronounsTest.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/test/HitChanceTest.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/test/AFFECT_DATATest.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/test/RacesTest.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/test/MockMud.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/test/ObjectComparisonTest.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/test/DamageMessagesTest.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/test/LearningTest.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/test/AttacksTest.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/test/SectorTypeTest.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/test/MaterialsTest.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/test/InjuredPartTest.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/test/lookup_test.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/test/DamageToleranceTest.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/test/CommandSetTest.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/test/MobAttacksTest.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/test/PcNutritionTest.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/test/nth_test.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/test/MProgLoaderTest.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/test/InterpreterImplTest.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/test/save_test.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/test/DiceTest.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/test/MobIndexDataTest.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/test/string_utils_test.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/test/SexTest.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/test/MockRng.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/test/WeatherDataTest.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/test/NoteTest.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/test/ObjectTypeTest.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/test/CorpseSummonerTest.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/test/HeadbuttTest.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/test/SocialsTest.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/test/ArgParserTest.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/test/MProgTest.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/test/TipsTest.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/test/main.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/test/GenericListTest.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/ObjectIndex.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/ObjectExtraFlag.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/ObjectIndexValidator.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/mob_commands.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/Tips.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/VnumRooms.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/SkillsTabulator.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/Races.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/OffensiveFlag.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/SkillNumbers.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/PracticeTabulator.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/Materials.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/HitChance.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/nth.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/Logging.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/AffectFlag.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/fight.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/Position.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/WeatherData.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/Flag.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/ExtraDescription.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/clan.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/HitChance.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/CommFlag.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/Interpreter.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/db.h ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/PcData.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/InjuredPart.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/Columner.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/Attacks.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/Tip.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/InterpreterImpl.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/nth.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/Dice.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/Object.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/ContainerFlag.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/WeatherData.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/Rng.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/act_obj.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/MobAttacks.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/PcNutrition.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/string_utils.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/Titles.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/healer.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/DamageType.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/Mud.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/DamageTolerance.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/act_comm.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/MProgProgram.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/act_wiz.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/DescriptorList.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/Socials.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/Tips.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/act_move.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/MProgImpl.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/Format.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/lookup.h ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/Tip.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/Room.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/special.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/MProgTypeFlag.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/Exit.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/Target.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/CharExtraFlag.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/VampiricDrain.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/CharVersion.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/MProgLoader.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/Act.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/magic.h ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/VampiricDrain.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/SectorType.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/GenericList.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/Area.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/handler.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/ObjectComparison.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/WeaponFlag.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/act_wiz.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/main.cpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/ObjectWearFlag.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/Help.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/DamageTolerance.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/Duel.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/WrappedFd.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/Headbutt.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/ToleranceFlag.hpp ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/src/CharFileMeta.hpp",
+   "data": {
+    "exit": 0
+   }
+  },
+  {
+   "key": "build.branch.debug",
+   "title": "Debug build of the branch",
+   "ok": true,
+   "expected": "it compiles (-Werror)",
+   "detail": "built in 146 s",
+   "seconds": 145.8,
+   "log": "Generating aggregated env files\nGenerated aggregated env files: ['conanbuild.sh', 'conanrun.sh']\nInstall finished successfully\n-- CMake-Conan: CONAN_GENERATORS_FOLDER=~/xania-gate/exotic-weapon-hits-index-the-skill/branch/cmake-build-debug/conan\n-- CMake-Conan: CONANFILE=~/xania-gate/exotic-weapon-hits-index-the-skill/branch/conanfile.txt\n-- Conan: Component target declared 'spdlog::spdlog'\n-- CMake-Conan: find_package(fmt) found, 'conan install' already ran\n-- Conan: Component target declared 'fmt::fmt'\n-- CMake-Conan: find_package(fmt) found, 'conan install' already ran\n-- CMake-Conan: find_package(range-v3) found, 'conan install' already ran\n-- Conan: Component target declared 'range-v3::range-v3-meta'\n-- Conan: Component target declared 'range-v3::range-v3-concepts'\n-- Conan: Target declared 'range-v3::range-v3'\n-- CMake-Conan: find_package(magic_enum) found, 'conan install' already ran\n-- Conan: Target declared 'magic_enum::magic_enum'\n-- CMake-Conan: find_package(date) found, 'conan install' already ran\n-- Conan: Component target declared 'date::date-tz'\n-- Conan: Target declared 'date::date'\n-- CMake-Conan: find_package(CURL) found, 'conan install' already ran\n-- Conan: Component target declared 'CURL::libcurl'\n-- CMake-Conan: find_package(OpenSSL) found, 'conan install' already ran\n-- Conan: Component target declared 'OpenSSL::Crypto'\n-- Conan: Component target declared 'OpenSSL::SSL'\n-- Conan: Target declared 'openssl::openssl'\n-- CMake-Conan: find_package(ZLIB) found, 'conan install' already ran\n-- Conan: Target declared 'ZLIB::ZLIB'\n-- Conan: Including build module from '~/.conan2/p/b/opensb2a02fcf50b86/p/lib/cmake/conan-official-openssl-variables.cmake'\n-- CMake-Conan: find_package(Microsoft.GSL) found, 'conan install' already ran\n-- Conan: Component target declared 'Microsoft.GSL::GSL'\n-- CMake-Conan: find_package(Catch2) found, 'conan install' already ran\n-- Conan: Component target declared 'Catch2::Catch2'\n-- Conan: Component target declared 'Catch2::Catch2WithMain'\n-- CMake-Conan: find_package(trompeloeil) found, 'conan install' already ran\n-- Conan: Target declared 'trompeloeil::trompeloeil'\n-- CMake-Conan: find_package(lyra) found, 'conan install' already ran\n-- Conan: Component target declared 'bfg::lyra'\n-- Configuring done (75.9s)\n-- Generating done (0.0s)\n-- Build files have been written to: ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/cmake-build-debug\n/usr/bin/cmake --build ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/cmake-build-debug",
+   "data": {
+    "exit": 0
+   }
+  },
+  {
+   "key": "unit.branch.debug",
+   "title": "Unit tests, Debug, the branch",
+   "ok": true,
+   "expected": "every test passes",
+   "detail": "1259 test cases and sections, all passed",
+   "seconds": 3.8,
+   "log": "4/4 Test #4: apps_test ........................   Passed    0.07 sec\n100% tests passed, 0 tests failed out of 4\nTotal Test time (real) =   1.71 sec",
+   "data": {
+    "exit": 0,
+    "cases": 1259,
+    "failed": [],
+    "aborted": false
+   }
+  },
+  {
+   "key": "build.branch.release",
+   "title": "Release build of the branch",
+   "ok": true,
+   "expected": "it compiles (-Werror)",
+   "detail": "built in 145 s",
+   "seconds": 145.4,
+   "log": "Generating aggregated env files\nGenerated aggregated env files: ['conanbuild.sh', 'conanrun.sh']\nInstall finished successfully\n-- CMake-Conan: CONAN_GENERATORS_FOLDER=~/xania-gate/exotic-weapon-hits-index-the-skill/branch/cmake-build-release/conan\n-- CMake-Conan: CONANFILE=~/xania-gate/exotic-weapon-hits-index-the-skill/branch/conanfile.txt\n-- Conan: Component target declared 'spdlog::spdlog'\n-- CMake-Conan: find_package(fmt) found, 'conan install' already ran\n-- Conan: Component target declared 'fmt::fmt'\n-- CMake-Conan: find_package(fmt) found, 'conan install' already ran\n-- CMake-Conan: find_package(range-v3) found, 'conan install' already ran\n-- Conan: Component target declared 'range-v3::range-v3-meta'\n-- Conan: Component target declared 'range-v3::range-v3-concepts'\n-- Conan: Target declared 'range-v3::range-v3'\n-- CMake-Conan: find_package(magic_enum) found, 'conan install' already ran\n-- Conan: Target declared 'magic_enum::magic_enum'\n-- CMake-Conan: find_package(date) found, 'conan install' already ran\n-- Conan: Component target declared 'date::date-tz'\n-- Conan: Target declared 'date::date'\n-- CMake-Conan: find_package(CURL) found, 'conan install' already ran\n-- Conan: Component target declared 'CURL::libcurl'\n-- CMake-Conan: find_package(OpenSSL) found, 'conan install' already ran\n-- Conan: Component target declared 'OpenSSL::Crypto'\n-- Conan: Component target declared 'OpenSSL::SSL'\n-- Conan: Target declared 'openssl::openssl'\n-- CMake-Conan: find_package(ZLIB) found, 'conan install' already ran\n-- Conan: Target declared 'ZLIB::ZLIB'\n-- Conan: Including build module from '~/.conan2/p/b/opens50b520e94960d/p/lib/cmake/conan-official-openssl-variables.cmake'\n-- CMake-Conan: find_package(Microsoft.GSL) found, 'conan install' already ran\n-- Conan: Component target declared 'Microsoft.GSL::GSL'\n-- CMake-Conan: find_package(Catch2) found, 'conan install' already ran\n-- Conan: Component target declared 'Catch2::Catch2'\n-- Conan: Component target declared 'Catch2::Catch2WithMain'\n-- CMake-Conan: find_package(trompeloeil) found, 'conan install' already ran\n-- Conan: Target declared 'trompeloeil::trompeloeil'\n-- CMake-Conan: find_package(lyra) found, 'conan install' already ran\n-- Conan: Component target declared 'bfg::lyra'\n-- Configuring done (72.1s)\n-- Generating done (0.1s)\n-- Build files have been written to: ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/cmake-build-release\n/usr/bin/cmake --build ~/xania-gate/exotic-weapon-hits-index-the-skill/branch/cmake-build-release",
+   "data": {
+    "exit": 0
+   }
+  },
+  {
+   "key": "unit.branch.release",
+   "title": "Unit tests, Release, the branch",
+   "ok": true,
+   "expected": "every test passes",
+   "detail": "1259 test cases and sections, all passed",
+   "seconds": 0.2,
+   "log": "4/4 Test #4: apps_test ........................   Passed    0.00 sec\n100% tests passed, 0 tests failed out of 4\nTotal Test time (real) =   0.05 sec",
+   "data": {
+    "exit": 0,
+    "cases": 1259,
+    "failed": [],
+    "aborted": false
+   }
+  },
+  {
+   "key": "build.base.debug",
+   "title": "Debug build of the base with the branch's tests",
+   "ok": true,
+   "expected": "it compiles (-Werror)",
+   "detail": "built in 10 s",
+   "seconds": 10.2,
+   "log": "/usr/bin/cmake --build ~/xania-gate/_base-ec8e7644d1e8/cmake-build-debug",
+   "data": {
+    "exit": 0
+   }
+  },
+  {
+   "key": "unit.base.debug",
+   "title": "Unit tests, Debug, the base with the branch's tests",
+   "ok": null,
+   "expected": "the new tests fail here (they pin the bug)",
+   "detail": "0 of 1259 failed",
+   "seconds": 2.0,
+   "log": "",
+   "data": {
+    "exit": 0,
+    "cases": 1259,
+    "failed": [],
+    "aborted": false
+   }
+  },
+  {
+   "key": "build.base.release",
+   "title": "Release build of the base with the branch's tests",
+   "ok": true,
+   "expected": "it compiles (-Werror)",
+   "detail": "built in 7 s",
+   "seconds": 7.1,
+   "log": "/usr/bin/cmake --build ~/xania-gate/_base-ec8e7644d1e8/cmake-build-release",
+   "data": {
+    "exit": 0
+   }
+  },
+  {
+   "key": "unit.base.release",
+   "title": "Unit tests, Release, the base with the branch's tests",
+   "ok": null,
+   "expected": "the new tests fail here (they pin the bug)",
+   "detail": "0 of 1259 failed",
+   "seconds": 0.2,
+   "log": "",
+   "data": {
+    "exit": 0,
+    "cases": 1259,
+    "failed": [],
+    "aborted": false
+   }
+  },
+  {
+   "key": "sim.0.branch",
+   "title": "Sim `smoke` on the branch",
+   "ok": true,
+   "expected": "it runs and finds no crash",
+   "detail": "no crash in 21 s",
+   "seconds": 21.9,
+   "log": "smoke: Smoke: create a bot, look, quit (21 s, Xania bb5ea567f8)\n  transcript: runs\\20261211-101105\\Smokea.log\n  result: clean",
+   "data": {
+    "measurements": {},
+    "findings": [],
+    "seconds": 21.2,
+    "commit": "bb5ea567f8383ddaea6943a1b68729443a35a67c",
+    "outcomes": [
+     {
+      "ok": true,
+      "summary": "Smokea created"
+     },
+     {
+      "ok": true,
+      "summary": "looked around"
+     }
+    ]
+   }
+  },
+  {
+   "key": "sim.1.base",
+   "title": "Sim `pytest scenarios/test_live_rom24b6.py -k exotic_weapon` on the base",
+   "ok": true,
+   "expected": "hits land, and UBSan reports skill_table indexed with -1 (`index -1 out of bounds for type 'skill_type [151]'`)",
+   "detail": "pytest exit 1: 1 failed, 22 deselected in 62.58s (0:01:02)",
+   "seconds": 63.2,
+   "log": "        b = await new_bot()\n        await staged(d, b)  # advance, like trust, only finds someone in the imm's room\n        await d.advance(b.name, 20)\n        await d.give_obj(b.name, 666, \"broom\")  # a broom: an exotic weapon, level 5\n        r = await b.do(\"wield broom\", expect=r\"You wield|wield it|can't|must be\")\n        assert r.has(\"You wield\"), r.text\n        await d.do(f\"load mob {LUMBERJACK}\", expect=r\"Ok\\.\")\n        await tough_lumberjack(d)\n        before = len(mud.log(\"xania\"))\n        await b.do(\"kill lumberjack\", expect=r\"Lumberjack\")\n        rounds = await listen_for(b, r\"(?!)\", 20)  # twenty seconds of rounds\n        log = mud.log(\"xania\")[before:]\n        assert mud.alive(), mud.crash_report()\n        assert re.search(r\"Your pound \\w+ John\", rounds), f\"no hits landed: {rounds[-500:]}\"\n        errors = [ln for ln in log.splitlines() if \"runtime error\" in ln or \"Assertion\" in ln]\n>       assert not errors, \"\\n\".join(errors[:12])\nE       AssertionError: ~/xania-gate/_base-ec8e7644d1e8/src/skills.cpp:574:24: runtime error: index -1 out of bounds for type 'skill_type [151]'\nE         ~/xania-gate/_base-ec8e7644d1e8/src/skills.cpp:576:32: runtime error: index -1 out of bounds for type 'skill_type [151]'\nE         ~/xania-gate/_base-ec8e7644d1e8/src/skills.cpp:578:24: runtime error: index -1 out of bounds for type 'skill_type [151]'\nE         ~/xania-gate/_base-ec8e7644d1e8/src/skills.cpp:581:24: runtime error: index -1 out of bounds for type 'skill_type [151]'\nE       assert not [\"~/xania-gate/_base-ec8e7644d1e8/src/skills.cpp:574:24: runtime error: index -1 out of bounds for type...ania-gate/_base-ec8e7644d1e8/src/skills.cpp:581:24: runtime error: index -1 out of bounds for type 'skill_type [151]'\"]\nscenarios\\test_live_rom24b6.py:112: AssertionError\n=========================== short test summary info ===========================\nFAILED scenarios/test_live_rom24b6.py::test_exotic_weapon_hits_leave_the_skill_tables_alone\n1 failed, 22 deselected in 62.58s (0:01:02)",
+   "data": {}
+  },
+  {
+   "key": "sim.1.branch",
+   "title": "Sim `pytest scenarios/test_live_rom24b6.py -k exotic_weapon` on the branch",
+   "ok": true,
+   "expected": "hits land, and the log has no UBSan report or assertion",
+   "detail": "pytest exit 0: 1 passed, 22 deselected in 62.59s (0:01:02)",
+   "seconds": 63.1,
+   "log": ".                                                                        [100%]\n1 passed, 22 deselected in 62.59s (0:01:02)",
+   "data": {}
+  },
+  {
+   "key": "before-proof",
+   "title": "Proof the bug was there before the change",
+   "ok": true,
+   "expected": "a new test fails on the base, or a Sim trial shows the bug on the base",
+   "detail": "Sim showed it on the base: Sim `pytest scenarios/test_live_rom24b6.py -k exotic_weapon` on the base",
+   "seconds": 0.0,
+   "log": "",
+   "data": {}
+  },
+  {
+   "key": "static",
+   "title": "Builder's detectors on the focus, base against branch",
+   "ok": null,
+   "expected": "no string_view indexed like a C string, and no char put back in a room after a call that may have killed it, is left in the focus",
+   "detail": "doesn't apply: no detector flags the focus, before or after",
+   "seconds": 0.0,
+   "log": "",
+   "data": {
+    "table": [
+     {
+      "function": "one_hit",
+      "base": [],
+      "branch": []
+     },
+     {
+      "function": "Char::get_skill",
+      "base": [],
+      "branch": []
+     },
+     {
+      "function": "check_improve",
+      "base": [],
+      "branch": []
+     }
+    ]
+   }
+  }
+ ],
+ "error": "",
+ "fast": false,
+ "passed": true,
+ "exit_code": 0
+}

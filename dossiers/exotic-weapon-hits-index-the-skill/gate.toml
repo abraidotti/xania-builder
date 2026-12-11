@@ -1,0 +1,19 @@
+# What `prototype` runs for #15's C1 + C2 (skill numbers out of range), beyond format, builds and unit tests.
+# The Sim check is #15's, which asserts the correct behaviour: it fails on the base and passes on the branch, and
+# moves to test_live_fixed.py once the fix merges upstream. C2 is latent (no caller passes MAX_SKILL) and has no
+# check of its own.
+base = "ec8e764"   # upstream main (and the fork's main) on 2026-12-11
+title = "Keep skill numbers in range: exotic weapon hits and get_skill"
+
+[[sim]]
+args = ["smoke"]
+why = "the game still boots and a player can create a character, look and quit"
+branch = "clean"
+
+[[sim]]
+args = ["pytest", "scenarios/test_live_rom24b6.py", "-k", "exotic_weapon"]
+why = "a level-20 player wields a broom (an exotic weapon) and fights a lumberjack for twenty seconds, on a Debug build whose log shows any UBSan report"
+base = "fail"
+base_means = "hits land, and UBSan reports skill_table indexed with -1 (`index -1 out of bounds for type 'skill_type [151]'`)"
+branch = "pass"
+branch_means = "hits land, and the log has no UBSan report or assertion"
