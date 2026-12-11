@@ -1,6 +1,6 @@
 `Char::set_title` puts a space between a player's name and their title, except when the title starts with punctuation, so that `title , the brave` reads `Bob, the brave`. Since 2020 "punctuation" has meant `ispunct`: every printable character that isn't a letter or a digit. Brackets, quotes, dashes and colour codes therefore run into the name too, as in `Khirsah(moog's alt)` (mattgodbolt/xania#174). The fix lists the punctuation that attaches to the word before it, `. , ! ? ' : ;`, and gives every other title its space.
 
-Reported as abraidotti/xania#26 (with the reproduction).
+Closes #174.
 
 ## How to reproduce
 

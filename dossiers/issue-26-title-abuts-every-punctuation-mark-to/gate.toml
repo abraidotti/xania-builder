@@ -1,6 +1,7 @@
 # What `prototype` runs for #26 (upstream mattgodbolt/xania#174), beyond format, builds and unit tests (always run).
 base = "ec8e764"   # upstream main (and the fork's main) on 2026-12-10
 title = "Titles: only punctuation that follows a word abuts the name"
+closes = "upstream #174"  # the upstream PR closes mattgodbolt/xania#174
 
 [[sim]]
 args = ["smoke"]
