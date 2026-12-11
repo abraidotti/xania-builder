@@ -1,0 +1,10 @@
+# What `prototype` runs for #28 (upstream mattgodbolt/xania#306), beyond format, builds and unit tests (always run).
+# No Sim known-bug check: doorman only logs the window size, so nothing a bot sees changes. The unit tests are the proof.
+base = "ec8e764"   # upstream main (and the fork's main) on 2026-12-10
+title = "doorman: read a doubled IAC in a subnegotiation as one 255 byte"
+closes = "upstream #306"  # the upstream PR closes mattgodbolt/xania#306
+
+[[sim]]
+args = ["smoke"]
+why = "players still connect through doorman: telnet negotiation, a character, look and quit"
+branch = "clean"

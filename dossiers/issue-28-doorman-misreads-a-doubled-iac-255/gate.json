@@ -1,0 +1,284 @@
+{
+ "schema": 1,
+ "slug": "issue-28-doorman-misreads-a-doubled-iac-255",
+ "branch": "upstream/306-naws-iac",
+ "branch_sha": "c3af85615d261a482eddb5e87e48a0a5704f5896",
+ "base_sha": "ec8e7644d1e89997129251188c3b459c2876d490",
+ "started": 1796955969.9260683,
+ "seconds": 57.5,
+ "environment": {
+  "gcc": "g++-15 (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+  "cmake": "cmake version 4.2.3",
+  "os": "Ubuntu 26.04.1 LTS",
+  "distro": "Ubuntu-26.04"
+ },
+ "changes": {
+  "files": [
+   [
+    "M",
+    "src/doorman/TelnetProtocol.cpp"
+   ],
+   [
+    "M",
+    "src/doorman/test/TelnetProtocolTest.cpp"
+   ]
+  ],
+  "stat": "2 files changed, 32 insertions(+), 7 deletions(-)",
+  "commits": [
+   "c3af856 doorman: read a doubled IAC in a subnegotiation as one 255 byte"
+  ],
+  "new_tests": [
+   "Telnet protocol/Should handle sub options/window sizes/a 255 byte, doubled",
+   "Telnet protocol/Should handle sub options/window sizes/every byte 255",
+   "Telnet protocol/Should handle sub options/window sizes/a doubled 255 followed by a 240 byte, which isn't the end",
+   "Telnet protocol/Should handle sub options/a terminal type with a 255 byte, doubled"
+  ]
+ },
+ "steps": [
+  {
+   "key": "format",
+   "title": "clang-format (make check-format, as CI)",
+   "ok": true,
+   "expected": "no formatting differences",
+   "detail": "clean",
+   "seconds": 2.0,
+   "log": "~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/.tools/clang-format-14 --dry-run -Werror ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/Class.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/AreaList.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/entity_balance.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/ScrollTargetValidator.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/TimeInfoData.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/update.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/Learning.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/WrappedFd.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/PracticeTabulator.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/Char.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/Pronouns.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/VnumMobiles.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/Shop.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/Types.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/act_obj.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/ObjectIndex.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/magic.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/MProgLoader.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/AFFECT_DATA.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/channels.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/SkillTables.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/Constants.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/DescriptorFilter.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/fight.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/Help.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/MobAttacks.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/ScrollTargetValidator.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/DamageMessages.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/ObjectType.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/Stats.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/Finger.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/PcCustomization.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/SkillsTabulator.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/PerEnum.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/Stats.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/CommandSet.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/SectorType.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/string_utils.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/Weapon.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/merc.h ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/Socials.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/Alignment.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/InterpreterImpl.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/CharActFlag.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/spec_concordius.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/AreaList.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/Titles.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/magic2.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/common/Fd.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/common/mask_hostname.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/common/Time.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/common/Fd.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/common/BitOps.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/common/StandardBits.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/common/Configuration.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/common/Byte.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/common/test/ConfigurationTest.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/common/test/TimeTest.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/common/test/mask_hostname_test.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/common/test/main.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/common/mask_hostname.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/common/doorman_protocol.h ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/common/Configuration.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/Dice.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/Visitor.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/handler.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/MProgImpl.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/doorman/Channel.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/doorman/Doorman.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/doorman/Channel.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/doorman/TelnetProtocol.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/doorman/test/TelnetProtocolTest.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/doorman/test/IdAllocatorTest.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/doorman/test/main.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/doorman/Logger.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/doorman/Doorman.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/doorman/TelnetProtocol.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/doorman/Xania.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/doorman/Logger.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/doorman/Xania.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/doorman/IdAllocator.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/doorman/IdAllocator.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/doorman/main.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/ClanCommFlag.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/clan.h ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/Attacks.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/Learning.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/lookup.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/ArgParser.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/update.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/ObjectType.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/Worn.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/PlayerActFlag.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/Finger.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/Weapon.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/Rng.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/RoomFlag.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/phil.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/MobTrig.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/BodyPartFlag.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/ResetData.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/Direction.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/MudImpl.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/DamageMessages.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/AffectList.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/Pronouns.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/InjuredPart.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/Note.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/MobIndexData.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/act_move.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/FlagFormat.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/act_info.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/Char.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/act_info.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/skills.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/ExitFlag.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/act_comm.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/Ban.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/MProg.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/Ban.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/ride.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/TimeInfoData.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/DamageContext.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/db.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/AffectList.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/Object.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/MProg.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/MobIndexData.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/CorpseSummoner.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/AFFECT_DATA.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/save.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/BodySize.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/Lights.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/skills.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/Sex.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/save.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/DescriptorList.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/Materials.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/Duel.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/ObjectComparison.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/Flag.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/Area.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/PromptFormat.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/PromptFormat.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/ride.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/MudImpl.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/SpellTarget.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/Sex.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/BodySize.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/CorpseSummoner.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/VnumObjects.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/Position.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/string_utils_impl.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/ArmourClass.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/Races.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/Class.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/Descriptor.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/PcNutrition.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/MorphologyFlag.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/ArgParser.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/Descriptor.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/apps/map.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/apps/pfu.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/apps/pfu.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/apps/areas.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/apps/test/pfutest.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/apps/test/main.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/apps/pfumain.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/wiznet.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/SkillTables.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/AffectLocation.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/Room.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/Act.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/Logging.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/Direction.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/Note.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/MProgTriggerCtx.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/test/act_obj_test.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/test/CharTest.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/test/PracticeTabulatorTest.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/test/MProgImplTest.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/test/PromptFormatTest.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/test/fileutils.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/test/BodySizeTest.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/test/TitlesTest.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/test/HelpTest.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/test/magic_test.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/test/GetTest.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/test/WeaponTest.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/test/DescriptorTest.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/test/PositionTest.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/test/DuelTest.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/test/ScrollTargetValidatorTest.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/test/LoggingTest.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/test/FlagTest.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/test/SkillsTabulatorTest.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/test/CatchFormatters.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/test/ClassTest.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/test/db_test.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/test/ExtractCharTest.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/test/ObjectTest.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/test/AffectListTest.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/test/AreaTest.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/test/MemFile.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/test/VampiricDrainTest.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/test/WearTest.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/test/BansTest.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/test/TimeInfoDataTest.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/test/PronounsTest.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/test/HitChanceTest.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/test/AFFECT_DATATest.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/test/RacesTest.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/test/MockMud.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/test/ObjectComparisonTest.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/test/DamageMessagesTest.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/test/LearningTest.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/test/AttacksTest.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/test/SectorTypeTest.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/test/MaterialsTest.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/test/InjuredPartTest.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/test/lookup_test.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/test/DamageToleranceTest.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/test/CommandSetTest.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/test/MobAttacksTest.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/test/PcNutritionTest.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/test/nth_test.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/test/MProgLoaderTest.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/test/InterpreterImplTest.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/test/save_test.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/test/DiceTest.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/test/MobIndexDataTest.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/test/string_utils_test.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/test/SexTest.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/test/MockRng.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/test/WeatherDataTest.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/test/NoteTest.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/test/ObjectTypeTest.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/test/CorpseSummonerTest.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/test/HeadbuttTest.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/test/SocialsTest.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/test/ArgParserTest.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/test/MProgTest.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/test/TipsTest.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/test/main.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/test/GenericListTest.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/ObjectIndex.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/ObjectExtraFlag.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/ObjectIndexValidator.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/mob_commands.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/Tips.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/VnumRooms.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/SkillsTabulator.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/Races.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/OffensiveFlag.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/SkillNumbers.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/PracticeTabulator.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/Materials.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/HitChance.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/nth.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/Logging.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/AffectFlag.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/fight.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/Position.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/WeatherData.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/Flag.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/ExtraDescription.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/clan.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/HitChance.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/CommFlag.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/Interpreter.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/db.h ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/PcData.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/InjuredPart.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/Columner.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/Attacks.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/Tip.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/InterpreterImpl.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/nth.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/Dice.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/Object.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/ContainerFlag.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/WeatherData.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/Rng.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/act_obj.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/MobAttacks.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/PcNutrition.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/string_utils.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/Titles.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/healer.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/DamageType.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/Mud.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/DamageTolerance.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/act_comm.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/MProgProgram.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/act_wiz.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/DescriptorList.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/Socials.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/Tips.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/act_move.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/MProgImpl.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/Format.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/lookup.h ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/Tip.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/Room.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/special.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/MProgTypeFlag.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/Exit.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/Target.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/CharExtraFlag.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/VampiricDrain.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/CharVersion.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/MProgLoader.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/Act.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/magic.h ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/VampiricDrain.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/SectorType.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/GenericList.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/Area.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/handler.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/ObjectComparison.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/WeaponFlag.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/act_wiz.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/main.cpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/ObjectWearFlag.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/Help.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/DamageTolerance.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/Duel.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/WrappedFd.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/Headbutt.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/ToleranceFlag.hpp ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/src/CharFileMeta.hpp",
+   "data": {
+    "exit": 0
+   }
+  },
+  {
+   "key": "build.branch.debug",
+   "title": "Debug build of the branch",
+   "ok": true,
+   "expected": "it compiles (-Werror)",
+   "detail": "up to date (nothing to rebuild)",
+   "seconds": 0.4,
+   "log": "/usr/bin/cmake --build ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/cmake-build-debug\nninja: no work to do.",
+   "data": {
+    "exit": 0
+   }
+  },
+  {
+   "key": "unit.branch.debug",
+   "title": "Unit tests, Debug, the branch",
+   "ok": true,
+   "expected": "every test passes",
+   "detail": "1263 test cases and sections, all passed",
+   "seconds": 4.1,
+   "log": "4/4 Test #4: apps_test ........................   Passed    0.20 sec\n100% tests passed, 0 tests failed out of 4\nTotal Test time (real) =   2.10 sec",
+   "data": {
+    "exit": 0,
+    "cases": 1263,
+    "failed": [],
+    "aborted": false
+   }
+  },
+  {
+   "key": "build.branch.release",
+   "title": "Release build of the branch",
+   "ok": true,
+   "expected": "it compiles (-Werror)",
+   "detail": "up to date (nothing to rebuild)",
+   "seconds": 0.2,
+   "log": "/usr/bin/cmake --build ~/xania-gate/issue-28-doorman-misreads-a-doubled-iac-255/branch/cmake-build-release\nninja: no work to do.",
+   "data": {
+    "exit": 0
+   }
+  },
+  {
+   "key": "unit.branch.release",
+   "title": "Unit tests, Release, the branch",
+   "ok": true,
+   "expected": "every test passes",
+   "detail": "1263 test cases and sections, all passed",
+   "seconds": 0.3,
+   "log": "4/4 Test #4: apps_test ........................   Passed    0.01 sec\n100% tests passed, 0 tests failed out of 4\nTotal Test time (real) =   0.12 sec",
+   "data": {
+    "exit": 0,
+    "cases": 1263,
+    "failed": [],
+    "aborted": false
+   }
+  },
+  {
+   "key": "build.base.debug",
+   "title": "Debug build of the base with the branch's tests",
+   "ok": true,
+   "expected": "it compiles (-Werror)",
+   "detail": "built in 7 s",
+   "seconds": 6.7,
+   "log": "/usr/bin/cmake --build ~/xania-gate/_base-ec8e7644d1e8/cmake-build-debug",
+   "data": {
+    "exit": 0
+   }
+  },
+  {
+   "key": "unit.base.debug",
+   "title": "Unit tests, Debug, the base with the branch's tests",
+   "ok": null,
+   "expected": "the new tests fail here (they pin the bug)",
+   "detail": "3 of 1267 failed: Telnet protocol/a 255 byte, doubled/window sizes/Should handle sub options, Telnet protocol/a doubled 255 followed by a 240 byte, which isn't the end/window sizes/Should handle sub options, Telnet protocol/a terminal type with a 255 byte, doubled/Should handle sub options",
+   "seconds": 2.4,
+   "log": "",
+   "data": {
+    "exit": 42,
+    "cases": 1267,
+    "failed": [
+     "Telnet protocol/a 255 byte, doubled/window sizes/Should handle sub options",
+     "Telnet protocol/a doubled 255 followed by a 240 byte, which isn't the end/window sizes/Should handle sub options",
+     "Telnet protocol/a terminal type with a 255 byte, doubled/Should handle sub options"
+    ],
+    "aborted": false
+   }
+  },
+  {
+   "key": "build.base.release",
+   "title": "Release build of the base with the branch's tests",
+   "ok": true,
+   "expected": "it compiles (-Werror)",
+   "detail": "built in 6 s",
+   "seconds": 5.8,
+   "log": "/usr/bin/cmake --build ~/xania-gate/_base-ec8e7644d1e8/cmake-build-release",
+   "data": {
+    "exit": 0
+   }
+  },
+  {
+   "key": "unit.base.release",
+   "title": "Unit tests, Release, the base with the branch's tests",
+   "ok": null,
+   "expected": "the new tests fail here (they pin the bug)",
+   "detail": "3 of 1267 failed: Telnet protocol/a 255 byte, doubled/window sizes/Should handle sub options, Telnet protocol/a doubled 255 followed by a 240 byte, which isn't the end/window sizes/Should handle sub options, Telnet protocol/a terminal type with a 255 byte, doubled/Should handle sub options",
+   "seconds": 0.3,
+   "log": "",
+   "data": {
+    "exit": 42,
+    "cases": 1267,
+    "failed": [
+     "Telnet protocol/a 255 byte, doubled/window sizes/Should handle sub options",
+     "Telnet protocol/a doubled 255 followed by a 240 byte, which isn't the end/window sizes/Should handle sub options",
+     "Telnet protocol/a terminal type with a 255 byte, doubled/Should handle sub options"
+    ],
+    "aborted": false
+   }
+  },
+  {
+   "key": "before-after",
+   "title": "The new tests, before and after the change",
+   "ok": true,
+   "expected": "each new test fails or aborts on the base in at least one build, and passes on the branch",
+   "detail": "3 of 4 new tests pin the fix",
+   "seconds": 0.0,
+   "log": "",
+   "data": {
+    "table": [
+     {
+      "case": "Telnet protocol/Should handle sub options/window sizes/a 255 byte, doubled",
+      "base.debug": "fail",
+      "base.release": "fail",
+      "branch.debug": "pass",
+      "branch.release": "pass",
+      "verdict": "pins the fix"
+     },
+     {
+      "case": "Telnet protocol/Should handle sub options/window sizes/every byte 255",
+      "base.debug": "pass",
+      "base.release": "pass",
+      "branch.debug": "pass",
+      "branch.release": "pass",
+      "verdict": "passes before too (doesn't pin the bug; fine for a test of behaviour that must not change)"
+     },
+     {
+      "case": "Telnet protocol/Should handle sub options/window sizes/a doubled 255 followed by a 240 byte, which isn't the end",
+      "base.debug": "fail",
+      "base.release": "fail",
+      "branch.debug": "pass",
+      "branch.release": "pass",
+      "verdict": "pins the fix"
+     },
+     {
+      "case": "Telnet protocol/Should handle sub options/a terminal type with a 255 byte, doubled",
+      "base.debug": "fail",
+      "base.release": "fail",
+      "branch.debug": "pass",
+      "branch.release": "pass",
+      "verdict": "pins the fix"
+     }
+    ]
+   }
+  },
+  {
+   "key": "sim.0.branch",
+   "title": "Sim `smoke` on the branch",
+   "ok": true,
+   "expected": "it runs and finds no crash",
+   "detail": "no crash in 21 s",
+   "seconds": 22.0,
+   "log": "smoke: Smoke: create a bot, look, quit (21 s, Xania c3af85615d)\n  transcript: runs\\20261210-212649\\Smokea.log\n  result: clean",
+   "data": {
+    "measurements": {},
+    "findings": [],
+    "seconds": 21.2,
+    "commit": "c3af85615d261a482eddb5e87e48a0a5704f5896",
+    "outcomes": [
+     {
+      "ok": true,
+      "summary": "Smokea created"
+     },
+     {
+      "ok": true,
+      "summary": "looked around"
+     }
+    ]
+   }
+  },
+  {
+   "key": "static",
+   "title": "Builder's detectors on the focus, base against branch",
+   "ok": null,
+   "expected": "no string_view indexed like a C string, and no char put back in a room after a call that may have killed it, is left in the focus",
+   "detail": "doesn't apply: no detector flags the focus, before or after",
+   "seconds": 0.0,
+   "log": "",
+   "data": {
+    "table": [
+     {
+      "function": "TelnetProtocol::on_subcommand",
+      "base": [],
+      "branch": []
+     },
+     {
+      "function": "TelnetProtocol::on_command",
+      "base": [],
+      "branch": []
+     },
+     {
+      "function": "NoteHandler::on_command",
+      "base": [],
+      "branch": []
+     },
+     {
+      "function": "Channel::on_data_available",
+      "base": [],
+      "branch": []
+     },
+     {
+      "function": "Channel::on_terminal_size",
+      "base": [],
+      "branch": []
+     },
+     {
+      "function": "TelnetProtocol::add_data",
+      "base": [],
+      "branch": []
+     }
+    ]
+   }
+  }
+ ],
+ "error": "",
+ "fast": false,
+ "passed": true,
+ "exit_code": 0
+}
