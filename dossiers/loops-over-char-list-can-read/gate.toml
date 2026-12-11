@@ -1,0 +1,19 @@
+# What `prototype` runs for #15's X1 (char_list reallocated under loops over it), beyond format, builds and unit
+# tests. The Sim check is #15's, which asserts the correct behaviour: it fails on the base and passes on the branch,
+# and moves to test_live_fixed.py once the fix merges upstream. It can also skip (the executioner never acts, or
+# something else takes char_list past its capacity): pytest then exits 0, so read "passed" against "skipped".
+base = "ec8e764"   # upstream main (and the fork's main) on 2026-12-11
+title = "Loop over char_list by index where the loop body can add to it"
+
+[[sim]]
+args = ["smoke"]
+why = "the game still boots and a player can create a character, look and quit"
+branch = "clean"
+
+[[sim]]
+args = ["pytest", "scenarios/test_live_rom24b6.py", "-k", "char_list_survives"]
+why = "a THIEF stands by Greedo (MosEisley's executioner) with char_list padded to just under its capacity, so that the two cityguards Greedo creates from inside mobile_update take it past the boundary"
+base = "fail"
+base_means = "xania dies: ASan reports heap-use-after-free in mobile_update, in the buffer char_list's push_back freed"
+branch = "pass"
+branch_means = "the guards take char_list past its capacity inside mobile_update, and xania lives"

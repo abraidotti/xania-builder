@@ -1,0 +1,288 @@
+{
+ "schema": 1,
+ "slug": "loops-over-char-list-can-read",
+ "branch": "upstream/15-char-list-realloc",
+ "branch_sha": "e1d643011e81588435cdbb8f5354029db6fb99a9",
+ "base_sha": "ec8e7644d1e89997129251188c3b459c2876d490",
+ "started": 1797002357.116863,
+ "seconds": 1014.4,
+ "environment": {
+  "gcc": "g++-15 (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+  "cmake": "cmake version 4.2.3",
+  "os": "Ubuntu 26.04.1 LTS",
+  "distro": "Ubuntu-26.04"
+ },
+ "changes": {
+  "files": [
+   [
+    "M",
+    "src/act_wiz.cpp"
+   ],
+   [
+    "M",
+    "src/fight.cpp"
+   ],
+   [
+    "M",
+    "src/magic.cpp"
+   ],
+   [
+    "M",
+    "src/mob_commands.cpp"
+   ],
+   [
+    "M",
+    "src/update.cpp"
+   ]
+  ],
+  "stat": "5 files changed, 30 insertions(+), 20 deletions(-)",
+  "commits": [
+   "e1d6430 Loop over char_list by index where the loop body can add to it"
+  ],
+  "new_tests": []
+ },
+ "steps": [
+  {
+   "key": "format",
+   "title": "clang-format (make check-format, as CI)",
+   "ok": true,
+   "expected": "no formatting differences",
+   "detail": "clean",
+   "seconds": 2.9,
+   "log": "Installing clang format static binary locally...\n/usr/bin/curl -sL --fail -m 120 --connect-timeout 3 --retry 3 --retry-max-time 360 https://github.com/muttleyxd/clang-format-static-binaries/releases/download/master-208096c1/clang-format-14_linux-amd64 -o ~/xania-gate/loops-over-char-list-can-read/branch/.tools/clang-format-14\n~/xania-gate/loops-over-char-list-can-read/branch/.tools/clang-format-14 --dry-run -Werror ~/xania-gate/loops-over-char-list-can-read/branch/src/Class.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/AreaList.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/entity_balance.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/ScrollTargetValidator.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/TimeInfoData.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/update.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/Learning.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/WrappedFd.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/PracticeTabulator.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/Char.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/Pronouns.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/VnumMobiles.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/Shop.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/Types.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/act_obj.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/ObjectIndex.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/magic.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/MProgLoader.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/AFFECT_DATA.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/channels.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/SkillTables.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/Constants.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/DescriptorFilter.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/fight.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/Help.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/MobAttacks.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/ScrollTargetValidator.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/DamageMessages.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/ObjectType.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/Stats.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/Finger.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/PcCustomization.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/SkillsTabulator.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/PerEnum.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/Stats.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/CommandSet.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/SectorType.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/string_utils.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/Weapon.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/merc.h ~/xania-gate/loops-over-char-list-can-read/branch/src/Socials.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/Alignment.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/InterpreterImpl.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/CharActFlag.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/spec_concordius.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/AreaList.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/Titles.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/magic2.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/common/Fd.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/common/mask_hostname.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/common/Time.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/common/Fd.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/common/BitOps.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/common/StandardBits.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/common/Configuration.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/common/Byte.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/common/test/ConfigurationTest.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/common/test/TimeTest.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/common/test/mask_hostname_test.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/common/test/main.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/common/mask_hostname.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/common/doorman_protocol.h ~/xania-gate/loops-over-char-list-can-read/branch/src/common/Configuration.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/Dice.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/Visitor.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/handler.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/MProgImpl.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/doorman/Channel.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/doorman/Doorman.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/doorman/Channel.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/doorman/TelnetProtocol.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/doorman/test/TelnetProtocolTest.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/doorman/test/IdAllocatorTest.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/doorman/test/main.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/doorman/Logger.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/doorman/Doorman.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/doorman/TelnetProtocol.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/doorman/Xania.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/doorman/Logger.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/doorman/Xania.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/doorman/IdAllocator.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/doorman/IdAllocator.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/doorman/main.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/ClanCommFlag.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/clan.h ~/xania-gate/loops-over-char-list-can-read/branch/src/Attacks.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/Learning.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/lookup.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/ArgParser.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/update.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/ObjectType.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/Worn.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/PlayerActFlag.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/Finger.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/Weapon.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/Rng.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/RoomFlag.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/phil.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/MobTrig.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/BodyPartFlag.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/ResetData.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/Direction.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/MudImpl.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/DamageMessages.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/AffectList.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/Pronouns.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/InjuredPart.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/Note.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/MobIndexData.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/act_move.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/FlagFormat.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/act_info.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/Char.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/act_info.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/skills.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/ExitFlag.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/act_comm.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/Ban.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/MProg.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/Ban.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/ride.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/TimeInfoData.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/DamageContext.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/db.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/AffectList.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/Object.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/MProg.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/MobIndexData.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/CorpseSummoner.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/AFFECT_DATA.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/save.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/BodySize.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/Lights.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/skills.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/Sex.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/save.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/DescriptorList.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/Materials.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/Duel.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/ObjectComparison.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/Flag.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/Area.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/PromptFormat.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/PromptFormat.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/ride.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/MudImpl.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/SpellTarget.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/Sex.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/BodySize.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/CorpseSummoner.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/VnumObjects.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/Position.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/string_utils_impl.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/ArmourClass.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/Races.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/Class.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/Descriptor.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/PcNutrition.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/MorphologyFlag.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/ArgParser.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/Descriptor.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/apps/map.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/apps/pfu.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/apps/pfu.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/apps/areas.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/apps/test/pfutest.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/apps/test/main.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/apps/pfumain.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/wiznet.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/SkillTables.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/AffectLocation.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/Room.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/Act.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/Logging.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/Direction.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/Note.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/MProgTriggerCtx.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/test/act_obj_test.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/test/CharTest.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/test/PracticeTabulatorTest.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/test/MProgImplTest.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/test/PromptFormatTest.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/test/fileutils.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/test/BodySizeTest.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/test/TitlesTest.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/test/HelpTest.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/test/magic_test.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/test/GetTest.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/test/WeaponTest.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/test/DescriptorTest.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/test/PositionTest.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/test/DuelTest.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/test/ScrollTargetValidatorTest.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/test/LoggingTest.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/test/FlagTest.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/test/SkillsTabulatorTest.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/test/CatchFormatters.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/test/ClassTest.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/test/db_test.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/test/ExtractCharTest.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/test/ObjectTest.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/test/AffectListTest.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/test/AreaTest.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/test/MemFile.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/test/VampiricDrainTest.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/test/WearTest.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/test/BansTest.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/test/TimeInfoDataTest.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/test/PronounsTest.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/test/HitChanceTest.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/test/AFFECT_DATATest.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/test/RacesTest.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/test/MockMud.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/test/ObjectComparisonTest.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/test/DamageMessagesTest.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/test/LearningTest.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/test/AttacksTest.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/test/SectorTypeTest.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/test/MaterialsTest.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/test/InjuredPartTest.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/test/lookup_test.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/test/DamageToleranceTest.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/test/CommandSetTest.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/test/MobAttacksTest.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/test/PcNutritionTest.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/test/nth_test.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/test/MProgLoaderTest.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/test/InterpreterImplTest.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/test/save_test.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/test/DiceTest.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/test/MobIndexDataTest.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/test/string_utils_test.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/test/SexTest.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/test/MockRng.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/test/WeatherDataTest.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/test/NoteTest.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/test/ObjectTypeTest.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/test/CorpseSummonerTest.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/test/HeadbuttTest.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/test/SocialsTest.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/test/ArgParserTest.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/test/MProgTest.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/test/TipsTest.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/test/main.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/test/GenericListTest.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/ObjectIndex.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/ObjectExtraFlag.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/ObjectIndexValidator.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/mob_commands.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/Tips.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/VnumRooms.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/SkillsTabulator.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/Races.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/OffensiveFlag.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/SkillNumbers.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/PracticeTabulator.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/Materials.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/HitChance.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/nth.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/Logging.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/AffectFlag.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/fight.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/Position.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/WeatherData.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/Flag.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/ExtraDescription.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/clan.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/HitChance.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/CommFlag.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/Interpreter.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/db.h ~/xania-gate/loops-over-char-list-can-read/branch/src/PcData.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/InjuredPart.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/Columner.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/Attacks.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/Tip.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/InterpreterImpl.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/nth.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/Dice.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/Object.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/ContainerFlag.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/WeatherData.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/Rng.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/act_obj.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/MobAttacks.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/PcNutrition.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/string_utils.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/Titles.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/healer.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/DamageType.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/Mud.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/DamageTolerance.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/act_comm.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/MProgProgram.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/act_wiz.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/DescriptorList.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/Socials.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/Tips.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/act_move.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/MProgImpl.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/Format.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/lookup.h ~/xania-gate/loops-over-char-list-can-read/branch/src/Tip.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/Room.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/special.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/MProgTypeFlag.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/Exit.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/Target.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/CharExtraFlag.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/VampiricDrain.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/CharVersion.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/MProgLoader.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/Act.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/magic.h ~/xania-gate/loops-over-char-list-can-read/branch/src/VampiricDrain.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/SectorType.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/GenericList.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/Area.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/handler.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/ObjectComparison.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/WeaponFlag.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/act_wiz.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/main.cpp ~/xania-gate/loops-over-char-list-can-read/branch/src/ObjectWearFlag.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/Help.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/DamageTolerance.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/Duel.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/WrappedFd.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/Headbutt.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/ToleranceFlag.hpp ~/xania-gate/loops-over-char-list-can-read/branch/src/CharFileMeta.hpp",
+   "data": {
+    "exit": 0
+   }
+  },
+  {
+   "key": "build.branch.debug",
+   "title": "Debug build of the branch",
+   "ok": true,
+   "expected": "it compiles (-Werror)",
+   "detail": "built in 152 s",
+   "seconds": 151.5,
+   "log": "Generating aggregated env files\nGenerated aggregated env files: ['conanbuild.sh', 'conanrun.sh']\nInstall finished successfully\n-- CMake-Conan: CONAN_GENERATORS_FOLDER=~/xania-gate/loops-over-char-list-can-read/branch/cmake-build-debug/conan\n-- CMake-Conan: CONANFILE=~/xania-gate/loops-over-char-list-can-read/branch/conanfile.txt\n-- Conan: Component target declared 'spdlog::spdlog'\n-- CMake-Conan: find_package(fmt) found, 'conan install' already ran\n-- Conan: Component target declared 'fmt::fmt'\n-- CMake-Conan: find_package(fmt) found, 'conan install' already ran\n-- CMake-Conan: find_package(range-v3) found, 'conan install' already ran\n-- Conan: Component target declared 'range-v3::range-v3-meta'\n-- Conan: Component target declared 'range-v3::range-v3-concepts'\n-- Conan: Target declared 'range-v3::range-v3'\n-- CMake-Conan: find_package(magic_enum) found, 'conan install' already ran\n-- Conan: Target declared 'magic_enum::magic_enum'\n-- CMake-Conan: find_package(date) found, 'conan install' already ran\n-- Conan: Component target declared 'date::date-tz'\n-- Conan: Target declared 'date::date'\n-- CMake-Conan: find_package(CURL) found, 'conan install' already ran\n-- Conan: Component target declared 'CURL::libcurl'\n-- CMake-Conan: find_package(OpenSSL) found, 'conan install' already ran\n-- Conan: Component target declared 'OpenSSL::Crypto'\n-- Conan: Component target declared 'OpenSSL::SSL'\n-- Conan: Target declared 'openssl::openssl'\n-- CMake-Conan: find_package(ZLIB) found, 'conan install' already ran\n-- Conan: Target declared 'ZLIB::ZLIB'\n-- Conan: Including build module from '~/.conan2/p/b/opensb2a02fcf50b86/p/lib/cmake/conan-official-openssl-variables.cmake'\n-- CMake-Conan: find_package(Microsoft.GSL) found, 'conan install' already ran\n-- Conan: Component target declared 'Microsoft.GSL::GSL'\n-- CMake-Conan: find_package(Catch2) found, 'conan install' already ran\n-- Conan: Component target declared 'Catch2::Catch2'\n-- Conan: Component target declared 'Catch2::Catch2WithMain'\n-- CMake-Conan: find_package(trompeloeil) found, 'conan install' already ran\n-- Conan: Target declared 'trompeloeil::trompeloeil'\n-- CMake-Conan: find_package(lyra) found, 'conan install' already ran\n-- Conan: Component target declared 'bfg::lyra'\n-- Configuring done (76.5s)\n-- Generating done (0.1s)\n-- Build files have been written to: ~/xania-gate/loops-over-char-list-can-read/branch/cmake-build-debug\n/usr/bin/cmake --build ~/xania-gate/loops-over-char-list-can-read/branch/cmake-build-debug",
+   "data": {
+    "exit": 0
+   }
+  },
+  {
+   "key": "unit.branch.debug",
+   "title": "Unit tests, Debug, the branch",
+   "ok": true,
+   "expected": "every test passes",
+   "detail": "1259 test cases and sections, all passed",
+   "seconds": 3.3,
+   "log": "4/4 Test #4: apps_test ........................   Passed    0.07 sec\n100% tests passed, 0 tests failed out of 4\nTotal Test time (real) =   1.51 sec",
+   "data": {
+    "exit": 0,
+    "cases": 1259,
+    "failed": [],
+    "aborted": false
+   }
+  },
+  {
+   "key": "build.branch.release",
+   "title": "Release build of the branch",
+   "ok": true,
+   "expected": "it compiles (-Werror)",
+   "detail": "built in 145 s",
+   "seconds": 145.4,
+   "log": "Generating aggregated env files\nGenerated aggregated env files: ['conanbuild.sh', 'conanrun.sh']\nInstall finished successfully\n-- CMake-Conan: CONAN_GENERATORS_FOLDER=~/xania-gate/loops-over-char-list-can-read/branch/cmake-build-release/conan\n-- CMake-Conan: CONANFILE=~/xania-gate/loops-over-char-list-can-read/branch/conanfile.txt\n-- Conan: Component target declared 'spdlog::spdlog'\n-- CMake-Conan: find_package(fmt) found, 'conan install' already ran\n-- Conan: Component target declared 'fmt::fmt'\n-- CMake-Conan: find_package(fmt) found, 'conan install' already ran\n-- CMake-Conan: find_package(range-v3) found, 'conan install' already ran\n-- Conan: Component target declared 'range-v3::range-v3-meta'\n-- Conan: Component target declared 'range-v3::range-v3-concepts'\n-- Conan: Target declared 'range-v3::range-v3'\n-- CMake-Conan: find_package(magic_enum) found, 'conan install' already ran\n-- Conan: Target declared 'magic_enum::magic_enum'\n-- CMake-Conan: find_package(date) found, 'conan install' already ran\n-- Conan: Component target declared 'date::date-tz'\n-- Conan: Target declared 'date::date'\n-- CMake-Conan: find_package(CURL) found, 'conan install' already ran\n-- Conan: Component target declared 'CURL::libcurl'\n-- CMake-Conan: find_package(OpenSSL) found, 'conan install' already ran\n-- Conan: Component target declared 'OpenSSL::Crypto'\n-- Conan: Component target declared 'OpenSSL::SSL'\n-- Conan: Target declared 'openssl::openssl'\n-- CMake-Conan: find_package(ZLIB) found, 'conan install' already ran\n-- Conan: Target declared 'ZLIB::ZLIB'\n-- Conan: Including build module from '~/.conan2/p/b/opens50b520e94960d/p/lib/cmake/conan-official-openssl-variables.cmake'\n-- CMake-Conan: find_package(Microsoft.GSL) found, 'conan install' already ran\n-- Conan: Component target declared 'Microsoft.GSL::GSL'\n-- CMake-Conan: find_package(Catch2) found, 'conan install' already ran\n-- Conan: Component target declared 'Catch2::Catch2'\n-- Conan: Component target declared 'Catch2::Catch2WithMain'\n-- CMake-Conan: find_package(trompeloeil) found, 'conan install' already ran\n-- Conan: Target declared 'trompeloeil::trompeloeil'\n-- CMake-Conan: find_package(lyra) found, 'conan install' already ran\n-- Conan: Component target declared 'bfg::lyra'\n-- Configuring done (73.0s)\n-- Generating done (0.0s)\n-- Build files have been written to: ~/xania-gate/loops-over-char-list-can-read/branch/cmake-build-release\n/usr/bin/cmake --build ~/xania-gate/loops-over-char-list-can-read/branch/cmake-build-release",
+   "data": {
+    "exit": 0
+   }
+  },
+  {
+   "key": "unit.branch.release",
+   "title": "Unit tests, Release, the branch",
+   "ok": true,
+   "expected": "every test passes",
+   "detail": "1259 test cases and sections, all passed",
+   "seconds": 0.3,
+   "log": "4/4 Test #4: apps_test ........................   Passed    0.00 sec\n100% tests passed, 0 tests failed out of 4\nTotal Test time (real) =   0.07 sec",
+   "data": {
+    "exit": 0,
+    "cases": 1259,
+    "failed": [],
+    "aborted": false
+   }
+  },
+  {
+   "key": "build.base.debug",
+   "title": "Debug build of the base with the branch's tests",
+   "ok": true,
+   "expected": "it compiles (-Werror)",
+   "detail": "up to date (nothing to rebuild)",
+   "seconds": 0.4,
+   "log": "/usr/bin/cmake --build ~/xania-gate/_base-ec8e7644d1e8/cmake-build-debug\nninja: no work to do.",
+   "data": {
+    "exit": 0
+   }
+  },
+  {
+   "key": "unit.base.debug",
+   "title": "Unit tests, Debug, the base with the branch's tests",
+   "ok": null,
+   "expected": "the new tests fail here (they pin the bug)",
+   "detail": "0 of 1259 failed",
+   "seconds": 2.4,
+   "log": "",
+   "data": {
+    "exit": 0,
+    "cases": 1259,
+    "failed": [],
+    "aborted": false
+   }
+  },
+  {
+   "key": "build.base.release",
+   "title": "Release build of the base with the branch's tests",
+   "ok": true,
+   "expected": "it compiles (-Werror)",
+   "detail": "up to date (nothing to rebuild)",
+   "seconds": 0.2,
+   "log": "/usr/bin/cmake --build ~/xania-gate/_base-ec8e7644d1e8/cmake-build-release\nninja: no work to do.",
+   "data": {
+    "exit": 0
+   }
+  },
+  {
+   "key": "unit.base.release",
+   "title": "Unit tests, Release, the base with the branch's tests",
+   "ok": null,
+   "expected": "the new tests fail here (they pin the bug)",
+   "detail": "0 of 1259 failed",
+   "seconds": 0.3,
+   "log": "",
+   "data": {
+    "exit": 0,
+    "cases": 1259,
+    "failed": [],
+    "aborted": false
+   }
+  },
+  {
+   "key": "sim.0.branch",
+   "title": "Sim `smoke` on the branch",
+   "ok": true,
+   "expected": "it runs and finds no crash",
+   "detail": "no crash in 21 s",
+   "seconds": 21.8,
+   "log": "smoke: Smoke: create a bot, look, quit (21 s, Xania e1d643011e)\n  transcript: runs\\20261211-102441\\Smokea.log\n  result: clean",
+   "data": {
+    "measurements": {},
+    "findings": [],
+    "seconds": 21.2,
+    "commit": "e1d643011e81588435cdbb8f5354029db6fb99a9",
+    "outcomes": [
+     {
+      "ok": true,
+      "summary": "Smokea created"
+     },
+     {
+      "ok": true,
+      "summary": "looked around"
+     }
+    ]
+   }
+  },
+  {
+   "key": "sim.1.base",
+   "title": "Sim `pytest scenarios/test_live_rom24b6.py -k char_list_survives` on the base",
+   "ok": true,
+   "expected": "xania dies: ASan reports heap-use-after-free in mobile_update, in the buffer char_list's push_back freed",
+   "detail": "pytest exit 1: 1 failed, 22 deselected, 1 error in 354.73s (0:05:54)",
+   "seconds": 355.3,
+   "log": "    #17 0x555557003984 in _start (~/xania-gate/_base-ec8e7644d1e8/install/bin/xania+0x1aaf984) (BuildId: b38a2c9429a97c2af78e611d2fe06da5a208a6cc)\npreviously allocated by thread T0 here:\n    #0 0x7ffff792c73f in operator new(unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:109\n    #1 0x5555570a7ca4 in std::__new_allocator<std::unique_ptr<Char, std::default_delete<Char> > >::allocate(unsigned long, void const*) /usr/include/c++/15/bits/new_allocator.h:151\n    #2 0x55555709a857 in std::allocator<std::unique_ptr<Char, std::default_delete<Char> > >::allocate(unsigned long) /usr/include/c++/15/bits/allocator.h:203\n    #3 0x55555709a857 in std::allocator_traits<std::allocator<std::unique_ptr<Char, std::default_delete<Char> > > >::allocate(std::allocator<std::unique_ptr<Char, std::default_delete<Char> > >&, unsigned long) /usr/include/c++/15/bits/alloc_traits.h:614\n    #4 0x55555709a857 in std::_Vector_base<std::unique_ptr<Char, std::default_delete<Char> >, std::allocator<std::unique_ptr<Char, std::default_delete<Char> > > >::_M_allocate(unsigned long) /usr/include/c++/15/bits/stl_vector.h:387\n    #5 0x555557094acd in void std::vector<std::unique_ptr<Char, std::default_delete<Char> >, std::allocator<std::unique_ptr<Char, std::default_delete<Char> > > >::_M_realloc_append<std::unique_ptr<Char, std::default_delete<Char> > >(std::unique_ptr<Char, std::default_delete<Char> >&&) /usr/include/c++/15/bits/vector.tcc:572\n    #6 0x55555708a719 in std::unique_ptr<Char, std::default_delete<Char> >& std::vector<std::unique_ptr<Char, std::default_delete<Char> >, std::allocator<std::unique_ptr<Char, std::default_delete<Char> > > >::emplace_back<std::unique_ptr<Char, std::default_delete<Char> > >(std::unique_ptr<Char, std::default_delete<Char> >&&) /usr/include/c++/15/bits/vector.tcc:123\n    #7 0x5555573cd598 in std::vector<std::unique_ptr<Char, std::default_delete<Char> >, std::allocator<std::unique_ptr<Char, std::default_delete<Char> > > >::push_back(std::unique_ptr<Char, std::default_delete<Char> >&&) /usr/include/c++/15/bits/stl_vector.h:1434\n    #8 0x55555739a0b6 in create_mobile(MobIndexData*, Mud&) ~/xania-gate/_base-ec8e7644d1e8/src/db.cpp:1122\n    #9 0x555557390af0 in reset_room(Room*, Mud&) ~/xania-gate/_base-ec8e7644d1e8/src/db.cpp:876\n    #10 0x5555576c1b63 in Area::reset() ~/xania-gate/_base-ec8e7644d1e8/src/Area.cpp:84\n    #11 0x5555576c16b9 in Area::update() ~/xania-gate/_base-ec8e7644d1e8/src/Area.cpp:78\n    #12 0x55555738ecff in area_update(AreaList const&) ~/xania-gate/_base-ec8e7644d1e8/src/db.cpp:825\n    #13 0x555557380822 in boot_db(Mud&) ~/xania-gate/_base-ec8e7644d1e8/src/db.cpp:285\n    #14 0x55555700440c in main ~/xania-gate/_base-ec8e7644d1e8/src/main.cpp:21\n    #15 0x7ffff682a600 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:59\n    #16 0x7ffff682a717 in __libc_start_main_impl ../csu/libc-start.c:360\n    #17 0x555557003984 in _start (~/xania-gate/_base-ec8e7644d1e8/install/bin/xania+0x1aaf984) (BuildId: b38a2c9429a97c2af78e611d2fe06da5a208a6cc)\nSUMMARY: AddressSanitizer: heap-use-after-free ~/xania-gate/_base-ec8e7644d1e8/src/update.cpp:240 in mobile_update\n=========================== short test summary info ===========================\nFAILED scenarios/test_live_rom24b6.py::test_char_list_survives_the_executioners_guards\nERROR scenarios/test_live_rom24b6.py::test_char_list_survives_the_executioners_guards\n1 failed, 22 deselected, 1 error in 354.73s (0:05:54)",
+   "data": {}
+  },
+  {
+   "key": "sim.1.branch",
+   "title": "Sim `pytest scenarios/test_live_rom24b6.py -k char_list_survives` on the branch",
+   "ok": true,
+   "expected": "the guards take char_list past its capacity inside mobile_update, and xania lives",
+   "detail": "pytest exit 0: 1 passed, 22 deselected in 309.96s (0:05:09)",
+   "seconds": 310.5,
+   "log": ".                                                                        [100%]\n1 passed, 22 deselected in 309.96s (0:05:09)",
+   "data": {}
+  },
+  {
+   "key": "before-proof",
+   "title": "Proof the bug was there before the change",
+   "ok": true,
+   "expected": "a new test fails on the base, or a Sim trial shows the bug on the base",
+   "detail": "Sim showed it on the base: Sim `pytest scenarios/test_live_rom24b6.py -k char_list_survives` on the base",
+   "seconds": 0.0,
+   "log": "",
+   "data": {}
+  },
+  {
+   "key": "static",
+   "title": "Builder's detectors on the focus, base against branch",
+   "ok": null,
+   "expected": "no string_view indexed like a C string, and no char put back in a room after a call that may have killed it, is left in the focus",
+   "detail": "doesn't apply: no detector flags the focus, before or after",
+   "seconds": 0.0,
+   "log": "",
+   "data": {
+    "table": [
+     {
+      "function": "mobile_update",
+      "base": [],
+      "branch": []
+     },
+     {
+      "function": "aggr_update",
+      "base": [],
+      "branch": []
+     },
+     {
+      "function": "violence_update",
+      "base": [],
+      "branch": []
+     },
+     {
+      "function": "char_update",
+      "base": [],
+      "branch": []
+     },
+     {
+      "function": "do_force",
+      "base": [],
+      "branch": []
+     },
+     {
+      "function": "do_mpforce",
+      "base": [],
+      "branch": []
+     },
+     {
+      "function": "spell_call_lightning",
+      "base": [],
+      "branch": []
+     },
+     {
+      "function": "spell_earthquake",
+      "base": [],
+      "branch": []
+     },
+     {
+      "function": "create_mobile",
+      "base": [],
+      "branch": []
+     },
+     {
+      "function": "spec_executioner",
+      "base": [],
+      "branch": []
+     }
+    ]
+   }
+  }
+ ],
+ "error": "",
+ "fast": false,
+ "passed": true,
+ "exit_code": 0
+}
