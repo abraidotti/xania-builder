@@ -1,0 +1,16 @@
+# What `prototype` runs for #26 (upstream mattgodbolt/xania#174), beyond format, builds and unit tests (always run).
+base = "ec8e764"   # upstream main (and the fork's main) on 2026-12-10
+title = "Titles: only punctuation that follows a word abuts the name"
+
+[[sim]]
+args = ["smoke"]
+why = "the game still boots and a player can create a character, look and quit"
+branch = "clean"
+
+[[sim]]
+args = ["pytest", "scenarios/test_live_bugs.py", "-k", "title_abuts"]
+why = "a bot sets `title the tester`, `title , the tester` and `title (sim alt)`, reading its own `who` line after each. The scenario is a known-bug check: it passes while the bug is there"
+base = "pass"
+base_means = "`title (sim alt)` shows as `Name(sim alt)`, with the two controls as expected (the known-bug check sees the bug)"
+branch = "fail"
+branch_means = "`title (sim alt)` shows as `Name (sim alt)` (the known-bug check reports the bug gone and asks to be moved)"
